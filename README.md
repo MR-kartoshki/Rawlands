@@ -93,7 +93,7 @@ Feature order cycle errors have been seen when used together with this version o
 
 | Dependency    | Version  |
 |---------------|----------|
-| Minecraft     | 26.2     |
+| Minecraft     | 26.3     |
 | Java          | 25+      |
 | Fabric Loader | 0.19.3+  |
 | Fabric API    | 0.158.0+ |

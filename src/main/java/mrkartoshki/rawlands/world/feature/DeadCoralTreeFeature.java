@@ -1,6 +1,6 @@
 package mrkartoshki.rawlands.world.feature;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.core.Direction;
@@ -13,13 +13,12 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.tags.BlockTags;
 
 import java.util.List;
 
-public class DeadCoralTreeFeature extends Feature<NoneFeatureConfiguration> {
+public class DeadCoralTreeFeature implements Feature {
 
     private static final List<Block> DEAD_CORAL_BLOCKS = List.of(
         Blocks.DEAD_TUBE_CORAL_BLOCK,
@@ -45,15 +44,15 @@ public class DeadCoralTreeFeature extends Feature<NoneFeatureConfiguration> {
         Blocks.DEAD_HORN_CORAL_WALL_FAN
     );
 
-    public DeadCoralTreeFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
+    private static final MapCodec<DeadCoralTreeFeature> CODEC = MapCodec.unit(DeadCoralTreeFeature::new);
+
+    @Override
+    public MapCodec<? extends Feature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        RandomSource random = context.random();
-        WorldGenLevel level = context.level();
-        BlockPos origin = context.origin();
+    public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
 
         Block coralBlock = DEAD_CORAL_BLOCKS.get(random.nextInt(DEAD_CORAL_BLOCKS.size()));
         BlockState state = coralBlock.defaultBlockState();

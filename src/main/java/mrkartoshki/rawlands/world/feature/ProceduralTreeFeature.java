@@ -1,6 +1,6 @@
 package mrkartoshki.rawlands.world.feature;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -11,14 +11,13 @@ import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.tags.BlockTags;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class ProceduralTreeFeature extends Feature<NoneFeatureConfiguration> {
+public class ProceduralTreeFeature implements Feature {
 
     private final BlockState logState;
     private final BlockState leafState;
@@ -36,23 +35,20 @@ public class ProceduralTreeFeature extends Feature<NoneFeatureConfiguration> {
 
     /** Single-leaf-type constructor. */
     public ProceduralTreeFeature(
-        Codec<NoneFeatureConfiguration> codec,
         BlockState logState, BlockState leafState,
         int minHeight, int extraHeight, double drift,
         int foliageRadius, int foliageHeight, double gapChance, double vineChance
     ) {
-        this(codec, logState, leafState, null, 0.0,
+        this(logState, leafState, null, 0.0,
             minHeight, extraHeight, drift, foliageRadius, foliageHeight, gapChance, vineChance);
     }
 
     /** Two-leaf-type constructor (e.g. azalea + flowering azalea). */
     public ProceduralTreeFeature(
-        Codec<NoneFeatureConfiguration> codec,
         BlockState logState, BlockState leafState, BlockState secondLeafState, double secondLeafChance,
         int minHeight, int extraHeight, double drift,
         int foliageRadius, int foliageHeight, double gapChance, double vineChance
     ) {
-        super(codec);
         this.logState = logState;
         // Worldgen leaves keep distance 7 by default, which decays them on the next
         // random tick. Pin to 1 so they survive; neighbour updates recompute the real
@@ -71,13 +67,33 @@ public class ProceduralTreeFeature extends Feature<NoneFeatureConfiguration> {
         this.foliageHeight = foliageHeight;
         this.gapChance = gapChance;
         this.vineChance = vineChance;
+        this.codec = MapCodec.unit(() -> new ProceduralTreeFeature(this));
+    }
+
+    private ProceduralTreeFeature(ProceduralTreeFeature prototype) {
+        this.logState = prototype.logState;
+        this.leafState = prototype.leafState;
+        this.secondLeafState = prototype.secondLeafState;
+        this.secondLeafChance = prototype.secondLeafChance;
+        this.minHeight = prototype.minHeight;
+        this.extraHeight = prototype.extraHeight;
+        this.drift = prototype.drift;
+        this.foliageRadius = prototype.foliageRadius;
+        this.foliageHeight = prototype.foliageHeight;
+        this.gapChance = prototype.gapChance;
+        this.vineChance = prototype.vineChance;
+        this.codec = prototype.codec;
+    }
+
+    private final MapCodec<ProceduralTreeFeature> codec;
+
+    @Override
+    public MapCodec<? extends Feature> codec() {
+        return codec;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        RandomSource random = context.random();
-        BlockPos origin = context.origin();
+    public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
 
         if (!isValidGround(level.getBlockState(origin.below()))) {
             return false;

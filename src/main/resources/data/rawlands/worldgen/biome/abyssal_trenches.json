@@ -38,6 +38,117 @@
         "max_delay": 24000,
         "replace_current_music": false
       }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "modifier": "overlay",
+      "argument": {
+        "spawn_costs": {
+          "minecraft:elder_guardian": {
+            "energy_budget": 0.12,
+            "charge": 1.0
+          }
+        },
+        "spawns_by_category": {
+          "axolotls": [
+            {
+              "type": "minecraft:axolotl",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 2,
+                "max_inclusive": 4
+              },
+              "weight": 10
+            }
+          ],
+          "monster": [
+            {
+              "type": "minecraft:drowned",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 2,
+                "max_inclusive": 4
+              },
+              "weight": 100
+            },
+            {
+              "type": "minecraft:zombie",
+              "count": 4,
+              "weight": 30
+            },
+            {
+              "type": "minecraft:skeleton",
+              "count": 4,
+              "weight": 20
+            },
+            {
+              "type": "minecraft:creeper",
+              "count": 4,
+              "weight": 30
+            },
+            {
+              "type": "minecraft:slime",
+              "count": 4,
+              "weight": 60
+            },
+            {
+              "type": "minecraft:enderman",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 2
+              },
+              "weight": 5
+            }
+          ],
+          "underground_water_creature": [
+            {
+              "type": "minecraft:glow_squid",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 4,
+                "max_inclusive": 6
+              },
+              "weight": 20
+            }
+          ],
+          "water_ambient": [
+            {
+              "type": "minecraft:tropical_fish",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 4,
+                "max_inclusive": 8
+              },
+              "weight": 15
+            }
+          ],
+          "water_creature": [
+            {
+              "type": "minecraft:guardian",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 2
+              },
+              "weight": 5
+            },
+            {
+              "type": "minecraft:nautilus",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 2
+              },
+              "weight": 8
+            },
+            {
+              "type": "minecraft:elder_guardian",
+              "count": 1,
+              "weight": 1
+            }
+          ]
+        }
+      }
     }
   },
   "effects": {
@@ -144,98 +255,5 @@
       "rawlands:abyssal_trenches_dead_coral_tree"
     ],
     []
-  ],
-  "spawn_costs": {
-    "minecraft:elder_guardian": {
-      "energy_budget": 0.12,
-      "charge": 1.0
-    }
-  },
-  "spawners": {
-    "ambient": [],
-    "axolotls": [
-      {
-        "type": "minecraft:axolotl",
-        "maxCount": 4,
-        "minCount": 2,
-        "weight": 10
-      }
-    ],
-    "creature": [],
-    "misc": [],
-    "monster": [
-      {
-        "type": "minecraft:drowned",
-        "maxCount": 4,
-        "minCount": 2,
-        "weight": 100
-      },
-      {
-        "type": "minecraft:zombie",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 30
-      },
-      {
-        "type": "minecraft:skeleton",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 20
-      },
-      {
-        "type": "minecraft:creeper",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 30
-      },
-      {
-        "type": "minecraft:slime",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 60
-      },
-      {
-        "type": "minecraft:enderman",
-        "maxCount": 2,
-        "minCount": 1,
-        "weight": 5
-      }
-    ],
-    "underground_water_creature": [
-      {
-        "type": "minecraft:glow_squid",
-        "maxCount": 6,
-        "minCount": 4,
-        "weight": 20
-      }
-    ],
-    "water_ambient": [
-      {
-        "type": "minecraft:tropical_fish",
-        "maxCount": 8,
-        "minCount": 4,
-        "weight": 15
-      }
-    ],
-    "water_creature": [
-      {
-        "type": "minecraft:guardian",
-        "maxCount": 2,
-        "minCount": 1,
-        "weight": 5
-      },
-      {
-        "type": "minecraft:nautilus",
-        "maxCount": 2,
-        "minCount": 1,
-        "weight": 8
-      },
-      {
-        "type": "minecraft:elder_guardian",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 1
-      }
-    ]
-  }
+  ]
 }

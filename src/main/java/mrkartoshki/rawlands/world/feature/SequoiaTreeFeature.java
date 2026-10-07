@@ -1,6 +1,6 @@
 package mrkartoshki.rawlands.world.feature;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import mrkartoshki.rawlands.block.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -9,25 +9,24 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 
 
-public class SequoiaTreeFeature extends Feature<NoneFeatureConfiguration> {
+public class SequoiaTreeFeature implements Feature {
 
     private static final BlockState LOG = ModBlocks.SEQUOIA_LOG.defaultBlockState();
     private static final BlockState LEAVES = ModBlocks.SEQUOIA_LEAVES.defaultBlockState()
         .setValue(LeavesBlock.DISTANCE, 1);
 
-    public SequoiaTreeFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
+    private static final MapCodec<SequoiaTreeFeature> CODEC = MapCodec.unit(SequoiaTreeFeature::new);
+
+    @Override
+    public MapCodec<? extends Feature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        RandomSource random = context.random();
-        BlockPos origin = context.origin();
+    public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
 
         // Shared by the ground check, the clearance scan and the trunk loops. Safe because none
         // of them hold onto the position past its iteration.

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:ore",
+  "discard_chance_on_air_exposure": 0.0,
+  "size": 20,
+  "targets": [
+    {
+      "state": {
+        "id": "minecraft:mud"
+      },
+      "target": {
+        "predicate_type": "minecraft:block_match",
+        "block": "minecraft:grass_block"
+      }
+    },
+    {
+      "state": {
+        "id": "minecraft:mud"
+      },
+      "target": {
+        "predicate_type": "minecraft:block_match",
+        "block": "minecraft:dirt"
+      }
+    }
+  ]
+}

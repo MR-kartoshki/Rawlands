@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:fallen_tree",
+  "log_length": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 3,
+    "max_inclusive": 7
+  },
+  "trunk_provider": {
+    "id": "minecraft:oak_log",
+    "properties": {
+      "axis": "y"
+    }
+  },
+  "log_decorators": [
+    {
+      "type": "minecraft:attached_to_logs",
+      "block_provider": {
+        "id": "minecraft:flowering_azalea_leaves",
+        "properties": {
+          "distance": "7",
+          "persistent": "true",
+          "waterlogged": "false"
+        }
+      },
+      "directions": [
+        "up"
+      ],
+      "probability": 0.3
+    },
+    {
+      "type": "minecraft:attached_to_logs",
+      "block_provider": {
+        "id": "minecraft:moss_block"
+      },
+      "directions": [
+        "up"
+      ],
+      "probability": 0.2
+    }
+  ],
+  "stump_decorators": []
+}

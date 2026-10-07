@@ -6,10 +6,9 @@ import java.util.List;
 import mrkartoshki.rawlands.Rawlands;
 import mrkartoshki.rawlands.item.DeltaLilyItem;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
-import net.fabricmc.fabric.api.registry.CompostableRegistry;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
-import net.fabricmc.fabric.api.registry.StrippableBlockRegistry;
 import net.minecraft.core.Registry;
+import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -20,7 +19,9 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.SignItem;
+import net.minecraft.world.item.StandingAndWallBlockItem;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.level.block.Block;
@@ -81,8 +82,7 @@ public final class ModBlocks {
 							.instabreak()
 							.sound(SoundType.GRASS)
 							.offsetType(OffsetType.XYZ)
-			)
-	);
+			), ContextIntProviders.COMPOSTABLE_MEDIUM);
 
 	public static final Block OLIVE_LEAVES = register(
 			"olive_leaves",
@@ -95,8 +95,7 @@ public final class ModBlocks {
 							.sound(SoundType.GRASS)
 							.noOcclusion()
 							.ignitedByLava()
-			)
-	);
+			), ContextIntProviders.COMPOSTABLE_LOW);
 
 	public static final Block BROADLEAF_LUPINE = register(
 			"broadleaf_lupine",
@@ -107,8 +106,7 @@ public final class ModBlocks {
 							.instabreak()
 							.sound(SoundType.GRASS)
 							.offsetType(OffsetType.XZ)
-			)
-	);
+			), ContextIntProviders.COMPOSTABLE_MEDIUM);
 
 	public static final Block SHORT_CATTAIL = register(
 			"short_cattail",
@@ -119,8 +117,7 @@ public final class ModBlocks {
 							.instabreak()
 							.sound(SoundType.WET_GRASS)
 							.offsetType(OffsetType.XZ)
-			)
-	);
+			), ContextIntProviders.COMPOSTABLE_MEDIUM);
 
 	public static final Block TALL_CATTAIL = register(
 			"tall_cattail",
@@ -131,8 +128,7 @@ public final class ModBlocks {
 							.instabreak()
 							.sound(SoundType.WET_GRASS)
 							.offsetType(OffsetType.XZ)
-			)
-	);
+			), ContextIntProviders.COMPOSTABLE_MEDIUM);
 
 	public static final Block NIGHTSHADE = register(
 			"nightshade",
@@ -143,8 +139,7 @@ public final class ModBlocks {
 							.instabreak()
 							.sound(SoundType.GRASS)
 							.offsetType(OffsetType.XZ)
-			)
-	);
+			), ContextIntProviders.COMPOSTABLE_MEDIUM);
 
 	public static final Block DELTA_LILY = registerBlockOnly(
 			"delta_lily",
@@ -158,7 +153,7 @@ public final class ModBlocks {
 	);
 
 	public static final Block OLIVE_SAPLING = register("olive_sapling",new OliveSaplingBlock(OliveSaplingBlock.OLIVE_TREE,
-			properties("olive_sapling").mapColor(MapColor.PLANT).instabreak().noCollision().sound(SoundType.GRASS)));
+			properties("olive_sapling").mapColor(MapColor.PLANT).instabreak().noCollision().sound(SoundType.GRASS)), ContextIntProviders.COMPOSTABLE_LOW);
 
 
 	public static final Block SEQUOIA_LOG = register(
@@ -268,15 +263,13 @@ public final class ModBlocks {
 					0.01F,
 					properties("sequoia_leaves").mapColor(MapColor.PLANT).strength(0.2F).randomTicks()
 							.sound(SoundType.GRASS).noOcclusion().ignitedByLava()
-			)
-	);
+			), ContextIntProviders.COMPOSTABLE_LOW);
 
 	public static final Block SEQUOIA_SAPLING = register(
 			"sequoia_sapling",
 			new SequoiaSaplingBlock(
 					properties("sequoia_sapling").mapColor(MapColor.PLANT).instabreak().noCollision().sound(SoundType.GRASS)
-			)
-	);
+			), ContextIntProviders.COMPOSTABLE_LOW);
 
 	public static final Block SEQUOIA_DOOR = registerBlockOnly(
 			"sequoia_door",
@@ -344,6 +337,7 @@ public final class ModBlocks {
 		Registry.register(BuiltInRegistries.ITEM, deltaLilyId,
 				new DeltaLilyItem(DELTA_LILY, new Item.Properties()
 						.setId(ResourceKey.create(Registries.ITEM, deltaLilyId))
+						.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)
 						.useBlockDescriptionPrefix())
 		);
 
@@ -356,9 +350,10 @@ public final class ModBlocks {
 
 		Identifier signId = id("sequoia_sign");
 		Registry.register(BuiltInRegistries.ITEM, signId,
-				new SignItem(SEQUOIA_SIGN, SEQUOIA_WALL_SIGN, new Item.Properties()
+				new StandingAndWallBlockItem(SEQUOIA_SIGN, SEQUOIA_WALL_SIGN, Direction.DOWN, new Item.Properties()
 						.setId(ResourceKey.create(Registries.ITEM, signId))
 						.useBlockDescriptionPrefix()
+						.signText()
 						.stacksTo(16))
 		);
 
@@ -367,6 +362,7 @@ public final class ModBlocks {
 				new HangingSignItem(SEQUOIA_HANGING_SIGN, SEQUOIA_WALL_HANGING_SIGN, new Item.Properties()
 						.setId(ResourceKey.create(Registries.ITEM, hangingSignId))
 						.useBlockDescriptionPrefix()
+						.signText()
 						.stacksTo(16))
 		);
 
@@ -378,8 +374,6 @@ public final class ModBlocks {
 						.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY))
 		);
 
-		registerCompostables();
-		registerStrippables();
 		registerFlammables();
 
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(output -> {
@@ -422,24 +416,6 @@ public final class ModBlocks {
 		return List.copyOf(REGISTERED_BLOCKS);
 	}
 
-	private static void registerCompostables() {
-		CompostableRegistry.INSTANCE.add(BROADLEAF_LUPINE, 0.65F);
-		CompostableRegistry.INSTANCE.add(NIGHTSHADE, 0.65F);
-		CompostableRegistry.INSTANCE.add(DELTA_LILY, 0.65F);
-		CompostableRegistry.INSTANCE.add(SHORT_CATTAIL, 0.65F);
-		CompostableRegistry.INSTANCE.add(TALL_CATTAIL, 0.65F);
-		CompostableRegistry.INSTANCE.add(DRY_SCRUB, 0.65F);
-		CompostableRegistry.INSTANCE.add(OLIVE_SAPLING, 0.30F);
-		CompostableRegistry.INSTANCE.add(OLIVE_LEAVES, 0.30F);
-		CompostableRegistry.INSTANCE.add(SEQUOIA_SAPLING, 0.30F);
-		CompostableRegistry.INSTANCE.add(SEQUOIA_LEAVES, 0.30F);
-	}
-
-	private static void registerStrippables() {
-		StrippableBlockRegistry.register(SEQUOIA_LOG, STRIPPED_SEQUOIA_LOG);
-		StrippableBlockRegistry.register(SEQUOIA_WOOD, STRIPPED_SEQUOIA_WOOD);
-	}
-
 	private static void registerFlammables() {
 		FlammableBlockRegistry registry = FlammableBlockRegistry.getDefaultInstance();
 		registry.add(SEQUOIA_LOG, 5, 5);
@@ -462,12 +438,21 @@ public final class ModBlocks {
 	}
 
 	private static Block register(String name, Block block) {
+		return register(name, block, null);
+	}
+
+	private static Block register(String name, Block block, ResourceKey<ContextIntProvider> composting) {
 		Identifier id = id(name);
 		Block registeredBlock = Registry.register(BuiltInRegistries.BLOCK, id, block);
+		Item.Properties properties = new Item.Properties()
+				.setId(ResourceKey.create(Registries.ITEM, id)).useBlockDescriptionPrefix();
+		if (composting != null) {
+			properties.compostable(composting);
+		}
 		Registry.register(
 				BuiltInRegistries.ITEM,
 				id,
-				new BlockItem(registeredBlock, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).useBlockDescriptionPrefix())
+				new BlockItem(registeredBlock, properties)
 		);
 		REGISTERED_BLOCKS.add(registeredBlock);
 		return registeredBlock;

@@ -13,7 +13,8 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLevelEvents;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Climate;
-import net.minecraft.world.level.levelgen.DensityFunctions;
+import net.minecraft.world.level.levelgen.densityfunction.DensityFunctions;
+import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -44,13 +45,14 @@ public class Rawlands implements ModInitializer {
 		// together: the constant has to stay inside the span.
 		ServerLevelEvents.LOAD.register((server, world) -> {
 			if (world.dimension() == Level.OVERWORLD) {
-				Climate.Sampler real = world.getChunkSource().randomState().sampler();
+				var randomState = world.getChunkSource().randomState();
+				Climate.Sampler real = randomState.createClimateSampler(SamplerContext.EMPTY_UNCACHED);
 				BiomeGateDensityFunction.setContext(
 					world.getChunkSource().getGenerator().getBiomeSource(),
 					new Climate.Sampler(
 						real.temperature(), real.humidity(), real.continentalness(),
-						real.erosion(), DensityFunctions.constant(0.03), real.weirdness(),
-						real.spawnTarget()
+						real.erosion(), randomState.getSampler(DensityFunctions.constant(0.03f)).bind(SamplerContext.EMPTY_UNCACHED),
+						real.weirdness()
 					)
 				);
 			}

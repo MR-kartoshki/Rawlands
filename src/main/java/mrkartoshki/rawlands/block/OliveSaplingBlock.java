@@ -6,7 +6,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.grower.TreeGrower;
 
-import java.util.Optional;
+import net.minecraft.util.random.Weighted;
+import net.minecraft.util.random.WeightedList;
+import net.minecraft.world.level.levelgen.feature.Feature;
 
 public class OliveSaplingBlock extends SaplingBlock {
     public OliveSaplingBlock(TreeGrower treeGrower, Properties properties) {
@@ -14,12 +16,9 @@ public class OliveSaplingBlock extends SaplingBlock {
     }
     public static final TreeGrower OLIVE_TREE = new TreeGrower(
             "olive",
-            0.4F,
-            Optional.empty(),
-            Optional.empty(),
-            Optional.of(ResourceKey.create(Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath("rawlands", "olive_tree"))),
-            Optional.of(ResourceKey.create(Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath("rawlands","olive_tree_alt"))),
-            Optional.empty(),
-            Optional.empty()
+            WeightedList.of(
+                    new Weighted<>(ResourceKey.<Feature>create(Registries.FEATURE, Identifier.fromNamespaceAndPath("rawlands", "olive_tree")), 3),
+                    new Weighted<>(ResourceKey.<Feature>create(Registries.FEATURE, Identifier.fromNamespaceAndPath("rawlands", "olive_tree_alt")), 2)),
+            WeightedList.of(), WeightedList.of(), null
     );
 }

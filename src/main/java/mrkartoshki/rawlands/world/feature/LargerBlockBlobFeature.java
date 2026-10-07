@@ -1,29 +1,32 @@
 package mrkartoshki.rawlands.world.feature;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.BlockBlobConfiguration;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 
-public class LargerBlockBlobFeature extends Feature<BlockBlobConfiguration> {
+public record LargerBlockBlobFeature(BlockState state, BlockPredicate canPlaceOn) implements Feature {
+    public static final MapCodec<LargerBlockBlobFeature> CODEC = RecordCodecBuilder.mapCodec(instance ->
+        instance.group(
+            BlockState.CODEC.fieldOf("state").forGetter(LargerBlockBlobFeature::state),
+            BlockPredicate.CODEC.fieldOf("can_place_on").forGetter(LargerBlockBlobFeature::canPlaceOn)
+        ).apply(instance, LargerBlockBlobFeature::new)
+    );
 
-    public LargerBlockBlobFeature(Codec<BlockBlobConfiguration> codec) {
-        super(codec);
+    @Override
+    public MapCodec<LargerBlockBlobFeature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<BlockBlobConfiguration> context) {
-        BlockPos origin = context.origin();
-        WorldGenLevel level = context.level();
-        RandomSource random = context.random();
-        BlockBlobConfiguration config = context.config();
-
-        while (origin.getY() > level.getMinY() + 3 && !config.canPlaceOn().test(level, origin.below())) {
+    public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
+        while (origin.getY() > level.getMinY() + 3 && !canPlaceOn.test(level, origin.below())) {
             origin = origin.below();
         }
 
@@ -61,7 +64,7 @@ public class LargerBlockBlobFeature extends Feature<BlockBlobConfiguration> {
                             BlockState existing = level.getBlockState(blockPos);
                             if (existing.isAir() || existing.is(BlockTags.REPLACEABLE_BY_TREES)
                                     || existing.is(BlockTags.DIRT) || existing.is(BlockTags.BASE_STONE_OVERWORLD)) {
-                                level.setBlock(blockPos, config.state(), 3);
+                                level.setBlock(blockPos, state, 3);
                             }
                         }
                     }

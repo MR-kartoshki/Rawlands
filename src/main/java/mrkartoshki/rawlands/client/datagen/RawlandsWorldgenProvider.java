@@ -15,7 +15,7 @@ public final class RawlandsWorldgenProvider extends FabricDynamicRegistryProvide
 
 	@Override
 	protected void configure(HolderLookup.Provider registries, Entries entries) {
-		registries.lookupOrThrow(Registries.CONFIGURED_FEATURE).listElements()
+		registries.lookupOrThrow(Registries.FEATURE).listElements()
 				.filter(holder -> holder.key().identifier().getNamespace().equals(Rawlands.MOD_ID))
 				.forEach(entries::add);
 		registries.lookupOrThrow(Registries.PLACED_FEATURE).listElements()

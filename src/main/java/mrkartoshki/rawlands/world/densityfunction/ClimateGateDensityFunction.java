@@ -3,9 +3,11 @@ package mrkartoshki.rawlands.world.densityfunction;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.util.KeyDispatchDataCodec;
+import net.minecraft.util.Interval;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.world.level.levelgen.densityfunction.DensityFunction;
+import net.minecraft.world.level.levelgen.densityfunction.DensitySampler;
+import net.minecraft.world.level.levelgen.densityfunction.DfRewriteRule;
 
 import java.util.List;
 
@@ -35,8 +37,7 @@ public record ClimateGateDensityFunction(DensityFunction input, List<Gate> gates
             ).apply(instance, Gate::new)
         );
 
-        double factor(DensityFunction.FunctionContext context) {
-            double value = this.function.compute(context);
+        double factor(double value) {
             if (value <= this.min || value >= this.max) {
                 return 0.0;
             }
@@ -44,7 +45,7 @@ public record ClimateGateDensityFunction(DensityFunction input, List<Gate> gates
                 return 1.0;
             }
             double edge = Math.min(value - this.min, this.max - value) / this.margin;
-            return edge >= 1.0 ? 1.0 : Mth.smoothstep(edge);
+            return edge >= 1.0 ? 1.0 : Mth.smoothstep((float) edge);
         }
     }
 
@@ -54,46 +55,51 @@ public record ClimateGateDensityFunction(DensityFunction input, List<Gate> gates
             Gate.CODEC.listOf().fieldOf("gates").forGetter(ClimateGateDensityFunction::gates)
         ).apply(instance, ClimateGateDensityFunction::new)
     );
-    public static final KeyDispatchDataCodec<ClimateGateDensityFunction> CODEC = KeyDispatchDataCodec.of(DATA_CODEC);
 
     @Override
-    public double compute(DensityFunction.FunctionContext context) {
-        double factor = 1.0;
-        for (Gate gate : this.gates) {
-            factor *= gate.factor(context);
-            if (factor == 0.0) {
-                return 0.0;
+    public DensitySampler compileSampler(CompileContext context) {
+        DensitySampler sampler = input.compileSampler(context);
+        List<DensitySampler> gateSamplers = gates.stream()
+            .map(gate -> gate.function().compileSampler(context))
+            .toList();
+        return (PointDensitySampler) (samplerContext, x, y, z) -> {
+            double factor = 1.0;
+            for (int i = 0; i < gates.size(); i++) {
+                float value = gateSamplers.get(i).sampleValue(samplerContext, x, y, z);
+                factor *= gates.get(i).factor(value);
+                if (factor == 0.0) {
+                    return 0.0f;
+                }
             }
-        }
-        return factor * this.input.compute(context);
+            return (float) (factor * sampler.sampleValue(samplerContext, x, y, z));
+        };
     }
 
     @Override
-    public void fillArray(double[] output, DensityFunction.ContextProvider contextProvider) {
-        contextProvider.fillAllDirectly(output, this);
-    }
-
-    @Override
-    public DensityFunction mapChildren(DensityFunction.Visitor visitor) {
+    public DensityFunction rewriteChildren(DfRewriteRule rule) {
         return new ClimateGateDensityFunction(
-            visitor.apply(this.input),
-            this.gates.stream()
-                .map(gate -> new Gate(visitor.apply(gate.function()), gate.min(), gate.max(), gate.margin()))
+            rule.rewrite(input),
+            gates.stream()
+                .map(gate -> new Gate(rule.rewrite(gate.function()), gate.min(), gate.max(), gate.margin()))
                 .toList());
     }
 
     @Override
-    public double minValue() {
-        return Math.min(0.0, this.input.minValue());
+    public int domainAxes() {
+        int axes = input.domainAxes();
+        for (Gate gate : gates) {
+            axes |= gate.function().domainAxes();
+        }
+        return axes;
     }
 
     @Override
-    public double maxValue() {
-        return Math.max(0.0, this.input.maxValue());
+    public Interval range() {
+        return Interval.encapsulating(Interval.ofExact(0), input.range());
     }
 
     @Override
-    public KeyDispatchDataCodec<? extends DensityFunction> codec() {
-        return CODEC;
+    public MapCodec<? extends DensityFunction> codec() {
+        return DATA_CODEC;
     }
 }

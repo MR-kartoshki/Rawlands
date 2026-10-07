@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:ore",
+  "discard_chance_on_air_exposure": 0.0,
+  "size": 40,
+  "targets": [
+    {
+      "state": {
+        "id": "rawlands:salt_block"
+      },
+      "target": {
+        "block": "minecraft:stone",
+        "predicate_type": "minecraft:block_match"
+      }
+    },
+    {
+      "state": {
+        "id": "rawlands:salt_block"
+      },
+      "target": {
+        "block": "minecraft:deepslate",
+        "predicate_type": "minecraft:block_match"
+      }
+    }
+  ]
+}

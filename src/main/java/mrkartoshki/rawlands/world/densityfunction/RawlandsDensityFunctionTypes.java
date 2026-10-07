@@ -5,7 +5,7 @@ import mrkartoshki.rawlands.Rawlands;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.world.level.levelgen.densityfunction.DensityFunction;
 
 /**
  * Registers Rawlands' custom density function types. Any future custom terrain shape is one new

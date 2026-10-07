@@ -1,0 +1,10 @@
+{
+  "type": "rawlands:larger_block_blob",
+  "state": {
+    "id": "minecraft:magma_block"
+  },
+  "can_place_on": {
+    "type": "minecraft:matching_block_tag",
+    "tag": "minecraft:stone_ore_replaceables"
+  }
+}

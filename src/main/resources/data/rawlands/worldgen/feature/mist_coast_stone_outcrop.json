@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:ore",
+  "discard_chance_on_air_exposure": 0.0,
+  "size": 16,
+  "targets": [
+    {
+      "state": {
+        "id": "minecraft:stone"
+      },
+      "target": {
+        "predicate_type": "minecraft:block_match",
+        "block": "minecraft:gravel"
+      }
+    },
+    {
+      "state": {
+        "id": "minecraft:stone"
+      },
+      "target": {
+        "predicate_type": "minecraft:block_match",
+        "block": "minecraft:coarse_dirt"
+      }
+    }
+  ]
+}

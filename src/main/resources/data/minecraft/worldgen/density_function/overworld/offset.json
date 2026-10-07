@@ -1,50 +1,32 @@
 {
-  "type": "minecraft:flat_cache",
-  "argument": {
-    "type": "minecraft:cache_2d",
-    "argument": {
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:lerp",
+    "alpha": {
+      "type": "minecraft:blend_alpha"
+    },
+    "first": {
+      "type": "minecraft:blend_offset"
+    },
+    "second": {
       "type": "minecraft:clamp",
       "min": -1.5,
       "max": 1.45,
       "input": {
         "type": "minecraft:add",
-        "argument1": {
+        "left": {
           "type": "minecraft:add",
-          "argument1": {
+          "left": {
             "type": "minecraft:add",
-            "argument1": "rawlands:alps/gated_shape",
-            "argument2": "rawlands:dune_sea/gated_shape"
+            "left": "rawlands:alps/gated_shape",
+            "right": "rawlands:dune_sea/gated_shape"
           },
-          "argument2": "rawlands:fjords/gated_shape"
+          "right": "rawlands:fjords/gated_shape"
         },
-        "argument2": {
-      "type": "minecraft:add",
-      "argument1": {
-        "type": "minecraft:mul",
-        "argument1": {
-          "type": "minecraft:blend_offset"
-        },
-        "argument2": {
+        "right": {
           "type": "minecraft:add",
-          "argument1": 1.0,
-          "argument2": {
-            "type": "minecraft:mul",
-            "argument1": -1.0,
-            "argument2": {
-              "type": "minecraft:cache_once",
-              "argument": {
-                "type": "minecraft:blend_alpha"
-              }
-            }
-          }
-        }
-      },
-      "argument2": {
-        "type": "minecraft:mul",
-        "argument1": {
-          "type": "minecraft:add",
-          "argument1": -0.5037500262260437,
-          "argument2": {
+          "left": -0.50375,
+          "right": {
             "type": "minecraft:spline",
             "spline": {
               "coordinate": "minecraft:overworld/continents",
@@ -142,12 +124,12 @@
                             {
                               "derivative": 0.0,
                               "location": 0.5954547,
-                              "value": 2.9802322E-8
+                              "value": 2.9802322e-08
                             },
                             {
                               "derivative": 0.2534563,
                               "location": 0.6054547,
-                              "value": 2.9802322E-8
+                              "value": 2.9802322e-08
                             },
                             {
                               "derivative": 0.2534563,
@@ -364,12 +346,12 @@
                             {
                               "derivative": 0.0,
                               "location": 0.5954547,
-                              "value": 2.9802322E-8
+                              "value": 2.9802322e-08
                             },
                             {
                               "derivative": 0.2534563,
                               "location": 0.6054547,
-                              "value": 2.9802322E-8
+                              "value": 2.9802322e-08
                             },
                             {
                               "derivative": 0.2534563,
@@ -586,12 +568,12 @@
                             {
                               "derivative": 0.0,
                               "location": 0.5954547,
-                              "value": 2.9802322E-8
+                              "value": 2.9802322e-08
                             },
                             {
                               "derivative": 0.2534563,
                               "location": 0.6054547,
-                              "value": 2.9802322E-8
+                              "value": 2.9802322e-08
                             },
                             {
                               "derivative": 0.2534563,
@@ -1525,16 +1507,8 @@
               ]
             }
           }
-        },
-        "argument2": {
-          "type": "minecraft:cache_once",
-          "argument": {
-            "type": "minecraft:blend_alpha"
-          }
-        }
         }
       }
     }
   }
-}
 }

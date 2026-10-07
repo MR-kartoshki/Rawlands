@@ -1,6 +1,6 @@
 package mrkartoshki.rawlands.world.feature;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -8,20 +8,19 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 
-public class FallenDeadLogFeature extends Feature<NoneFeatureConfiguration> {
+public class FallenDeadLogFeature implements Feature {
 
-    public FallenDeadLogFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
+    private static final MapCodec<FallenDeadLogFeature> CODEC = MapCodec.unit(FallenDeadLogFeature::new);
+
+    @Override
+    public MapCodec<? extends Feature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        RandomSource random = context.random();
-        BlockPos origin = context.origin();
+    public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
 
         if (!TreeBranchHelper.isDirtLike(level.getBlockState(origin.below()))) {
             return false;

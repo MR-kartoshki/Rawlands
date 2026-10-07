@@ -10,15 +10,12 @@
           "name": "rawlands:tall_cattail"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:match_tool",
-          "predicate": {
-            "items": "minecraft:shears"
-          }
+      "condition": {
+        "type": "minecraft:match_tool",
+        "predicate": {
+          "items": "minecraft:shears"
         }
-      ]
+      }
     }
   ]
 }
-

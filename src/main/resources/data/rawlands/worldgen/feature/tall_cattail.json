@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "id": "rawlands:tall_cattail",
+    "properties": {
+      "half": "lower",
+      "waterlogged": "true"
+    }
+  }
+}

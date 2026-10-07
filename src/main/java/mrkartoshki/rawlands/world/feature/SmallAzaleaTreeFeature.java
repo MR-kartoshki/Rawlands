@@ -1,6 +1,6 @@
 package mrkartoshki.rawlands.world.feature;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -9,14 +9,13 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.tags.BlockTags;
 
 import static mrkartoshki.rawlands.world.feature.TreeDecorHelper.estimateTip;
 import static mrkartoshki.rawlands.world.feature.TreeDecorHelper.placeFoliageCluster;
 
-public class SmallAzaleaTreeFeature extends Feature<NoneFeatureConfiguration> {
+public class SmallAzaleaTreeFeature implements Feature {
 
     private static final BlockState OAK_LOG = Blocks.OAK_LOG.defaultBlockState();
     private static final BlockState AZALEA_LEAVES =
@@ -24,15 +23,15 @@ public class SmallAzaleaTreeFeature extends Feature<NoneFeatureConfiguration> {
     private static final BlockState FLOWERING_AZALEA_LEAVES =
         Blocks.FLOWERING_AZALEA_LEAVES.defaultBlockState().setValue(LeavesBlock.DISTANCE, 1);
 
-    public SmallAzaleaTreeFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
+    private static final MapCodec<SmallAzaleaTreeFeature> CODEC = MapCodec.unit(SmallAzaleaTreeFeature::new);
+
+    @Override
+    public MapCodec<? extends Feature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        RandomSource random = context.random();
-        BlockPos origin = context.origin();
+    public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
 
         if (!isValidGround(level.getBlockState(origin.below()))) {
             return false;

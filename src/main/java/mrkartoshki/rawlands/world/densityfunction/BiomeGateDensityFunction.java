@@ -7,12 +7,15 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.util.KeyDispatchDataCodec;
+import net.minecraft.util.Interval;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.biome.BiomeResolver;
 import net.minecraft.world.level.biome.Climate;
-import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.world.level.levelgen.densityfunction.DensityFunction;
+import net.minecraft.world.level.levelgen.densityfunction.DensitySampler;
+import net.minecraft.world.level.levelgen.densityfunction.DfRewriteRule;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Arrays;
@@ -57,7 +60,6 @@ public final class BiomeGateDensityFunction implements DensityFunction {
             Codec.intRange(0, 8).optionalFieldOf("blur_radius", 2).forGetter(f -> f.blurRadius)
         ).apply(instance, BiomeGateDensityFunction::new)
     );
-    public static final KeyDispatchDataCodec<BiomeGateDensityFunction> CODEC = KeyDispatchDataCodec.of(DATA_CODEC);
 
     /**
      * Overworld biome source + depth-zeroed sampler, captured on world load. {@code generation}
@@ -66,7 +68,7 @@ public final class BiomeGateDensityFunction implements DensityFunction {
      * {@link #gateContext} then yields the sampler and its identity together, leaving no window in
      * which a cache is tagged with one generation but filled from another's biome source.
      */
-    private record GateContext(BiomeSource biomeSource, Climate.Sampler sampler, int generation) {}
+    private record GateContext(BiomeResolver biomeResolver, int generation) {}
 
     private static final AtomicInteger GENERATION = new AtomicInteger();
 
@@ -74,7 +76,7 @@ public final class BiomeGateDensityFunction implements DensityFunction {
     private static volatile GateContext gateContext;
 
     public static void setContext(BiomeSource biomeSource, Climate.Sampler depthZeroedSampler) {
-        gateContext = new GateContext(biomeSource, depthZeroedSampler, GENERATION.incrementAndGet());
+        gateContext = new GateContext(biomeSource.createResolver(depthZeroedSampler), GENERATION.incrementAndGet());
     }
 
     public static void clearContext() {
@@ -138,7 +140,7 @@ public final class BiomeGateDensityFunction implements DensityFunction {
                 return cached;
             }
 
-            Holder<Biome> biome = gate.biomeSource().getNoiseBiome(quartX, 0, quartZ, gate.sampler());
+            Holder<Biome> biome = gate.biomeResolver().getNoiseBiome(quartX, 0, quartZ);
             this.keys[slot] = key;
             this.values[slot] = biome;
             return biome;
@@ -159,13 +161,21 @@ public final class BiomeGateDensityFunction implements DensityFunction {
     }
 
     @Override
-    public double compute(DensityFunction.FunctionContext context) {
+    public DensitySampler compileSampler(CompileContext context) {
+        DensitySampler sampler = input.compileSampler(context);
+        return (PointDensitySampler) (samplerContext, x, y, z) -> {
+            double weight = weightAt(x, z);
+            return weight == 0.0 ? 0.0f : (float) (weight * sampler.sampleValue(samplerContext, x, y, z));
+        };
+    }
+
+    private double weightAt(int x, int z) {
         GateContext gate = gateContext;
         if (gate == null) {
             return 0.0;
         }
-        int quartX = QuartPos.fromBlock(context.blockX());
-        int quartZ = QuartPos.fromBlock(context.blockZ());
+        int quartX = QuartPos.fromBlock(x);
+        int quartZ = QuartPos.fromBlock(z);
 
         QuartBiomeCache cache = BIOME_CACHE.get();
         if (cache.generation != gate.generation()) {
@@ -189,31 +199,27 @@ public final class BiomeGateDensityFunction implements DensityFunction {
         if (matches == 0) {
             return 0.0;
         }
-        return Mth.smoothstep((double) matches / total) * this.input.compute(context);
+        return Mth.smoothstep((float) matches / total);
     }
 
     @Override
-    public void fillArray(double[] output, DensityFunction.ContextProvider contextProvider) {
-        contextProvider.fillAllDirectly(output, this);
+    public DensityFunction rewriteChildren(DfRewriteRule rule) {
+        DensityFunction rewritten = rule.rewrite(input);
+        return rewritten == input ? this : new BiomeGateDensityFunction(rewritten, biomes, blurRadius);
     }
 
     @Override
-    public DensityFunction mapChildren(DensityFunction.Visitor visitor) {
-        return new BiomeGateDensityFunction(visitor.apply(this.input), this.biomes, this.blurRadius);
+    public int domainAxes() {
+        return input.domainAxes() | AXIS_X | AXIS_Z;
     }
 
     @Override
-    public double minValue() {
-        return Math.min(0.0, this.input.minValue());
+    public Interval range() {
+        return Interval.encapsulating(Interval.ofExact(0), input.range());
     }
 
     @Override
-    public double maxValue() {
-        return Math.max(0.0, this.input.maxValue());
-    }
-
-    @Override
-    public KeyDispatchDataCodec<? extends DensityFunction> codec() {
-        return CODEC;
+    public MapCodec<? extends DensityFunction> codec() {
+        return DATA_CODEC;
     }
 }

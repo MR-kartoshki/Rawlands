@@ -4,12 +4,17 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.util.KeyDispatchDataCodec;
+import net.minecraft.util.Interval;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.core.Holder;
+import net.minecraft.world.level.levelgen.synth.Noise;
+import net.minecraft.world.level.levelgen.synth.NormalNoise;
+import net.minecraft.world.level.levelgen.densityfunction.DensityFunction;
+import net.minecraft.world.level.levelgen.densityfunction.DensitySampler;
+import net.minecraft.world.level.levelgen.densityfunction.DfRewriteRule;
 
 public record DirectionalRidgeDensityFunction(
-    DensityFunction.NoiseHolder ridgeNoise,
+    Holder<NormalNoise> ridgeNoise,
     double xzScale,
     double steepWidth,
     double gentleWidth,
@@ -35,7 +40,7 @@ public record DirectionalRidgeDensityFunction(
 
     public static final MapCodec<DirectionalRidgeDensityFunction> DATA_CODEC = RecordCodecBuilder.mapCodec(instance ->
         instance.group(
-            DensityFunction.NoiseHolder.CODEC.fieldOf("ridge_noise").forGetter(DirectionalRidgeDensityFunction::ridgeNoise),
+            NormalNoise.CODEC.fieldOf("ridge_noise").forGetter(DirectionalRidgeDensityFunction::ridgeNoise),
             POSITIVE_DOUBLE.fieldOf("xz_scale").forGetter(DirectionalRidgeDensityFunction::xzScale),
             POSITIVE_DOUBLE.fieldOf("steep_width").forGetter(DirectionalRidgeDensityFunction::steepWidth),
             POSITIVE_DOUBLE.fieldOf("gentle_width").forGetter(DirectionalRidgeDensityFunction::gentleWidth),
@@ -44,7 +49,6 @@ public record DirectionalRidgeDensityFunction(
             NON_NEGATIVE_DOUBLE.optionalFieldOf("basin_depth", 0.0).forGetter(DirectionalRidgeDensityFunction::basinDepth)
         ).apply(instance, DirectionalRidgeDensityFunction::new)
     );
-    public static final KeyDispatchDataCodec<DirectionalRidgeDensityFunction> CODEC = KeyDispatchDataCodec.of(DATA_CODEC);
 
     public DirectionalRidgeDensityFunction {
         requirePositiveFinite(xzScale, "xzScale");
@@ -59,17 +63,22 @@ public record DirectionalRidgeDensityFunction(
     }
 
     @Override
-    public double compute(DensityFunction.FunctionContext context) {
-        double ridge = ridgeNoise.getValue(context.blockX() * xzScale, 0.0, context.blockZ() * xzScale);
+    public DensitySampler compileSampler(CompileContext context) {
+        Noise noise = context.createNoiseSampler(ridgeNoise);
+        return (PointDensitySampler) (samplerContext, x, y, z) ->
+            (float) ridgeHeight(noise.get(x * xzScale, 0.0, z * xzScale));
+    }
+
+    private double ridgeHeight(double ridge) {
 
         if (ridge < 0.0) {
             if (ridge <= -steepWidth) {
                 return 0.0;
             }
-            return amplitude * Mth.smoothstep(1.0 + ridge / steepWidth);
+            return amplitude * Mth.smoothstep((float) (1.0 + ridge / steepWidth));
         }
         if (ridge <= gentleWidth) {
-            return amplitude * Mth.smoothstep(1.0 - ridge / gentleWidth);
+            return amplitude * Mth.smoothstep((float) (1.0 - ridge / gentleWidth));
         }
         if (basinDepth > 0.0 && ridge <= gentleWidth + basinWidth) {
             double progress = (ridge - gentleWidth) / basinWidth;
@@ -80,36 +89,24 @@ public record DirectionalRidgeDensityFunction(
     }
 
     @Override
-    public void fillArray(double[] output, DensityFunction.ContextProvider contextProvider) {
-        contextProvider.fillAllDirectly(output, this);
+    public DensityFunction rewriteChildren(DfRewriteRule rule) {
+        return this;
     }
 
     @Override
-    public DensityFunction mapChildren(DensityFunction.Visitor visitor) {
-        return new DirectionalRidgeDensityFunction(
-            visitor.visitNoise(ridgeNoise),
-            xzScale,
-            steepWidth,
-            gentleWidth,
-            amplitude,
-            basinWidth,
-            basinDepth
-        );
+    public int domainAxes() {
+        return AXIS_X | AXIS_Z;
     }
 
     @Override
-    public double minValue() {
-        return Math.min(0.0, Math.min(amplitude, -basinDepth));
+    public Interval range() {
+        return Interval.of((float) Math.min(0.0, Math.min(amplitude, -basinDepth)),
+            (float) Math.max(0.0, amplitude));
     }
 
     @Override
-    public double maxValue() {
-        return Math.max(0.0, amplitude);
-    }
-
-    @Override
-    public KeyDispatchDataCodec<? extends DensityFunction> codec() {
-        return CODEC;
+    public MapCodec<? extends DensityFunction> codec() {
+        return DATA_CODEC;
     }
 
     private static void requirePositiveFinite(double value, String name) {

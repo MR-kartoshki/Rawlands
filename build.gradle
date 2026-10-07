@@ -21,7 +21,6 @@ repositories {
 }
 
 loom {
-	accessWidenerPath = file("src/main/resources/rawlands.accesswidener")
 
 	mods {
 		"rawlands" {

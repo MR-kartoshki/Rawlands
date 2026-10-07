@@ -10,15 +10,13 @@
           "name": "rawlands:broadleaf_lupine"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "rawlands:broadleaf_lupine",
-          "properties": {
-            "half": "lower"
-          }
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "rawlands:broadleaf_lupine",
+        "state": {
+          "half": "lower"
         }
-      ]
+      }
     }
   ]
 }

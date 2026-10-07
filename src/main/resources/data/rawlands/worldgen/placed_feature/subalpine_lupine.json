@@ -17,8 +17,8 @@
       "predicate": {
         "type": "minecraft:would_survive",
         "state": {
-          "Name": "rawlands:broadleaf_lupine",
-          "Properties": {
+          "id": "rawlands:broadleaf_lupine",
+          "properties": {
             "half": "lower"
           }
         }

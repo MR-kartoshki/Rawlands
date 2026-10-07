@@ -13,9 +13,9 @@ import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 
-import java.util.Optional;
+import net.minecraft.util.random.WeightedList;
 
 /**
  * Sapling for the massive Sequoia tree. Mirrors vanilla Dark Oak: a lone sapling never
@@ -31,15 +31,12 @@ public class SequoiaSaplingBlock extends SaplingBlock {
     private static final int MIN_GRID = 2;
     private static final int MAX_GRID = 3;
 
-    private static final ResourceKey<ConfiguredFeature<?, ?>> SEQUOIA_TREE_FEATURE =
-        ResourceKey.create(Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath("rawlands", "sequoia_tree"));
+    private static final ResourceKey<Feature> SEQUOIA_TREE_FEATURE =
+        ResourceKey.create(Registries.FEATURE, Identifier.fromNamespaceAndPath("rawlands", "sequoia_tree"));
 
     public static final TreeGrower SEQUOIA_TREE_GROWER = new TreeGrower(
         "sequoia",
-        0.0F,
-        Optional.empty(), Optional.empty(),
-        Optional.empty(), Optional.empty(),
-        Optional.empty(), Optional.empty()
+        WeightedList.of(), WeightedList.of(), WeightedList.of(), null
     );
 
     public SequoiaSaplingBlock(Properties properties) {
@@ -91,8 +88,8 @@ public class SequoiaSaplingBlock extends SaplingBlock {
     }
 
     private static boolean growFrom(ServerLevel level, BlockPos anchor, int size, BlockState saplingState, RandomSource random) {
-        Holder<ConfiguredFeature<?, ?>> featureHolder =
-            level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).get(SEQUOIA_TREE_FEATURE).orElse(null);
+        Holder<Feature> featureHolder =
+            level.registryAccess().lookupOrThrow(Registries.FEATURE).get(SEQUOIA_TREE_FEATURE).orElse(null);
         if (featureHolder == null) {
             return false;
         }
@@ -104,7 +101,7 @@ public class SequoiaSaplingBlock extends SaplingBlock {
             }
         }
 
-        ConfiguredFeature<?, ?> feature = featureHolder.value();
+        Feature feature = featureHolder.value();
         ChunkGenerator generator = level.getChunkSource().getGenerator();
         if (feature.place(level, generator, random, anchor)) {
             return true;

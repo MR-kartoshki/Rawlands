@@ -3,12 +3,12 @@ package mrkartoshki.rawlands.world.feature;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 public final class AzaleaTreeReplacement {
-    private static final ResourceKey<ConfiguredFeature<?, ?>> VANILLA_AZALEA_TREE = ResourceKey.create(
-        Registries.CONFIGURED_FEATURE,
+    private static final ResourceKey<Feature> VANILLA_AZALEA_TREE = ResourceKey.create(
+        Registries.FEATURE,
         Identifier.withDefaultNamespace("azalea_tree")
     );
 

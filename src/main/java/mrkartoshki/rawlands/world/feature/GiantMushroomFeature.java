@@ -1,6 +1,6 @@
 package mrkartoshki.rawlands.world.feature;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
@@ -9,29 +9,28 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 
 /**
  * Oversized procedural mushrooms for the Fungi Forest: taller and wider than vanilla's huge
  * mushrooms, with a slightly drifting stem and either a domed red cap or a broad flat brown cap
  * with a drooping rim.
  */
-public class GiantMushroomFeature extends Feature<NoneFeatureConfiguration> {
+public class GiantMushroomFeature implements Feature {
 
     private static final BlockState STEM = Blocks.MUSHROOM_STEM.defaultBlockState();
     private static final BlockState RED_CAP = Blocks.RED_MUSHROOM_BLOCK.defaultBlockState();
     private static final BlockState BROWN_CAP = Blocks.BROWN_MUSHROOM_BLOCK.defaultBlockState();
 
-    public GiantMushroomFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
+    private static final MapCodec<GiantMushroomFeature> CODEC = MapCodec.unit(GiantMushroomFeature::new);
+
+    @Override
+    public MapCodec<? extends Feature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        RandomSource random = context.random();
-        BlockPos origin = context.origin();
+    public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
 
         if (!isValidGround(level.getBlockState(origin.below()))) {
             return false;
