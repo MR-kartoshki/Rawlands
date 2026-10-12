@@ -1,7 +1,18 @@
 {
   "variants": {
-    "": {
-      "model": "rawlands:block/olive_leaves"
-    }
+    "": [
+      {
+        "model": "rawlands:block/olive_leaves",
+        "weight": 1
+      },
+      {
+        "model": "rawlands:block/olive_leaves_2",
+        "weight": 1
+      },
+      {
+        "model": "rawlands:block/olive_leaves_3",
+        "weight": 1
+      }
+    ]
   }
 }

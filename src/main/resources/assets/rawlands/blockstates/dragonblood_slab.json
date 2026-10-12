@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "rawlands:block/dragonblood_slab"
+    },
+    "type=double": {
+      "model": "rawlands:block/dragonblood_planks"
+    },
+    "type=top": {
+      "model": "rawlands:block/dragonblood_slab_top"
+    }
+  }
+}

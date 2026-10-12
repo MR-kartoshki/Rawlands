@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rawlands:block/dragonblood_leaves",
+        "weight": 1
+      },
+      {
+        "model": "rawlands:block/dragonblood_leaves_2",
+        "weight": 1
+      },
+      {
+        "model": "rawlands:block/dragonblood_leaves_3",
+        "weight": 1
+      }
+    ]
+  }
+}

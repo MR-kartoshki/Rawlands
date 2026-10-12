@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_shelf_unpowered",
+  "textures": {
+    "all": "rawlands:block/stripped_bottle_tree_log",
+    "particle": "rawlands:block/stripped_bottle_tree_log"
+  }
+}

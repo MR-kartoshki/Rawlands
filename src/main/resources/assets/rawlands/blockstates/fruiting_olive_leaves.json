@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "": {
+      "model": "rawlands:block/fruiting_olive_leaves",
+      "weight": 1
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "side": "rawlands:block/bottle_tree_root",
+    "end": "rawlands:block/bottle_tree_root_top"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_left",
+  "textures": {
+    "bottom": "rawlands:block/dragonblood_door_bottom",
+    "top": "rawlands:block/dragonblood_door_top"
+  }
+}

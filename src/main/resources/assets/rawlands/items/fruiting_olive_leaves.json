@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "rawlands:block/fruiting_olive_leaves",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -5720933
+      }
+    ]
+  }
+}

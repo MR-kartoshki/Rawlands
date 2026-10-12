@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "rawlands:block/olive_slab"
+    },
+    "type=double": {
+      "model": "rawlands:block/olive_planks"
+    },
+    "type=top": {
+      "model": "rawlands:block/olive_slab_top"
+    }
+  }
+}

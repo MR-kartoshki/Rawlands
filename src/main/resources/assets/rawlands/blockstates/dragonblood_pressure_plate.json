@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "rawlands:block/dragonblood_pressure_plate"
+    },
+    "powered=true": {
+      "model": "rawlands:block/dragonblood_pressure_plate_down"
+    }
+  }
+}

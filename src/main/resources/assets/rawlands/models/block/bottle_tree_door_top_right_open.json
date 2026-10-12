@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_right_open",
+  "textures": {
+    "bottom": "rawlands:block/bottle_tree_door_bottom",
+    "top": "rawlands:block/bottle_tree_door_top"
+  }
+}

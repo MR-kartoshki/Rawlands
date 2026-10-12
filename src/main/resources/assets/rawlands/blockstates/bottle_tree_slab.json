@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "rawlands:block/bottle_tree_slab"
+    },
+    "type=double": {
+      "model": "rawlands:block/bottle_tree_planks"
+    },
+    "type=top": {
+      "model": "rawlands:block/bottle_tree_slab_top"
+    }
+  }
+}

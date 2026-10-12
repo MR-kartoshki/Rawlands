@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "rawlands:block/dragonblood_root",
+    "end": "rawlands:block/dragonblood_root_top"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_leaf_litter_4",
+  "textures": {
+    "texture": "rawlands:block/olive_leaf_litter"
+  }
+}

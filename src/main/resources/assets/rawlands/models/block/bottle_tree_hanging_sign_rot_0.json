@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_hanging_sign_rot_0",
+  "textures": {
+    "all": "rawlands:block/bottle_tree_hanging_sign",
+    "particle": "rawlands:block/stripped_bottle_tree_log"
+  }
+}

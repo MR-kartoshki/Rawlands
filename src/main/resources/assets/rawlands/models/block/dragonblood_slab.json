@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "rawlands:block/dragonblood_planks",
+    "side": "rawlands:block/dragonblood_planks",
+    "top": "rawlands:block/dragonblood_planks"
+  }
+}
