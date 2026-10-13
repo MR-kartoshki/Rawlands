@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "rawlands:block/large_cliff_fern_top"
+  }
+}

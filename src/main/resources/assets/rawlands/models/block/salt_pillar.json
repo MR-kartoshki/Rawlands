@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "rawlands:block/salt_pillar_side",
+    "end": "rawlands:block/salt_pillar_top"
+  }
+}

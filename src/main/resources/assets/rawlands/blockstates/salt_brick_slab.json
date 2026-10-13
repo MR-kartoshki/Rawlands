@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "rawlands:block/salt_brick_slab"
+    },
+    "type=double": {
+      "model": "rawlands:block/salt_bricks"
+    },
+    "type=top": {
+      "model": "rawlands:block/salt_brick_slab_top"
+    }
+  }
+}

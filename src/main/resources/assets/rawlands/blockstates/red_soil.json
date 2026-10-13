@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rawlands:block/red_soil"
+      },
+      {
+        "model": "rawlands:block/red_soil",
+        "y": 90
+      },
+      {
+        "model": "rawlands:block/red_soil",
+        "y": 180
+      },
+      {
+        "model": "rawlands:block/red_soil",
+        "y": 270
+      }
+    ]
+  }
+}

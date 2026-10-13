@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "rawlands:block/cut_limestone_top",
+    "side": "rawlands:block/cut_limestone",
+    "bottom": "rawlands:block/cut_limestone_top"
+  }
+}

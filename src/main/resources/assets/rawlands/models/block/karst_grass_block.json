@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "rawlands:block/karst_grass_block_top",
+    "side": "rawlands:block/karst_grass_block_side",
+    "bottom": "rawlands:block/karst_grass_block_bottom"
+  }
+}

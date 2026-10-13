@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=upper": {
+      "model": "rawlands:block/large_cliff_fern_top"
+    },
+    "half=lower": {
+      "model": "rawlands:block/large_cliff_fern_bottom"
+    }
+  }
+}

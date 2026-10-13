@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rawlands:block/limestone"
+      },
+      {
+        "model": "rawlands:block/limestone",
+        "y": 90
+      },
+      {
+        "model": "rawlands:block/limestone",
+        "y": 180
+      },
+      {
+        "model": "rawlands:block/limestone",
+        "y": 270
+      }
+    ]
+  }
+}

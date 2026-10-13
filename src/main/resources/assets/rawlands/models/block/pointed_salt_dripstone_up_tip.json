@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/pointed_dripstone",
+  "textures": {
+    "cross": "rawlands:block/pointed_salt_dripstone_tip"
+  }
+}

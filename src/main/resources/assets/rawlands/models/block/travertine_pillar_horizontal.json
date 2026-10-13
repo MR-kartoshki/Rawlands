@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "side": "rawlands:block/travertine_pillar_side",
+    "end": "rawlands:block/travertine_pillar_top"
+  }
+}

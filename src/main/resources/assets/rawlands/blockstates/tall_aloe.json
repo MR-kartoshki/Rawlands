@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=upper": {
+      "model": "rawlands:block/tall_aloe_top"
+    },
+    "half=lower": {
+      "model": "rawlands:block/tall_aloe_bottom"
+    }
+  }
+}

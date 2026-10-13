@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rawlands:block/mossy_limestone"
+      },
+      {
+        "model": "rawlands:block/mossy_limestone",
+        "y": 90
+      },
+      {
+        "model": "rawlands:block/mossy_limestone",
+        "y": 180
+      },
+      {
+        "model": "rawlands:block/mossy_limestone",
+        "y": 270
+      }
+    ]
+  }
+}

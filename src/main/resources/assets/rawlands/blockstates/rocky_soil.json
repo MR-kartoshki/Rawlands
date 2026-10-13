@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rawlands:block/rocky_soil"
+      },
+      {
+        "model": "rawlands:block/rocky_soil",
+        "y": 90
+      },
+      {
+        "model": "rawlands:block/rocky_soil",
+        "y": 180
+      },
+      {
+        "model": "rawlands:block/rocky_soil",
+        "y": 270
+      }
+    ]
+  }
+}

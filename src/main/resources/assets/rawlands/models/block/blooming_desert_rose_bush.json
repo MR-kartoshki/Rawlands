@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "rawlands:block/blooming_desert_rose_bush"
+  }
+}

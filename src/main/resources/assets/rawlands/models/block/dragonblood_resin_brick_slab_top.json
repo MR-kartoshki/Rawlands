@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "rawlands:block/dragonblood_resin_bricks",
+    "side": "rawlands:block/dragonblood_resin_bricks",
+    "top": "rawlands:block/dragonblood_resin_bricks"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "rawlands:block/travertine_slab"
+    },
+    "type=double": {
+      "model": "rawlands:block/travertine"
+    },
+    "type=top": {
+      "model": "rawlands:block/travertine_slab_top"
+    }
+  }
+}

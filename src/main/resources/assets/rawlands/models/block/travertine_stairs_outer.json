@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "rawlands:block/travertine",
+    "side": "rawlands:block/travertine",
+    "top": "rawlands:block/travertine"
+  }
+}

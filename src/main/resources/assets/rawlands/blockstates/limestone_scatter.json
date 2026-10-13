@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rawlands:block/limestone_scatter"
+      },
+      {
+        "model": "rawlands:block/limestone_scatter",
+        "y": 90
+      },
+      {
+        "model": "rawlands:block/limestone_scatter",
+        "y": 180
+      },
+      {
+        "model": "rawlands:block/limestone_scatter",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rawlands:block/limestone_rubble"
+      },
+      {
+        "model": "rawlands:block/limestone_rubble",
+        "y": 90
+      },
+      {
+        "model": "rawlands:block/limestone_rubble",
+        "y": 180
+      },
+      {
+        "model": "rawlands:block/limestone_rubble",
+        "y": 270
+      }
+    ]
+  }
+}

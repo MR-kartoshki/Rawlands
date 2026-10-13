@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rawlands:block/brine_crust"
+      },
+      {
+        "model": "rawlands:block/brine_crust",
+        "y": 90
+      },
+      {
+        "model": "rawlands:block/brine_crust",
+        "y": 180
+      },
+      {
+        "model": "rawlands:block/brine_crust",
+        "y": 270
+      }
+    ]
+  }
+}

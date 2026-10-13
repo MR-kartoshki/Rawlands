@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rawlands:block/halite_block"
+      },
+      {
+        "model": "rawlands:block/halite_block",
+        "y": 90
+      },
+      {
+        "model": "rawlands:block/halite_block",
+        "y": 180
+      },
+      {
+        "model": "rawlands:block/halite_block",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rawlands:block/pink_salt"
+      },
+      {
+        "model": "rawlands:block/pink_salt",
+        "y": 90
+      },
+      {
+        "model": "rawlands:block/pink_salt",
+        "y": 180
+      },
+      {
+        "model": "rawlands:block/pink_salt",
+        "y": 270
+      }
+    ]
+  }
+}
