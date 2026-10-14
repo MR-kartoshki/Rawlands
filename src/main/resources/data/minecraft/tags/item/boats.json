@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "rawlands:sequoia_boat"
+    "rawlands:sequoia_boat",
+    "rawlands:olive_boat",
+    "rawlands:dragonblood_boat",
+    "rawlands:bottle_tree_boat"
   ]
 }

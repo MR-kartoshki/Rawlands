@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "rawlands:sequoia_pressure_plate"
+    "rawlands:sequoia_pressure_plate",
+    "rawlands:olive_pressure_plate",
+    "rawlands:dragonblood_pressure_plate",
+    "rawlands:bottle_tree_pressure_plate"
   ]
 }

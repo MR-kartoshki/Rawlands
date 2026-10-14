@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "rawlands:sequoia_door"
+    "rawlands:sequoia_door",
+    "rawlands:olive_door",
+    "rawlands:dragonblood_door",
+    "rawlands:bottle_tree_door"
   ]
 }

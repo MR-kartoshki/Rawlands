@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "rawlands:bottle_tree_log",
+    "rawlands:bottle_tree_wood",
+    "rawlands:stripped_bottle_tree_log",
+    "rawlands:stripped_bottle_tree_wood"
+  ]
+}

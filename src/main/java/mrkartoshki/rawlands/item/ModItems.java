@@ -12,6 +12,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.minecraft.world.item.BoatItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -21,19 +24,14 @@ import net.minecraft.world.item.component.Consumable;
 public final class ModItems {
 	private static final List<Item> REGISTERED_ITEMS = new ArrayList<>();
 
-	public static final Item SEQUOIA_BOAT = register(
-			"sequoia_boat",
-			new BoatItem(ModEntityTypes.SEQUOIA_BOAT, new Item.Properties()
-					.setId(ResourceKey.create(Registries.ITEM, id("sequoia_boat")))
-					.stacksTo(1))
-	);
-
-	public static final Item SEQUOIA_CHEST_BOAT = register(
-			"sequoia_chest_boat",
-			new BoatItem(ModEntityTypes.SEQUOIA_CHEST_BOAT, new Item.Properties()
-					.setId(ResourceKey.create(Registries.ITEM, id("sequoia_chest_boat")))
-					.stacksTo(1))
-	);
+	public static final Item SEQUOIA_BOAT = boat("sequoia_boat", ModEntityTypes.SEQUOIA_BOAT);
+	public static final Item SEQUOIA_CHEST_BOAT = boat("sequoia_chest_boat", ModEntityTypes.SEQUOIA_CHEST_BOAT);
+	public static final Item OLIVE_BOAT = boat("olive_boat", ModEntityTypes.OLIVE_BOAT);
+	public static final Item OLIVE_CHEST_BOAT = boat("olive_chest_boat", ModEntityTypes.OLIVE_CHEST_BOAT);
+	public static final Item DRAGONBLOOD_BOAT = boat("dragonblood_boat", ModEntityTypes.DRAGONBLOOD_BOAT);
+	public static final Item DRAGONBLOOD_CHEST_BOAT = boat("dragonblood_chest_boat", ModEntityTypes.DRAGONBLOOD_CHEST_BOAT);
+	public static final Item BOTTLE_TREE_BOAT = boat("bottle_tree_boat", ModEntityTypes.BOTTLE_TREE_BOAT);
+	public static final Item BOTTLE_TREE_CHEST_BOAT = boat("bottle_tree_chest_boat", ModEntityTypes.BOTTLE_TREE_CHEST_BOAT);
 
 	public static final Item OLIVE = register(
 			"olive",
@@ -51,6 +49,13 @@ public final class ModItems {
 			)
 	);
 
+	public static final Item SALT = material("salt");
+	public static final Item HALITE_SHARD = material("halite_shard");
+	public static final Item DRAGONBLOOD_RESIN_BRICK = material("dragonblood_resin_brick");
+	public static final Item DRAGONBLOOD_RESIN = register("dragonblood_resin", new Item(new Item.Properties()
+			.setId(ResourceKey.create(Registries.ITEM, id("dragonblood_resin")))
+			.trimMaterial(ResourceKey.create(Registries.TRIM_MATERIAL, id("dragonblood_resin")))));
+
 	private ModItems() {
 	}
 
@@ -58,14 +63,32 @@ public final class ModItems {
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(output -> {
 			output.accept(OLIVE);
 		});
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(output ->
+				List.of(SALT, HALITE_SHARD, DRAGONBLOOD_RESIN, DRAGONBLOOD_RESIN_BRICK).forEach(output::accept));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output -> {
 			output.accept(SEQUOIA_BOAT);
 			output.accept(SEQUOIA_CHEST_BOAT);
+			output.accept(OLIVE_BOAT);
+			output.accept(OLIVE_CHEST_BOAT);
+			output.accept(DRAGONBLOOD_BOAT);
+			output.accept(DRAGONBLOOD_CHEST_BOAT);
+			output.accept(BOTTLE_TREE_BOAT);
+			output.accept(BOTTLE_TREE_CHEST_BOAT);
 		});
 	}
 
 	public static List<Item> allItems() {
 		return List.copyOf(REGISTERED_ITEMS);
+	}
+
+	private static Item material(String name) {
+		return register(name, new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id(name)))));
+	}
+
+	private static Item boat(String name, EntityType<? extends AbstractBoat> type) {
+		return register(name, new BoatItem(type, new Item.Properties()
+				.setId(ResourceKey.create(Registries.ITEM, id(name)))
+				.stacksTo(1).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS)));
 	}
 
 	private static Item register(String name, Item item) {

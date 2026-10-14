@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "rawlands:coarse_salt",
+    "rawlands:fine_salt",
+    "rawlands:rocky_soil",
+    "rawlands:dry_grass_block",
+    "rawlands:red_soil",
+    "rawlands:rooted_red_soil",
+    "rawlands:rocky_red_soil",
+    "rawlands:limestone_scatter"
+  ]
+}

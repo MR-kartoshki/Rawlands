@@ -84,18 +84,9 @@ public final class ModBlocks {
 							.offsetType(OffsetType.XYZ)
 			), ContextIntProviders.COMPOSTABLE_MEDIUM);
 
-	public static final Block OLIVE_LEAVES = register(
-			"olive_leaves",
-			new TintedParticleLeavesBlock(
-					0.01F,
-					properties("olive_leaves")
-							.mapColor(MapColor.PLANT)
-							.strength(0.2F)
-							.randomTicks()
-							.sound(SoundType.GRASS)
-							.noOcclusion()
-							.ignitedByLava()
-			), ContextIntProviders.COMPOSTABLE_LOW);
+	public static final Block OLIVE_LEAVES = oliveLeaves("olive_leaves", OliveLeavesBlock.Stage.NORMAL);
+	public static final Block FLOWERING_OLIVE_LEAVES = oliveLeaves("flowering_olive_leaves", OliveLeavesBlock.Stage.FLOWERING);
+	public static final Block FRUITING_OLIVE_LEAVES = oliveLeaves("fruiting_olive_leaves", OliveLeavesBlock.Stage.FRUITING);
 
 	public static final Block BROADLEAF_LUPINE = register(
 			"broadleaf_lupine",
@@ -332,6 +323,7 @@ public final class ModBlocks {
 
 	public static void initialize() {
 		ModWoodTypes.init();
+		WoodFamily.all();
 
 		Identifier deltaLilyId = id("delta_lily");
 		Registry.register(BuiltInRegistries.ITEM, deltaLilyId,
@@ -383,6 +375,8 @@ public final class ModBlocks {
 			output.accept(FINE_SALT);
 			output.accept(DRY_SCRUB);
 			output.accept(OLIVE_LEAVES);
+			output.accept(FLOWERING_OLIVE_LEAVES);
+			output.accept(FRUITING_OLIVE_LEAVES);
 			output.accept(BROADLEAF_LUPINE);
 			output.accept(SHORT_CATTAIL);
 			output.accept(TALL_CATTAIL);
@@ -435,13 +429,21 @@ public final class ModBlocks {
 		registry.add(SEQUOIA_WALL_HANGING_SIGN, 5, 20);
 		registry.add(SEQUOIA_SHELF, 5, 20);
 		registry.add(SEQUOIA_LEAVES, 30, 60);
+		List.of(OLIVE_LEAVES, FLOWERING_OLIVE_LEAVES, FRUITING_OLIVE_LEAVES)
+				.forEach(block -> registry.add(block, 30, 60));
 	}
 
-	private static Block register(String name, Block block) {
+	private static Block oliveLeaves(String name, OliveLeavesBlock.Stage stage) {
+		return register(name, new OliveLeavesBlock(stage, properties(name).mapColor(MapColor.PLANT)
+				.strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().ignitedByLava()),
+				ContextIntProviders.COMPOSTABLE_LOW);
+	}
+
+	static Block register(String name, Block block) {
 		return register(name, block, null);
 	}
 
-	private static Block register(String name, Block block, ResourceKey<ContextIntProvider> composting) {
+	static Block register(String name, Block block, ResourceKey<ContextIntProvider> composting) {
 		Identifier id = id(name);
 		Block registeredBlock = Registry.register(BuiltInRegistries.BLOCK, id, block);
 		Item.Properties properties = new Item.Properties()
@@ -458,14 +460,14 @@ public final class ModBlocks {
 		return registeredBlock;
 	}
 
-	private static Block registerBlockOnly(String name, Block block) {
+	static Block registerBlockOnly(String name, Block block) {
 		Identifier id = id(name);
 		Block registeredBlock = Registry.register(BuiltInRegistries.BLOCK, id, block);
 		REGISTERED_BLOCKS.add(registeredBlock);
 		return registeredBlock;
 	}
 
-	private static BlockBehaviour.Properties properties(String name) {
+	static BlockBehaviour.Properties properties(String name) {
 		return BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, id(name)));
 	}
 

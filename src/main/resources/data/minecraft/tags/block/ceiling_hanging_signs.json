@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "rawlands:sequoia_hanging_sign"
+    "rawlands:sequoia_hanging_sign",
+    "rawlands:olive_hanging_sign",
+    "rawlands:dragonblood_hanging_sign",
+    "rawlands:bottle_tree_hanging_sign"
   ]
 }

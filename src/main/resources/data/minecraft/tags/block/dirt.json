@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "rawlands:rocky_soil",
+    "rawlands:karst_grass_block",
+    "rawlands:dry_grass_block",
+    "rawlands:red_soil",
+    "rawlands:rooted_red_soil",
+    "rawlands:rocky_red_soil",
+    "rawlands:limestone_scatter"
+  ]
+}

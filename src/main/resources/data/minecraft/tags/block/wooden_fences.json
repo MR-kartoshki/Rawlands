@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "rawlands:sequoia_fence"
+    "rawlands:sequoia_fence",
+    "rawlands:olive_fence",
+    "rawlands:dragonblood_fence",
+    "rawlands:bottle_tree_fence"
   ]
 }

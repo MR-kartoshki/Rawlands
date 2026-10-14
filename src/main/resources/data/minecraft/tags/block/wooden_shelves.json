@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "rawlands:sequoia_shelf"
+    "rawlands:sequoia_shelf",
+    "rawlands:olive_shelf",
+    "rawlands:dragonblood_shelf",
+    "rawlands:bottle_tree_shelf"
   ]
 }

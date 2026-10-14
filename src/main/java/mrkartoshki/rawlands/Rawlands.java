@@ -1,6 +1,7 @@
 package mrkartoshki.rawlands;
 
 import mrkartoshki.rawlands.block.ModBlocks;
+import mrkartoshki.rawlands.block.ExpansionBlocks;
 import mrkartoshki.rawlands.entity.ModEntityTypes;
 import mrkartoshki.rawlands.item.ModItems;
 import mrkartoshki.rawlands.sound.ModSounds;
@@ -28,6 +29,7 @@ public class Rawlands implements ModInitializer {
 	public void onInitialize() {
 		ModEntityTypes.register();
 		ModBlocks.initialize();
+		ExpansionBlocks.registerAll();
 		ModItems.initialize();
 		ModSounds.init();
 		ModParticles.register();

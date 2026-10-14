@@ -15,32 +15,38 @@ import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.object.boat.BoatModel;
 import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 
 import java.util.List;
 
 public class RawlandsClient implements ClientModInitializer {
 
-	public static final ModelLayerLocation SEQUOIA_BOAT_LAYER =
-		new ModelLayerLocation(Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "boat/sequoia"), "main");
-
-	public static final ModelLayerLocation SEQUOIA_CHEST_BOAT_LAYER =
-		new ModelLayerLocation(Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "chest_boat/sequoia"), "main");
-
 	@Override
 	public void onInitializeClient() {
 		BlockColorRegistry.register(
-			List.of(BlockTintSources.foliage()),
-			ModBlocks.OLIVE_LEAVES,
-			ModBlocks.SEQUOIA_LEAVES
+			List.of(BlockTintSources.constant(0xFFA8B49B)),
+			ModBlocks.OLIVE_LEAVES, ModBlocks.FLOWERING_OLIVE_LEAVES, ModBlocks.FRUITING_OLIVE_LEAVES
 		);
+		BlockColorRegistry.register(List.of(BlockTintSources.foliage()), ModBlocks.SEQUOIA_LEAVES);
 		ParticleProviderRegistry.getInstance().register(
 			ModParticles.BIOLUMINESCENT_ALGAE,
 			BioluminescentAlgaeParticle.Factory::new
 		);
 
-		ModelLayerRegistry.registerModelLayer(SEQUOIA_BOAT_LAYER, BoatModel::createBoatModel);
-		ModelLayerRegistry.registerModelLayer(SEQUOIA_CHEST_BOAT_LAYER, BoatModel::createChestBoatModel);
-		EntityRendererRegistry.register(ModEntityTypes.SEQUOIA_BOAT, context -> new BoatRenderer(context, SEQUOIA_BOAT_LAYER));
-		EntityRendererRegistry.register(ModEntityTypes.SEQUOIA_CHEST_BOAT, context -> new BoatRenderer(context, SEQUOIA_CHEST_BOAT_LAYER));
+		registerBoat("sequoia", ModEntityTypes.SEQUOIA_BOAT, ModEntityTypes.SEQUOIA_CHEST_BOAT);
+		registerBoat("olive", ModEntityTypes.OLIVE_BOAT, ModEntityTypes.OLIVE_CHEST_BOAT);
+		registerBoat("dragonblood", ModEntityTypes.DRAGONBLOOD_BOAT, ModEntityTypes.DRAGONBLOOD_CHEST_BOAT);
+		registerBoat("bottle_tree", ModEntityTypes.BOTTLE_TREE_BOAT, ModEntityTypes.BOTTLE_TREE_CHEST_BOAT);
+	}
+
+	private static void registerBoat(String wood, EntityType<? extends AbstractBoat> boat,
+									 EntityType<? extends AbstractBoat> chestBoat) {
+		var boatLayer = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "boat/" + wood), "main");
+		var chestLayer = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "chest_boat/" + wood), "main");
+		ModelLayerRegistry.registerModelLayer(boatLayer, BoatModel::createBoatModel);
+		ModelLayerRegistry.registerModelLayer(chestLayer, BoatModel::createChestBoatModel);
+		EntityRendererRegistry.register(boat, context -> new BoatRenderer(context, boatLayer));
+		EntityRendererRegistry.register(chestBoat, context -> new BoatRenderer(context, chestLayer));
 	}
 }

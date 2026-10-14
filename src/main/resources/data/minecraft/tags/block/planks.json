@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "rawlands:sequoia_planks"
+    "rawlands:sequoia_planks",
+    "rawlands:olive_planks",
+    "rawlands:dragonblood_planks",
+    "rawlands:bottle_tree_planks"
   ]
 }

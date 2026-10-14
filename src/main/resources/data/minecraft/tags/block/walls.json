@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "rawlands:limestone_wall",
+    "rawlands:limestone_brick_wall",
+    "rawlands:travertine_wall",
+    "rawlands:travertine_brick_wall",
+    "rawlands:salt_brick_wall",
+    "rawlands:dragonblood_resin_brick_wall"
+  ]
+}

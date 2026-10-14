@@ -38,7 +38,6 @@ public final class RawlandsAssetsProvider implements DataProvider {
 		futures.add(saveJson(output, blockStateOutput.json(id("coarse_salt")), topRotatingBlockState("rawlands:block/coarse_salt")));
 		futures.add(saveJson(output, blockStateOutput.json(id("fine_salt")), topRotatingBlockState("rawlands:block/fine_salt")));
 		futures.add(saveJson(output, blockStateOutput.json(id("dry_scrub")), crossBlockState("rawlands:block/dry_scrub")));
-		futures.add(saveJson(output, blockStateOutput.json(id("olive_leaves")), cubeAllBlockState("rawlands:block/olive_leaves")));
 		futures.add(saveJson(output, blockStateOutput.json(id("broadleaf_lupine")), tallFlowerBlockState("rawlands:block/broadleaf_lupine_bottom", "rawlands:block/broadleaf_lupine_top")));
 
 		futures.add(saveJson(output, modelOutput.json(id("block/salt_block")), cubeAllModel("rawlands:block/salt_block")));
@@ -47,7 +46,6 @@ public final class RawlandsAssetsProvider implements DataProvider {
 			futures.add(saveJson(output, modelOutput.json(id("block/fine_salt"   + rotSuffix(rot))), cubeAllTopRotatedModel("rawlands:block/fine_salt",   rot)));
 		}
 		futures.add(saveJson(output, modelOutput.json(id("block/dry_scrub")), crossModel("rawlands:block/dry_scrub")));
-		futures.add(saveJson(output, modelOutput.json(id("block/olive_leaves")), leavesModel("rawlands:block/olive_leaves")));
 		futures.add(saveJson(output, modelOutput.json(id("block/broadleaf_lupine_bottom")), crossModel("rawlands:block/broadleaf_lupine_bottom")));
 		futures.add(saveJson(output, modelOutput.json(id("block/broadleaf_lupine_top")), crossModel("rawlands:block/broadleaf_lupine_top")));
 
@@ -55,14 +53,12 @@ public final class RawlandsAssetsProvider implements DataProvider {
 		futures.add(saveJson(output, modelOutput.json(id("item/coarse_salt")), generatedItemModel("rawlands:block/coarse_salt")));
 		futures.add(saveJson(output, modelOutput.json(id("item/fine_salt")), generatedItemModel("rawlands:block/fine_salt")));
 		futures.add(saveJson(output, modelOutput.json(id("item/dry_scrub")), generatedItemModel("rawlands:block/dry_scrub")));
-		futures.add(saveJson(output, modelOutput.json(id("item/olive_leaves")), generatedItemModel("rawlands:block/olive_leaves")));
 		futures.add(saveJson(output, modelOutput.json(id("item/broadleaf_lupine")), generatedItemModel("rawlands:item/broadleaf_lupine")));
 
 		futures.add(saveJson(output, itemDefinitionOutput.json(id("salt_block")), itemDefinitionModel("rawlands:block/salt_block")));
 		futures.add(saveJson(output, itemDefinitionOutput.json(id("coarse_salt")), itemDefinitionModel("rawlands:block/coarse_salt")));
 		futures.add(saveJson(output, itemDefinitionOutput.json(id("fine_salt")), itemDefinitionModel("rawlands:block/fine_salt")));
 		futures.add(saveJson(output, itemDefinitionOutput.json(id("dry_scrub")), itemDefinitionModel("rawlands:block/dry_scrub")));
-		futures.add(saveJson(output, itemDefinitionOutput.json(id("olive_leaves")), itemDefinitionModel("rawlands:block/olive_leaves")));
 		futures.add(saveJson(output, itemDefinitionOutput.json(id("broadleaf_lupine")), itemDefinitionModel("rawlands:item/broadleaf_lupine")));
 
 		futures.add(saveJson(output, blockStateOutput.json(id("short_cattail")), crossBlockState("rawlands:block/short_cattail")));

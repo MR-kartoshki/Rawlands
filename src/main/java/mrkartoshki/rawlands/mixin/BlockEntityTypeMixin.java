@@ -1,6 +1,7 @@
 package mrkartoshki.rawlands.mixin;
 
 import mrkartoshki.rawlands.block.ModBlocks;
+import mrkartoshki.rawlands.block.WoodFamily;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
@@ -20,20 +21,14 @@ public class BlockEntityTypeMixin {
 
         BlockEntityType<?> type = (BlockEntityType<?>)(Object)this;
         Block block = state.getBlock();
-        boolean valid = type == BlockEntityTypes.SIGN && rawlands$isSequoiaSign(block)
-            || type == BlockEntityTypes.HANGING_SIGN && rawlands$isSequoiaHangingSign(block)
-            || type == BlockEntityTypes.SHELF && block == ModBlocks.SEQUOIA_SHELF;
-
+        boolean valid = type == BlockEntityTypes.SIGN && (block == ModBlocks.SEQUOIA_SIGN ||
+            block == ModBlocks.SEQUOIA_WALL_SIGN || WoodFamily.all().stream().anyMatch(wood -> block == wood.sign || block == wood.wallSign))
+            || type == BlockEntityTypes.HANGING_SIGN && (block == ModBlocks.SEQUOIA_HANGING_SIGN ||
+                block == ModBlocks.SEQUOIA_WALL_HANGING_SIGN || WoodFamily.all().stream().anyMatch(wood -> block == wood.hangingSign || block == wood.wallHangingSign))
+            || type == BlockEntityTypes.SHELF && (block == ModBlocks.SEQUOIA_SHELF ||
+                WoodFamily.all().stream().anyMatch(wood -> block == wood.shelf));
         if (valid) {
             callbackInfo.setReturnValue(true);
         }
-    }
-
-    private static boolean rawlands$isSequoiaSign(Block block) {
-        return block == ModBlocks.SEQUOIA_SIGN || block == ModBlocks.SEQUOIA_WALL_SIGN;
-    }
-
-    private static boolean rawlands$isSequoiaHangingSign(Block block) {
-        return block == ModBlocks.SEQUOIA_HANGING_SIGN || block == ModBlocks.SEQUOIA_WALL_HANGING_SIGN;
     }
 }

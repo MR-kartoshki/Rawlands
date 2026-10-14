@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "rawlands:sequoia_stairs"
+    "rawlands:sequoia_stairs",
+    "rawlands:olive_stairs",
+    "rawlands:dragonblood_stairs",
+    "rawlands:bottle_tree_stairs"
   ]
 }

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "rawlands:dragonblood_log",
+    "rawlands:dragonblood_wood",
+    "rawlands:stripped_dragonblood_log",
+    "rawlands:stripped_dragonblood_wood"
+  ]
+}

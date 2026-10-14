@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "rawlands:limestone",
+    "rawlands:layered_limestone",
+    "rawlands:weathered_limestone",
+    "rawlands:rocky_plateau",
+    "rawlands:limestone_rubble",
+    "rawlands:travertine",
+    "rawlands:calcite_crust",
+    "rawlands:mossy_limestone"
+  ]
+}

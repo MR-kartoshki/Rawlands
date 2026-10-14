@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
-    "rawlands:sequoia_leaves"
+    "rawlands:sequoia_leaves",
+    "rawlands:olive_leaves",
+    "rawlands:flowering_olive_leaves",
+    "rawlands:fruiting_olive_leaves",
+    "rawlands:dragonblood_leaves",
+    "rawlands:flowering_dragonblood_leaves",
+    "rawlands:bottle_tree_leaves",
+    "rawlands:flowering_bottle_tree_leaves"
   ]
 }

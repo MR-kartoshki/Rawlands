@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "rawlands:sequoia_sapling"
+    "rawlands:sequoia_sapling",
+    "rawlands:dragonblood_sapling",
+    "rawlands:flowering_dragonblood_sapling",
+    "rawlands:bottle_tree_sapling",
+    "rawlands:flowering_bottle_tree_sapling"
   ]
 }

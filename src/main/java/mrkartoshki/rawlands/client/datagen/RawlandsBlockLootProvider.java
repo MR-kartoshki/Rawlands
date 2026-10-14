@@ -27,7 +27,6 @@ public final class RawlandsBlockLootProvider extends FabricBlockLootSubProvider 
 				applyExplosionDecay(ModBlocks.DRY_SCRUB,
 						LootItem.lootTableItem(Items.STICK)
 								.apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 2))))));
-		add(ModBlocks.OLIVE_LEAVES, createShearsOnlyDrop(ModBlocks.OLIVE_LEAVES));
 		add(ModBlocks.BROADLEAF_LUPINE, block -> createSinglePropConditionTable(block, DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
 		dropSelf(ModBlocks.SHORT_CATTAIL);
 		dropSelf(ModBlocks.TALL_CATTAIL);
