@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    "rawlands:bottle_tree_planks"
+  ],
+  "result": {
+    "id": "rawlands:bottle_tree_button"
+  }
+}

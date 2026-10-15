@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": "rawlands:salt"
+  },
+  "result": {
+    "id": "rawlands:salt_block",
+    "count": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "rawlands:limestone",
+  "result": {
+    "id": "rawlands:limestone_pillar",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "rawlands:limestone",
+    "minecraft:moss_block"
+  ],
+  "result": {
+    "id": "rawlands:mossy_limestone",
+    "count": 1
+  }
+}

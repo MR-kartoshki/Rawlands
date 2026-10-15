@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "rawlands:bottle_tree_door",
+            "state": {
+              "half": "lower"
+            }
+          },
+          "name": "rawlands:bottle_tree_door"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "rawlands:blocks/bottle_tree_door"
+}

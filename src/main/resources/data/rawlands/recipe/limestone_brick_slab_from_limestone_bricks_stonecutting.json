@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "rawlands:limestone_bricks",
+  "result": {
+    "id": "rawlands:limestone_brick_slab",
+    "count": 2
+  }
+}

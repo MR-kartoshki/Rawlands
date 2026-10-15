@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "rawlands:salt_bricks"
+  },
+  "result": {
+    "id": "rawlands:salt_brick_stairs",
+    "count": 4
+  }
+}

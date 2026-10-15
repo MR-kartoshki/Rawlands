@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "rawlands:limestone_bricks",
+  "result": {
+    "id": "rawlands:cracked_limestone_bricks"
+  },
+  "experience": 0.1,
+  "cookingtime": 200
+}

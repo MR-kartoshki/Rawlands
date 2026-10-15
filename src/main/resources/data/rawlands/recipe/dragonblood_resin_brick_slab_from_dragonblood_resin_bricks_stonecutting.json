@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "rawlands:dragonblood_resin_bricks",
+  "result": {
+    "id": "rawlands:dragonblood_resin_brick_slab",
+    "count": 2
+  }
+}

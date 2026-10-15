@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": "rawlands:dragonblood_resin_brick"
+  },
+  "result": {
+    "id": "rawlands:dragonblood_resin_bricks",
+    "count": 1
+  }
+}

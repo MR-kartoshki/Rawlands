@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "rawlands:tall_aloe",
+            "state": {
+              "half": "lower"
+            }
+          },
+          "name": "rawlands:tall_aloe"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "rawlands:blocks/tall_aloe"
+}

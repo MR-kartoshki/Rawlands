@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "rawlands:salt_bricks",
+  "result": {
+    "id": "rawlands:salt_brick_wall",
+    "count": 1
+  }
+}

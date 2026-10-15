@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "rawlands:halite_block"
+  ],
+  "result": {
+    "id": "rawlands:halite_shard",
+    "count": 4
+  }
+}

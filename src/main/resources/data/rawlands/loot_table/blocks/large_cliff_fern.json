@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "rawlands:large_cliff_fern",
+            "state": {
+              "half": "lower"
+            }
+          },
+          "name": "rawlands:large_cliff_fern"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "rawlands:blocks/large_cliff_fern"
+}

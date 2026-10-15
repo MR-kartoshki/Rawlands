@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "rawlands:travertine_bricks",
+  "result": {
+    "id": "rawlands:travertine_brick_stairs",
+    "count": 1
+  }
+}

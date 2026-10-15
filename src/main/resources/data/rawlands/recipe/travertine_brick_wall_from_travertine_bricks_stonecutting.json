@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "rawlands:travertine_bricks",
+  "result": {
+    "id": "rawlands:travertine_brick_wall",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "chest_boat",
+  "ingredients": [
+    "minecraft:chest",
+    "rawlands:dragonblood_boat"
+  ],
+  "result": {
+    "id": "rawlands:dragonblood_chest_boat"
+  }
+}

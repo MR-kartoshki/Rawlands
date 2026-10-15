@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "rawlands:limestone",
+  "result": {
+    "id": "rawlands:limestone_dripstone_block",
+    "count": 1
+  }
+}
