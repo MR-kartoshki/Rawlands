@@ -1,34 +1,24 @@
 {
-  "type": "minecraft:ore",
-  "discard_chance_on_air_exposure": 0.0,
-  "size": 8,
-  "targets": [
-    {
-      "state": {
-        "id": "minecraft:mossy_cobblestone"
+  "type": "rawlands:larger_block_blob",
+  "state": "rawlands:limestone",
+  "can_place_on": {
+    "type": "minecraft:any_of",
+    "predicates": [
+      {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:dirt"
       },
-      "target": {
-        "predicate_type": "minecraft:tag_match",
-        "tag": "minecraft:stone_ore_replaceables"
-      }
-    },
-    {
-      "state": {
-        "id": "minecraft:cobblestone"
+      {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:base_stone_overworld"
       },
-      "target": {
-        "block": "minecraft:dirt",
-        "predicate_type": "minecraft:block_match"
+      {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+          "rawlands:limestone",
+          "rawlands:weathered_limestone"
+        ]
       }
-    },
-    {
-      "state": {
-        "id": "minecraft:cobblestone"
-      },
-      "target": {
-        "block": "minecraft:grass_block",
-        "predicate_type": "minecraft:block_match"
-      }
-    }
-  ]
+    ]
+  }
 }

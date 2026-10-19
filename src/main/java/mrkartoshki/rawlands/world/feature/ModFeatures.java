@@ -1,7 +1,9 @@
 package mrkartoshki.rawlands.world.feature;
 
 import mrkartoshki.rawlands.Rawlands;
-import mrkartoshki.rawlands.block.ModBlocks;
+import mrkartoshki.rawlands.world.tree.SculptedTrunkPlacer;
+import mrkartoshki.rawlands.world.tree.ClusterFoliagePlacer;
+import mrkartoshki.rawlands.world.placement.HabitatFilter;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -40,18 +42,6 @@ public class ModFeatures {
             5, 4, 0.32, 4, 3, 0.0, 0.05
         );
 
-    public static final Feature OLIVE_TREE =
-        new ProceduralTreeFeature(
-            Blocks.OAK_LOG.defaultBlockState(), ModBlocks.OLIVE_LEAVES.defaultBlockState(),
-            3, 2, 0.5, 4, 2, 0.35, 0.0
-        );
-
-    public static final Feature OLIVE_TREE_ALT =
-        new ProceduralTreeFeature(
-            Blocks.OAK_LOG.defaultBlockState(), ModBlocks.OLIVE_LEAVES.defaultBlockState(),
-            4, 3, 0.5, 5, 3, 0.4, 0.0
-        );
-
     public static final Feature AZALEA_TREE =
         new SmallAzaleaTreeFeature();
 
@@ -65,6 +55,9 @@ public class ModFeatures {
         new SequoiaTreeFeature();
 
     public static void register() {
+        SculptedTrunkPlacer.register();
+        ClusterFoliagePlacer.register();
+        HabitatFilter.register();
         Registry.register(
             BuiltInRegistries.FEATURE_TYPE,
             Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "dead_coral_tree"),
@@ -109,16 +102,6 @@ public class ModFeatures {
             BuiltInRegistries.FEATURE_TYPE,
             Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "mosswood_forest_oak_tree"),
             MOSSWOOD_FOREST_OAK_TREE.codec()
-        );
-        Registry.register(
-            BuiltInRegistries.FEATURE_TYPE,
-            Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "olive_tree"),
-            OLIVE_TREE.codec()
-        );
-        Registry.register(
-            BuiltInRegistries.FEATURE_TYPE,
-            Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "olive_tree_alt"),
-            OLIVE_TREE_ALT.codec()
         );
         Registry.register(
             BuiltInRegistries.FEATURE_TYPE,

@@ -19,6 +19,12 @@
       }
     },
     {
+      "type": "rawlands:habitat",
+      "min": -1.4,
+      "max": -0.16,
+      "edge": 0.12
+    },
+    {
       "type": "minecraft:biome"
     }
   ]

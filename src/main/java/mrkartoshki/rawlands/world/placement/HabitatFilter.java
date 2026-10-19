@@ -1,0 +1,39 @@
+package mrkartoshki.rawlands.world.placement;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import mrkartoshki.rawlands.Rawlands;
+import mrkartoshki.rawlands.world.Geology;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.levelgen.placement.PlacementContext;
+import net.minecraft.world.level.levelgen.placement.PlacementFilter;
+
+public record HabitatFilter(float min, float max, float edge) implements PlacementFilter {
+    private static final MapCodec<HabitatFilter> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+        Codec.FLOAT.fieldOf("min").forGetter(HabitatFilter::min),
+        Codec.FLOAT.fieldOf("max").forGetter(HabitatFilter::max),
+        Codec.floatRange(0, 1).optionalFieldOf("edge", 0.12f).forGetter(HabitatFilter::edge)
+    ).apply(instance, HabitatFilter::new));
+
+    public static void register() {
+        Registry.register(BuiltInRegistries.PLACEMENT_MODIFIER_TYPE,
+            Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "habitat"), CODEC);
+    }
+
+    @Override
+    public boolean shouldPlace(PlacementContext context, RandomSource random, BlockPos pos) {
+        double value = Geology.habitat(context.getLevel().getSeed(), pos.getX(), pos.getZ());
+        double depth = Math.min(value - min, max - value);
+        return depth > 0 && (depth >= edge || random.nextDouble() < Geology.smooth(depth / edge));
+    }
+
+    @Override
+    public MapCodec<HabitatFilter> codec() {
+        return CODEC;
+    }
+}

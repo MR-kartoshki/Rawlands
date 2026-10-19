@@ -3,7 +3,7 @@
   "placement": [
     {
       "type": "minecraft:count",
-      "count": 2
+      "count": 12
     },
     {
       "type": "minecraft:in_square"
@@ -17,6 +17,12 @@
       "predicate": {
         "type": "minecraft:replaceable"
       }
+    },
+    {
+      "type": "rawlands:habitat",
+      "min": -0.19,
+      "max": 0.24,
+      "edge": 0.12
     },
     {
       "type": "minecraft:biome"

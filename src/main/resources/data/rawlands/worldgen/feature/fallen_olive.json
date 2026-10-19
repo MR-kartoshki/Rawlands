@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:fallen_tree",
+  "log_length": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 3,
+    "max_inclusive": 7
+  },
+  "trunk_provider": {
+    "id": "rawlands:olive_log",
+    "properties": {
+      "axis": "y"
+    }
+  },
+  "log_decorators": [],
+  "stump_decorators": []
+}

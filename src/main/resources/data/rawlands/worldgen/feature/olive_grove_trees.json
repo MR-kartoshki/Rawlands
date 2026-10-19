@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:weighted_random_selector",
+  "features": [
+    {
+      "data": {
+        "feature": "rawlands:olive_tree",
+        "placement": []
+      },
+      "weight": 26
+    },
+    {
+      "data": {
+        "feature": "rawlands:olive_tree_alt",
+        "placement": []
+      },
+      "weight": 65
+    },
+    {
+      "data": {
+        "feature": "rawlands:olive_tree_ancient",
+        "placement": []
+      },
+      "weight": 9
+    }
+  ]
+}

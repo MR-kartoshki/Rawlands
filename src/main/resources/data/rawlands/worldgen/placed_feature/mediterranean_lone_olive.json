@@ -1,0 +1,29 @@
+{
+  "feature": "rawlands:olive_tree_ancient",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 39
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "rawlands:habitat",
+      "min": -0.15,
+      "max": 0.62,
+      "edge": 0.12
+    },
+    {
+      "type": "minecraft:surface_water_depth_filter",
+      "max_water_depth": 0
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

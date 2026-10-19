@@ -1,10 +1,13 @@
 package mrkartoshki.rawlands;
 
 import mrkartoshki.rawlands.block.ModBlocks;
+import mrkartoshki.rawlands.block.ExpansionBlocks;
 import mrkartoshki.rawlands.world.biome.ModBiomes;
 import mrkartoshki.rawlands.world.biome.RawlandsRegion;
 import mrkartoshki.rawlands.world.surface.BiomeKeyRuleSource;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.material.MaterialRules;
 import net.minecraft.world.level.levelgen.placement.CaveSurface;
@@ -43,6 +46,20 @@ public class RawlandsTerraBlender implements TerraBlenderApi {
                                         MaterialRules.ifTrue(UNDER_FLOOR,
                                                 MaterialRules.state(ModBlocks.SALT_BLOCK.defaultBlockState()))
                                 )
+                        ),
+                        new BiomeKeyRuleSource(ModBiomes.MEDITERRANEAN_SCRUBLAND,
+                                MaterialRules.ifTrue(MaterialRules.abovePreliminarySurface(),
+                                        MaterialRules.sequence(
+                                                MaterialRules.ifTrue(ON_FLOOR, MaterialRules.sequence(
+                                                        MaterialRules.ifTrue(MaterialRules.steep(),
+                                                                MaterialRules.state(ExpansionBlocks.LIMESTONE.defaultBlockState())),
+                                                        MaterialRules.ifTrue(MaterialRules.noiseCondition2d(
+                                                                        ResourceKey.create(Registries.NOISE, Identifier.withDefaultNamespace("surface")), 0.34),
+                                                                MaterialRules.state(ExpansionBlocks.WEATHERED_LIMESTONE.defaultBlockState()))
+                                                )),
+                                                MaterialRules.ifTrue(UNDER_FLOOR, MaterialRules.ifTrue(MaterialRules.steep(),
+                                                        MaterialRules.state(ExpansionBlocks.LIMESTONE.defaultBlockState())))
+                                        ))
                         ),
                         // FLOODED_DELTA: mud only where flooded (at/below water level); above water gets vanilla grass
                         new BiomeKeyRuleSource(ModBiomes.FLOODED_DELTA,

@@ -189,7 +189,12 @@
       "rawlands:mediterranean_short_dry_grass",
       "rawlands:mediterranean_tall_dry_grass",
       "rawlands:mediterranean_dandelion",
-      "rawlands:mediterranean_poppy"
+      "rawlands:mediterranean_poppy",
+      "rawlands:mediterranean_lone_olive",
+      "rawlands:mediterranean_fallen_olive",
+      "rawlands:mediterranean_litter",
+      "rawlands:mediterranean_stonecrop",
+      "rawlands:mediterranean_rock_orchid"
     ],
     [
       "minecraft:freeze_top_layer"
