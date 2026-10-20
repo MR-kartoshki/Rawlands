@@ -39,9 +39,9 @@ import net.minecraft.world.level.block.WallHangingSignBlock;
 import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
-import static mrkartoshki.rawlands.block.ModBlocks.register;
 import static mrkartoshki.rawlands.block.ModBlocks.registerBlockOnly;
 
 public final class WoodFamily {
@@ -93,13 +93,13 @@ public final class WoodFamily {
                 .overrideLootTable(hangingSign.getLootTable()).overrideDescription(hangingSign.getDescriptionId())));
         shelf = registerBlockOnly(name + "_shelf", new ShelfBlock(copy(name + "_shelf", Blocks.OAK_SHELF, color)));
 
-        registerItem(name + "_door", new DoubleHighBlockItem(door, itemProperties(name + "_door")));
+        registerItem(name + "_door", new DoubleHighBlockItem(door, fuel(name + "_door", ContextIntProviders.COOKING_TIME_WOOD_ITEMS_SMALL)));
         registerItem(name + "_sign", new StandingAndWallBlockItem(sign, wallSign, Direction.DOWN,
-            itemProperties(name + "_sign").signText().stacksTo(16)));
+            fuel(name + "_sign", ContextIntProviders.COOKING_TIME_WOOD_ITEMS_SMALL).signText().stacksTo(16)));
         registerItem(name + "_hanging_sign", new HangingSignItem(hangingSign, wallHangingSign,
             itemProperties(name + "_hanging_sign").signText().stacksTo(16)
                 .cookingFuel(ContextIntProviders.COOKING_TIME_HANGING_SIGNS)));
-        registerItem(name + "_shelf", new BlockItem(shelf, itemProperties(name + "_shelf")
+        registerItem(name + "_shelf", new BlockItem(shelf, fuel(name + "_shelf", ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)
             .component(DataComponents.CONTAINER, ItemContainerContents.EMPTY)));
 
         var flammables = FlammableBlockRegistry.getDefaultInstance();
@@ -110,6 +110,24 @@ public final class WoodFamily {
             door, trapdoor, button, plate, sign, hangingSign, shelf);
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS)
             .register(output -> blocks.forEach(output::accept));
+    }
+
+    private static Block register(String name, Block block) {
+        Block registered = registerBlockOnly(name, block);
+        ResourceKey<ContextIntProvider> burnTime;
+        if (block instanceof SlabBlock) {
+            burnTime = ContextIntProviders.COOKING_TIME_WOOD_SLABS;
+        } else if (block instanceof ButtonBlock) {
+            burnTime = ContextIntProviders.COOKING_TIME_WOOD_ITEMS_EXTRA_SMALL;
+        } else {
+            burnTime = ContextIntProviders.COOKING_TIME_WOOD_BLOCKS;
+        }
+        registerItem(name, new BlockItem(registered, fuel(name, burnTime)));
+        return registered;
+    }
+
+    private static Item.Properties fuel(String name, ResourceKey<ContextIntProvider> time) {
+        return itemProperties(name).cookingFuel(time);
     }
 
     private static BlockBehaviour.Properties copy(String name, Block template, MapColor color) {
