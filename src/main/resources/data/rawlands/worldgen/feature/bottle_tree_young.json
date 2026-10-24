@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:tree",
+  "trunk_placer": {
+    "type": "rawlands:sculpted_trunk",
+    "base_height": 3,
+    "height_rand_a": 2,
+    "height_rand_b": 0,
+    "form": "bottle",
+    "spread": 1,
+    "roots": "rawlands:bottle_tree_root",
+    "branches": "rawlands:bottle_tree_branch"
+  },
+  "foliage_placer": {
+    "type": "rawlands:cluster_foliage",
+    "radius": 1,
+    "offset": 0,
+    "height": 1,
+    "gaps": 0.18,
+    "flowers": "rawlands:flowering_bottle_tree_leaves",
+    "flower_chance": 0.12
+  },
+  "trunk_provider": {
+    "id": "rawlands:bottle_tree_log",
+    "properties": {
+      "axis": "y"
+    }
+  },
+  "foliage_provider": {
+    "id": "rawlands:bottle_tree_leaves"
+  },
+  "minimum_size": {
+    "type": "minecraft:two_layers_feature_size",
+    "limit": 1,
+    "lower_size": 0,
+    "upper_size": 0
+  },
+  "below_trunk_provider": {
+    "type": "minecraft:rule_based",
+    "rules": []
+  },
+  "decorators": [],
+  "ignore_vines": true
+}

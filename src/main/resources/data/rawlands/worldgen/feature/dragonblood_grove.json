@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:weighted_random_selector",
+  "features": [
+    {
+      "data": {
+        "feature": "rawlands:dragonblood_young",
+        "placement": []
+      },
+      "weight": 45
+    },
+    {
+      "data": {
+        "feature": "rawlands:dragonblood_mature",
+        "placement": []
+      },
+      "weight": 47
+    },
+    {
+      "data": {
+        "feature": "rawlands:dragonblood_ancient",
+        "placement": []
+      },
+      "weight": 8
+    }
+  ]
+}

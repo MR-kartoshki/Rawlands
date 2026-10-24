@@ -1,0 +1,25 @@
+{
+  "feature": "rawlands:fallen_dragonblood",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 27
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "rawlands:habitat",
+      "min": 0.11,
+      "max": 0.79,
+      "edge": 0.12
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

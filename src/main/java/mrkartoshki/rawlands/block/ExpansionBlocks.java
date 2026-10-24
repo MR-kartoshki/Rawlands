@@ -41,7 +41,7 @@ import static mrkartoshki.rawlands.block.ModBlocks.properties;
 import static mrkartoshki.rawlands.block.ModBlocks.register;
 
 public final class ExpansionBlocks {
-    private static final TagKey<Block> ROCK_GROWTH = TagKey.create(Registries.BLOCK, id("rock_growth"));
+    public static final TagKey<Block> ROCK_GROWTH = TagKey.create(Registries.BLOCK, id("rock_growth"));
 
     public static final Block OLIVE_LEAF_LITTER = litter("olive_leaf_litter");
     public static final Block DRY_LEAF_LITTER = litter("dry_leaf_litter");
@@ -209,7 +209,7 @@ public final class ExpansionBlocks {
             .map(feature -> ResourceKey.create(Registries.FEATURE, id(feature))).toList();
         var grow = new TreeGrower(name, WeightedList.of(keys.stream()
             .map(key -> new net.minecraft.util.random.Weighted<>(key, 1)).toList()), WeightedList.of(), WeightedList.of(), null);
-        return register(name, new SaplingBlock(grow, plantProperties(name)) {
+        return register(name, new SaplingBlock(grow, plantProperties(name).randomTicks()) {
             @Override
             protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
                 return super.mayPlaceOn(state, level, pos) || state.is(ROCK_GROWTH);

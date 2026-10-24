@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:weighted_random_selector",
+  "features": [
+    {
+      "data": {
+        "feature": "rawlands:bottle_tree_young",
+        "placement": []
+      },
+      "weight": 32
+    },
+    {
+      "data": {
+        "feature": "rawlands:bottle_tree_mature",
+        "placement": []
+      },
+      "weight": 52
+    },
+    {
+      "data": {
+        "feature": "rawlands:flowering_bottle_tree",
+        "placement": []
+      },
+      "weight": 16
+    }
+  ]
+}

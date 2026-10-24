@@ -1,0 +1,39 @@
+{
+  "feature": "rawlands:dragonblood_woodland_rock_succulent",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 10
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "rawlands:habitat",
+      "min": -0.92,
+      "max": -0.31,
+      "edge": 0.12
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:air"
+      }
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:would_survive",
+        "state": "rawlands:rock_succulent"
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

@@ -144,7 +144,7 @@ public final class ModBlocks {
 	);
 
 	public static final Block OLIVE_SAPLING = register("olive_sapling",new OliveSaplingBlock(OliveSaplingBlock.OLIVE_TREE,
-			properties("olive_sapling").mapColor(MapColor.PLANT).instabreak().noCollision().sound(SoundType.GRASS)), ContextIntProviders.COMPOSTABLE_LOW);
+			properties("olive_sapling").mapColor(MapColor.PLANT).randomTicks().instabreak().noCollision().sound(SoundType.GRASS)), ContextIntProviders.COMPOSTABLE_LOW);
 
 
 	public static final Block SEQUOIA_LOG = register(

@@ -1,0 +1,25 @@
+{
+  "feature": "rawlands:bottle_tree_grove",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 2
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "rawlands:habitat",
+      "min": -0.24,
+      "max": 0.45,
+      "edge": 0.12
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

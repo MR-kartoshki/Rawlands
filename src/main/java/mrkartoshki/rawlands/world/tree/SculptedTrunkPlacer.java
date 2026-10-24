@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import mrkartoshki.rawlands.Rawlands;
+import mrkartoshki.rawlands.world.feature.FeatureBounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
@@ -30,7 +31,8 @@ public final class SculptedTrunkPlacer extends TrunkPlacer {
             StringRepresentable.fromEnum(Form::values).fieldOf("form").forGetter(placer -> placer.form),
             BlockState.CODEC.optionalFieldOf("roots").forGetter(placer -> placer.roots),
             BlockState.CODEC.optionalFieldOf("branches").forGetter(placer -> placer.branches),
-            Codec.intRange(1, 7).fieldOf("spread").forGetter(placer -> placer.spread)
+            Codec.intRange(1, 7).fieldOf("spread").forGetter(placer -> placer.spread),
+            BlockState.CODEC.optionalFieldOf("resin_log").forGetter(placer -> placer.resinLog)
         )).apply(instance, SculptedTrunkPlacer::new));
     private static final TrunkPlacerType<SculptedTrunkPlacer> TYPE = Registry.register(
         BuiltInRegistries.TRUNK_PLACER_TYPE, Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "sculpted_trunk"),
@@ -40,14 +42,16 @@ public final class SculptedTrunkPlacer extends TrunkPlacer {
     private final Optional<BlockState> roots;
     private final Optional<BlockState> branches;
     private final int spread;
+    private final Optional<BlockState> resinLog;
 
     private SculptedTrunkPlacer(int height, int randomA, int randomB, Form form, Optional<BlockState> roots,
-                                Optional<BlockState> branches, int spread) {
+                                Optional<BlockState> branches, int spread, Optional<BlockState> resinLog) {
         super(height, randomA, randomB);
         this.form = form;
         this.roots = roots;
         this.branches = branches;
         this.spread = spread;
+        this.resinLog = resinLog;
     }
 
     public static void register() {}
@@ -111,7 +115,7 @@ public final class SculptedTrunkPlacer extends TrunkPlacer {
         if (height >= 8 || form == Form.BOTTLE) {
             for (Direction side : Direction.Plane.HORIZONTAL) {
                 BlockPos root = origin.relative(side, form == Form.BOTTLE ? 2 : 1);
-                if (level.ensureCanWrite(root) && level.getBlockState(root.below()).isSolid()
+                if (FeatureBounds.canWrite(level, root) && level.getBlockState(root.below()).isSolid()
                     && (form != Form.BOTTLE || level.getBlockState(origin.relative(side)).is(logBlock(tree, level, random, origin)))) {
                     put(level, setter, random, root, tree, side.getAxis(), roots);
                 }
@@ -133,6 +137,13 @@ public final class SculptedTrunkPlacer extends TrunkPlacer {
         if (form != Form.OLIVE || height <= 5) {
             foliage.add(new FoliageAttachment(top.above(form == Form.UMBRELLA ? 2 : 1), 0, false));
         }
+        if (height >= 7 && resinLog.isPresent() && random.nextInt(3) == 0) {
+            BlockPos bark = origin.above(random.nextInt(3));
+            BlockState outer = level.getBlockState(bark);
+            if (outer.is(logBlock(tree, level, random, bark))) {
+                setter.accept(bark, resinLog.get().setValue(RotatedPillarBlock.AXIS, outer.getValue(RotatedPillarBlock.AXIS)));
+            }
+        }
         return foliage;
     }
 
@@ -145,10 +156,13 @@ public final class SculptedTrunkPlacer extends TrunkPlacer {
             for (Direction.Axis axis : Direction.Axis.values()) {
                 int delta = axis.choose(target.getX() - tip.getX(), target.getY() - tip.getY(), target.getZ() - tip.getZ());
                 if (delta == 0) continue;
-                BlockPos next = tip.relative(Direction.fromAxisAndDirection(axis,
-                    delta > 0 ? Direction.AxisDirection.POSITIVE : Direction.AxisDirection.NEGATIVE));
-                if (!put(level, setter, random, next, tree, axis, branches)) return tip;
-                tip = next;
+                Direction direction = Direction.fromAxisAndDirection(axis,
+                    delta > 0 ? Direction.AxisDirection.POSITIVE : Direction.AxisDirection.NEGATIVE);
+                for (int step = 0; step < Math.abs(delta); step++) {
+                    BlockPos next = tip.relative(direction);
+                    if (!put(level, setter, random, next, tree, axis, branches)) return tip;
+                    tip = next;
+                }
             }
         }
         return tip;
@@ -156,7 +170,7 @@ public final class SculptedTrunkPlacer extends TrunkPlacer {
 
     private boolean put(WorldGenLevel level, BiConsumer<BlockPos, BlockState> setter, RandomSource random,
                         BlockPos pos, TreeFeature tree, Direction.Axis axis, Optional<BlockState> override) {
-        if (!level.ensureCanWrite(pos)) return false;
+        if (!FeatureBounds.canWrite(level, pos)) return false;
         BlockState current = level.getBlockState(pos);
         if (current.is(logBlock(tree, level, random, pos)) || override.filter(state -> current.is(state.getBlock())).isPresent()) {
             return true;

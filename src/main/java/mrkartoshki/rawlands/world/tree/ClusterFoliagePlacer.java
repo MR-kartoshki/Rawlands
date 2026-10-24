@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import mrkartoshki.rawlands.Rawlands;
+import mrkartoshki.rawlands.world.feature.FeatureBounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -68,7 +69,7 @@ public final class ClusterFoliagePlacer extends FoliagePlacer {
                         continue;
                     }
                     pos.setWithOffset(center, dx, dy, dz);
-                    if (!level.ensureCanWrite(pos) || setter.isSet(pos)) continue;
+                    if (!FeatureBounds.canWrite(level, pos) || setter.isSet(pos)) continue;
                     if (flowersForCluster == null) {
                         tryPlaceLeaf(level, setter, random, tree, pos);
                     } else if (TreeFeature.validTreePos(level, pos)

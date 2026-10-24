@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "rawlands:dragonblood_log",
+    "rawlands:dragonblood_resin"
+  ],
+  "result": {
+    "id": "rawlands:resin_coated_dragonblood_log"
+  }
+}
