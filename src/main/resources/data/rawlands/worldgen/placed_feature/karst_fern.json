@@ -1,0 +1,39 @@
+{
+  "feature": "rawlands:karst_fern",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 4
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "rawlands:habitat",
+      "min": 0.22,
+      "max": 1.5,
+      "edge": 0.12
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:air"
+      }
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:would_survive",
+        "state": "minecraft:fern"
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

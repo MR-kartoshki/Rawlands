@@ -1,9 +1,25 @@
 {
   "feature": "rawlands:salt_flat_brine_pool",
   "placement": [
-    { "type": "minecraft:rarity_filter", "chance": 25 },
-    { "type": "minecraft:in_square" },
-    { "type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG" },
-    { "type": "minecraft:biome" }
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 3
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "rawlands:habitat",
+      "min": 0.19,
+      "max": 1.45,
+      "edge": 0.12
+    },
+    {
+      "type": "minecraft:biome"
+    }
   ]
 }

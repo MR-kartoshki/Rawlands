@@ -1,0 +1,25 @@
+{
+  "feature": "rawlands:karst_travertine_terraces",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 3
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "rawlands:habitat",
+      "min": -0.45,
+      "max": 0.94,
+      "edge": 0.12
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

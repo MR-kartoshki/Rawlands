@@ -58,6 +58,11 @@ public class ModFeatures {
         SculptedTrunkPlacer.register();
         ClusterFoliagePlacer.register();
         HabitatFilter.register();
+        Registry.register(BuiltInRegistries.FEATURE_TYPE, Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "limestone_arch"), LimestoneArchFeature.CODEC);
+        Registry.register(BuiltInRegistries.FEATURE_TYPE, Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "mineral_pools"), MineralPoolsFeature.CODEC);
+        Registry.register(BuiltInRegistries.FEATURE_TYPE, Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "mineral_formations"), MineralFormationsFeature.CODEC);
+        Registry.register(BuiltInRegistries.FEATURE_TYPE, Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "cliff_growth"), CliffGrowthFeature.CODEC);
+        Registry.register(BuiltInRegistries.FEATURE_TYPE, Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "salt_collapse"), SaltCollapseFeature.CODEC);
         Registry.register(
             BuiltInRegistries.FEATURE_TYPE,
             Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "dead_coral_tree"),

@@ -36,6 +36,11 @@ public final class ModBiomes {
     public static final ResourceKey<Biome> FJORDS                  = key("fjords");
     public static final ResourceKey<Biome> SEQUOIA_FOREST          = key("sequoia_forest");
 
+    public static final ResourceKey<Biome> DRAGONBLOOD_WOODLAND = key("dragonblood_woodland");
+
+    public static final ResourceKey<Biome> KARST_HIGHLANDS = key("karst_highlands");
+    public static final ResourceKey<Biome> SALT_CAVERNS = key("salt_caverns");
+
     public static final List<ResourceKey<Biome>> ALL = List.of(
         SALT_FLAT,
         SHRUBLAND,
@@ -61,7 +66,10 @@ public final class ModBiomes {
         FUNGI_FOREST,
         DUNE_SEA,
         FJORDS,
-        SEQUOIA_FOREST
+        SEQUOIA_FOREST,
+        DRAGONBLOOD_WOODLAND,
+        KARST_HIGHLANDS,
+        SALT_CAVERNS
     );
 
     private ModBiomes() {}

@@ -1,0 +1,25 @@
+{
+  "feature": "rawlands:karst_cave_formations",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 2
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "rawlands:habitat",
+      "min": -1.5,
+      "max": 1.5,
+      "edge": 0.12
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}
