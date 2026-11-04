@@ -86,18 +86,20 @@
     "grass_color": "#e8e8e1",
     "water_color": "#b0d0e8"
   },
-  "carvers": [],
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode",
-      "rawlands:salt_flat_surface",
-      "rawlands:salt_flat_fine_salt_surface",
-      "rawlands:salt_flat_coarse_salt_surface"
+      "rawlands:salt_flat_brine_pool",
+      "rawlands:salt_flat_collapse"
     ],
     [
       "minecraft:fossil_upper",
@@ -139,17 +141,12 @@
       "rawlands:salt_flat_salt_block_ore"
     ],
     [],
-    [
-      "minecraft:spring_water",
-      "minecraft:spring_lava"
-    ],
+    [],
     [
       "minecraft:glow_lichen",
       "rawlands:salt_flat_dead_bush",
-      "rawlands:salt_flat_brine_pool"
+      "rawlands:salt_flat_island_stonecrop"
     ],
-    [
-      "minecraft:freeze_top_layer"
-    ]
+    []
   ]
 }

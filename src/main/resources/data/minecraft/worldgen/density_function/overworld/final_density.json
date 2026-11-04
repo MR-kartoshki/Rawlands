@@ -1,0 +1,7 @@
+{
+  "type": "rawlands:regional_formations",
+  "base": "rawlands:vanilla_final_density",
+  "cavern_mask": "rawlands:salt_caverns/mask",
+  "arch_mask": "rawlands:karst/mask",
+  "surface": "minecraft:overworld/preliminary_surface_level"
+}

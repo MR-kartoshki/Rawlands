@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "rawlands:regional_height",
+    "form": "salt_basin"
+  }
+}

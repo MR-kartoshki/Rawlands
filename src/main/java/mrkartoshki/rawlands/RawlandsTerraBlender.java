@@ -5,6 +5,7 @@ import mrkartoshki.rawlands.block.ExpansionBlocks;
 import mrkartoshki.rawlands.world.biome.ModBiomes;
 import mrkartoshki.rawlands.world.biome.RawlandsRegion;
 import mrkartoshki.rawlands.world.surface.BiomeKeyRuleSource;
+import mrkartoshki.rawlands.world.surface.GeologySurfaceRule;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.Registries;
@@ -35,18 +36,14 @@ public class RawlandsTerraBlender implements TerraBlenderApi {
                 MaterialRuleManager.RuleCategory.OVERWORLD,
                 Rawlands.MOD_ID,
                 registries -> MaterialRules.sequence(
-                        // SALT_FLAT: coarse salt on top, thin salt layer below, then vanilla
-                        // stone. DEEP_UNDER_FLOOR is intentionally omitted: cave carvers dig
-                        // through the pre-painted surface layer, so any salt painted deep would
-                        // be exposed on cave walls. Two blocks of salt is enough for the visual.
                         new BiomeKeyRuleSource(ModBiomes.SALT_FLAT,
-                                MaterialRules.sequence(
-                                        MaterialRules.ifTrue(ON_FLOOR,
-                                                MaterialRules.state(ModBlocks.SALT_BLOCK.defaultBlockState())),
-                                        MaterialRules.ifTrue(UNDER_FLOOR,
-                                                MaterialRules.state(ModBlocks.SALT_BLOCK.defaultBlockState()))
-                                )
-                        ),
+                                new GeologySurfaceRule(GeologySurfaceRule.Kind.SALT_FLAT)),
+                        new BiomeKeyRuleSource(ModBiomes.SALT_CAVERNS,
+                                new GeologySurfaceRule(GeologySurfaceRule.Kind.SALT_CAVERNS)),
+                        new BiomeKeyRuleSource(ModBiomes.KARST_HIGHLANDS,
+                                new GeologySurfaceRule(GeologySurfaceRule.Kind.KARST)),
+                        new BiomeKeyRuleSource(ModBiomes.DRAGONBLOOD_WOODLAND,
+                                new GeologySurfaceRule(GeologySurfaceRule.Kind.DRAGONBLOOD)),
                         new BiomeKeyRuleSource(ModBiomes.MEDITERRANEAN_SCRUBLAND,
                                 MaterialRules.ifTrue(MaterialRules.abovePreliminarySurface(),
                                         MaterialRules.sequence(

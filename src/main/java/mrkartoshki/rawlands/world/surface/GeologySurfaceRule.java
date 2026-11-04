@@ -1,0 +1,136 @@
+package mrkartoshki.rawlands.world.surface;
+
+import com.mojang.serialization.MapCodec;
+import mrkartoshki.rawlands.Rawlands;
+import mrkartoshki.rawlands.block.ExpansionBlocks;
+import mrkartoshki.rawlands.block.ModBlocks;
+import mrkartoshki.rawlands.world.Geology;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.material.MaterialRuleContext;
+import net.minecraft.world.level.levelgen.material.rule.MaterialRule;
+import net.minecraft.world.level.levelgen.material.rule.RuleEvaluator;
+
+public record GeologySurfaceRule(Kind kind) implements MaterialRule {
+    private static final MapCodec<GeologySurfaceRule> CODEC = StringRepresentable.fromEnum(Kind::values)
+        .fieldOf("kind").xmap(GeologySurfaceRule::new, GeologySurfaceRule::kind);
+
+    public static void register() {
+        Registry.register(BuiltInRegistries.MATERIAL_RULE_TYPE,
+            Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "geology"), CODEC);
+    }
+
+    @Override
+    public MapCodec<GeologySurfaceRule> codec() {
+        return CODEC;
+    }
+
+    @Override
+    public RuleEvaluator compile(MaterialRuleContext context) {
+        long seed = Geology.seed(context.getOrCreateRandomFactory(Geology.REGION));
+        return switch (kind) {
+            case DRAGONBLOOD -> (x, y, z) -> dragonblood(context, seed, x, y, z);
+            case KARST -> (x, y, z) -> karst(context, seed, x, y, z);
+            case SALT_FLAT -> (x, y, z) -> saltFlat(context, seed, x, y, z);
+            case SALT_CAVERNS -> (x, y, z) -> saltCaverns(context, seed, x, y, z);
+        };
+    }
+
+    private static BlockState dragonblood(MaterialRuleContext context, long seed, int x, int y, int z) {
+        int depth = context.stoneDepthAbove();
+        if (depth > 4 || y < context.getMinSurfaceLevel()) return null;
+
+        double habitat = Geology.habitat(seed, x, z);
+        if (habitat < -0.51 && (depth <= 2 || steep(context))) {
+            return (depth == 1 ? ExpansionBlocks.ROCKY_PLATEAU : ExpansionBlocks.LIMESTONE).defaultBlockState();
+        }
+        if (depth == 1) {
+            if (steep(context)) return ExpansionBlocks.ROCKY_RED_SOIL.defaultBlockState();
+            if (habitat < -0.24) return ExpansionBlocks.LIMESTONE_SCATTER.defaultBlockState();
+            if (habitat > 0.25) return ExpansionBlocks.DRY_GRASS.defaultBlockState();
+        }
+        return (depth > 1 && habitat > 0.12 ? ExpansionBlocks.ROOTED_RED_SOIL : ExpansionBlocks.RED_SOIL).defaultBlockState();
+    }
+
+    private static BlockState karst(MaterialRuleContext context, long seed, int x, int y, int z) {
+        int depth = context.stoneDepthAbove();
+        if (y < context.getMinSurfaceLevel() - 22 || depth > 7) return null;
+        double habitat = Geology.habitat(seed, x, z);
+        boolean rockFace = steep(context) || habitat < -0.27 || y < context.getMinSurfaceLevel();
+        if (!rockFace && depth <= 3) {
+            if (depth > 1) return ExpansionBlocks.ROCKY_SOIL.defaultBlockState();
+            if (habitat > 0.02) return ExpansionBlocks.KARST_GRASS.defaultBlockState();
+            return ExpansionBlocks.LIMESTONE_RUBBLE.defaultBlockState();
+        }
+        if (depth > 4 && !rockFace) return null;
+        double warp = 7 * Geology.noise(seed ^ Geology.STRATA, x / 43.0, z / 43.0);
+        int layer = Math.floorMod(Mth.floor(y + warp), 17);
+        if (layer < 4) return ExpansionBlocks.WEATHERED_LIMESTONE.defaultBlockState();
+        if (layer < 10) return ExpansionBlocks.LAYERED_LIMESTONE.defaultBlockState();
+        if (layer < 14) return ExpansionBlocks.LIMESTONE.defaultBlockState();
+        return (habitat > 0.26 ? ExpansionBlocks.MOSSY_LIMESTONE : ExpansionBlocks.LIMESTONE).defaultBlockState();
+    }
+
+    private static BlockState saltFlat(MaterialRuleContext context, long seed, int x, int y, int z) {
+        int depth = context.stoneDepthAbove();
+        if (depth > 2 || y < context.getMinSurfaceLevel() - 6) return null;
+
+        double habitat = Geology.habitat(seed, x, z);
+        if (y >= 78 && steep(context)) {
+            return (depth == 1 ? ExpansionBlocks.ROCKY_SOIL : ExpansionBlocks.LIMESTONE).defaultBlockState();
+        }
+        if (depth == 2) {
+            return (habitat > 0.47 ? ExpansionBlocks.PINK_SALT : ModBlocks.SALT_BLOCK).defaultBlockState();
+        }
+        if (y < context.getSeaLevel() || habitat > 0.57) {
+            return (habitat > 0.72 ? ExpansionBlocks.PINK_SALT : ExpansionBlocks.BRINE_CRUST).defaultBlockState();
+        }
+
+        double seam = Geology.cellBoundary(seed, x, z);
+        if (seam < 0.63) return ModBlocks.COARSE_SALT.defaultBlockState();
+        if (seam < 1.16) return ModBlocks.SALT_BLOCK.defaultBlockState();
+        return ModBlocks.FINE_SALT.defaultBlockState();
+    }
+
+    private static BlockState saltCaverns(MaterialRuleContext context, long seed, int x, int y, int z) {
+        if (y < -31 || y > 49 || Math.min(context.stoneDepthAbove(), context.stoneDepthBelow()) > 4) return null;
+
+        double composition = Geology.noise(seed ^ Geology.STRATA, x / 33.0, y / 16.0, z / 33.0);
+        if (composition < -0.27) return null;
+        if (context.stoneDepthAbove() == 1 && Math.abs((long) context.waterHeight() - y) <= 3) {
+            return (composition > 0.43 ? ExpansionBlocks.BRINE_CRUST : ModBlocks.FINE_SALT).defaultBlockState();
+        }
+        if (composition > 0.46 && (context.stoneDepthAbove() == 1 || context.stoneDepthBelow() == 1)) {
+            return ExpansionBlocks.HALITE.defaultBlockState();
+        }
+        double warp = 5 * Geology.noise(seed ^ Geology.STRATA, x / 58.0, z / 58.0);
+        int layer = Math.floorMod(Mth.floor(y + warp), 16);
+        if (layer < 4) return (composition > 0.1 ? ExpansionBlocks.PINK_SALT : ExpansionBlocks.LAYERED_SALT).defaultBlockState();
+        if (layer < 10) return ExpansionBlocks.LAYERED_SALT.defaultBlockState();
+        if (layer < 13) return ModBlocks.SALT_BLOCK.defaultBlockState();
+        return (context.stoneDepthAbove() == 1 ? ModBlocks.COARSE_SALT : ExpansionBlocks.SALT_DRIPSTONE_BLOCK).defaultBlockState();
+    }
+
+    private static boolean steep(MaterialRuleContext context) {
+        return Math.abs(context.surfaceGradientX()) + Math.abs(context.surfaceGradientZ()) >= 4;
+    }
+
+    public enum Kind implements StringRepresentable {
+        DRAGONBLOOD("dragonblood"), KARST("karst"), SALT_FLAT("salt_flat"), SALT_CAVERNS("salt_caverns");
+
+        private final String name;
+
+        Kind(String name) {
+            this.name = name;
+        }
+
+        @Override
+        public String getSerializedName() {
+            return name;
+        }
+    }
+}

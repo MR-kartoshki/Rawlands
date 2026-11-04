@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "rawlands:biome_gate",
+    "biomes": [
+      "rawlands:salt_caverns"
+    ],
+    "blur_radius": 3,
+    "input": 1,
+    "underground": true
+  }
+}

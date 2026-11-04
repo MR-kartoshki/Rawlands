@@ -25,6 +25,9 @@
     "rawlands:sequoia_forest",
     "rawlands:shrubland",
     "rawlands:subalpine_meadow",
-    "rawlands:temperate_rainforest"
+    "rawlands:temperate_rainforest",
+    "rawlands:dragonblood_woodland",
+    "rawlands:salt_caverns",
+    "rawlands:karst_highlands"
   ]
 }

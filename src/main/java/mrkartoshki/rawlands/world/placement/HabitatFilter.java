@@ -27,7 +27,9 @@ public record HabitatFilter(float min, float max, float edge) implements Placeme
 
     @Override
     public boolean shouldPlace(PlacementContext context, RandomSource random, BlockPos pos) {
-        double value = Geology.habitat(context.getLevel().getSeed(), pos.getX(), pos.getZ());
+        var randomState = context.getLevel().getLevel().getChunkSource().randomState();
+        long seed = Geology.seed(randomState.getOrCreateRandomFactory(Geology.REGION));
+        double value = Geology.habitat(seed, pos.getX(), pos.getZ());
         double depth = Math.min(value - min, max - value);
         return depth > 0 && (depth >= edge || random.nextDouble() < Geology.smooth(depth / edge));
     }

@@ -3,6 +3,7 @@ package mrkartoshki.rawlands.world.densityfunction;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import mrkartoshki.rawlands.world.biome.RawlandsRegion;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.Registries;
@@ -22,102 +23,46 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/**
- * Scales {@code input} by how much of the surrounding surface belongs to one of the given biomes:
- * 1 deep inside the biome, fading smoothly to 0 across the biome border (blurred over
- * {@code blurRadius} quarts in each direction, i.e. a border feather of roughly
- * {@code blurRadius * 8} blocks).
- *
- * <p>Terrain density functions cannot see biome identity (their context is only x/y/z), so this
- * works by querying the overworld's biome source directly with a <em>constant-depth</em> climate
- * sampler, giving the column's surface biome. A constant depth breaks the circular dependency:
- * the real sampler's depth includes {@code offset}, which contains this very function. All other
- * climate parameters (temperature, humidity, continentalness, erosion, weirdness) are 2D and
- * never reference {@code offset}, so they are used as-is from the real wired router.
- *
- * <p><b>Determinism requirement:</b> gated biomes placed via {@code addBiome} must use a depth
- * <em>span</em> straddling the sampler's constant (see {@code strictWinDepth} in
- * {@code RawlandsRegion}) so every lookup is a strict nearest-point win. Exact distance ties are
- * broken by a ThreadLocal in {@code Climate.RTree}, i.e. by worker-thread history, and a gate
- * built on tied lookups returns different masks for the same column on different threads, which
- * manifests as corrupted-looking chunk seams in the shaped terrain.
- * TerraBlender's region dispatch is positional (its uniqueness comes from block coordinates via
- * its {@code Climate.ParameterList} mixin, not from the sampler), so region resolution stays
- * correct with the replacement sampler.
- *
- * <p>The biome source and sampler are captured when the overworld loads (see the
- * {@code ServerWorldEvents.LOAD} hook in {@link mrkartoshki.rawlands.Rawlands}); until then the
- * gate outputs 0 (no shape). This type is the biome-precise alternative to
- * {@link ClimateGateDensityFunction}: use this when the shape must match a biome's footprint
- * exactly, and the climate gate when an approximate climate-band region is enough.
- */
+// Constant-depth sampling keeps biome selection independent of the terrain offset it controls.
 public final class BiomeGateDensityFunction implements DensityFunction {
 
     public static final MapCodec<BiomeGateDensityFunction> DATA_CODEC = RecordCodecBuilder.mapCodec(instance ->
         instance.group(
             DensityFunction.CODEC.fieldOf("input").forGetter(f -> f.input),
             ResourceKey.codec(Registries.BIOME).listOf().fieldOf("biomes").forGetter(f -> f.biomes),
-            Codec.intRange(0, 8).optionalFieldOf("blur_radius", 2).forGetter(f -> f.blurRadius)
+            Codec.intRange(0, 8).optionalFieldOf("blur_radius", 2).forGetter(f -> f.blurRadius),
+            Codec.BOOL.optionalFieldOf("underground", false).forGetter(f -> f.underground)
         ).apply(instance, BiomeGateDensityFunction::new)
     );
 
-    /**
-     * Overworld biome source + depth-zeroed sampler, captured on world load. {@code generation}
-     * identifies the capture, so {@link QuartBiomeCache} can tell whose entries it is holding. It
-     * belongs in the record rather than a separate static: one volatile read of
-     * {@link #gateContext} then yields the sampler and its identity together, leaving no window in
-     * which a cache is tagged with one generation but filled from another's biome source.
-     */
-    private record GateContext(BiomeResolver biomeResolver, int generation) {}
+    private record GateContext(BiomeResolver biomeResolver, Climate.@Nullable Sampler surfaceClimate, int generation) {}
 
     private static final AtomicInteger GENERATION = new AtomicInteger();
 
     @Nullable
     private static volatile GateContext gateContext;
+    @Nullable
+    private static volatile GateContext caveContext;
 
-    public static void setContext(BiomeSource biomeSource, Climate.Sampler depthZeroedSampler) {
-        gateContext = new GateContext(biomeSource.createResolver(depthZeroedSampler), GENERATION.incrementAndGet());
+    public static void setContext(BiomeSource biomeSource, Climate.Sampler surface, Climate.Sampler underground) {
+        gateContext = new GateContext(biomeSource.createResolver(surface), surface, GENERATION.incrementAndGet());
+        caveContext = new GateContext(biomeSource.createResolver(underground), null, GENERATION.incrementAndGet());
     }
 
     public static void clearContext() {
         gateContext = null;
+        caveContext = null;
     }
 
-    // -----------------------------------------------------------------------
-    // Biome lookup memoisation
-    // -----------------------------------------------------------------------
-
-    /**
-     * {@code getNoiseBiome} dominates the cost of this class: each call evaluates five uncached
-     * climate density functions through a {@code SinglePointContext}, then descends the biome
-     * parameter R-tree. The blur loop below wants {@code (2r+1)²} of them per {@code compute},
-     * {@code NoiseChunk.FlatCache} drives {@code compute} across a 5x5 grid of columns for every
-     * chunk, and several gate instances are summed into {@code minecraft:overworld/offset}. Those
-     * kernels overlap almost completely, so the same few columns are sampled over and over.
-     *
-     * <p>For a fixed {@link GateContext} the lookup is a pure function of the quart column, since
-     * {@code context.blockY()} is never read. Memoising it therefore cannot change output.
-     */
+    // Blur kernels overlap heavily. Cache resolved quart columns per worker and world.
     private static final int CACHE_BITS = 6;
     private static final int CACHE_AXIS_MASK = (1 << CACHE_BITS) - 1;
     private static final int CACHE_SIZE = 1 << (CACHE_BITS * 2);
 
-    /**
-     * Direct-mapped, thread-confined memo of {@code (quartX, quartZ) -> biome}.
-     *
-     * <p>Density functions are shared across the worldgen worker pool, so this is a
-     * {@link ThreadLocal}: no locking, no contention, and no allocation after warm-up. Indexing by
-     * the low bits of each axis separately keeps a 64x64-quart window collision-free, which covers
-     * every column one chunk can touch. The full key is still compared, so a collision from a
-     * distant chunk is a miss rather than a wrong answer.
-     *
-     * <p>Only {@code Holder}s are retained, and those belong to the biome registry, so an unloaded
-     * world's biome source is never pinned by a worker thread's cache.
-     */
     private static final class QuartBiomeCache {
         private final long[] keys = new long[CACHE_SIZE];
+        private final boolean[] shapes = new boolean[CACHE_SIZE];
         private final Holder<Biome>[] values = newValueArray();
-        /** Generation of the {@link GateContext} these entries were filled from. */
         private int generation = -1;
 
         @SuppressWarnings("unchecked")
@@ -130,64 +75,91 @@ public final class BiomeGateDensityFunction implements DensityFunction {
             this.generation = newGeneration;
         }
 
-        private Holder<Biome> get(GateContext gate, int quartX, int quartZ) {
+        private @Nullable Holder<Biome> get(GateContext gate, int quartX, int quartZ) {
             long key = ((long) quartX << 32) | (quartZ & 0xFFFFFFFFL);
             int slot = ((quartX & CACHE_AXIS_MASK) << CACHE_BITS) | (quartZ & CACHE_AXIS_MASK);
 
             // A null value is the empty marker: getNoiseBiome never returns null.
             Holder<Biome> cached = this.values[slot];
             if (cached != null && this.keys[slot] == key) {
-                return cached;
+                return this.shapes[slot] ? cached : null;
             }
 
             Holder<Biome> biome = gate.biomeResolver().getNoiseBiome(quartX, 0, quartZ);
             this.keys[slot] = key;
             this.values[slot] = biome;
-            return biome;
+            boolean shapesTerrain = gate.surfaceClimate() == null ||
+                RawlandsRegion.canShapeSurface(biome, gate.surfaceClimate(), quartX, quartZ);
+            this.shapes[slot] = shapesTerrain;
+            return shapesTerrain ? biome : null;
         }
     }
 
     private static final ThreadLocal<QuartBiomeCache> BIOME_CACHE =
         ThreadLocal.withInitial(QuartBiomeCache::new);
+    private static final ThreadLocal<QuartBiomeCache> CAVE_BIOME_CACHE =
+        ThreadLocal.withInitial(QuartBiomeCache::new);
 
     private final DensityFunction input;
     private final List<ResourceKey<Biome>> biomes;
     private final int blurRadius;
+    private final boolean underground;
 
-    public BiomeGateDensityFunction(DensityFunction input, List<ResourceKey<Biome>> biomes, int blurRadius) {
+    public BiomeGateDensityFunction(DensityFunction input, List<ResourceKey<Biome>> biomes, int blurRadius, boolean underground) {
         this.input = input;
         this.biomes = biomes;
         this.blurRadius = blurRadius;
+        this.underground = underground;
     }
 
     @Override
     public DensitySampler compileSampler(CompileContext context) {
         DensitySampler sampler = input.compileSampler(context);
+        ThreadLocal<WeightCache> weights = ThreadLocal.withInitial(WeightCache::new);
         return (PointDensitySampler) (samplerContext, x, y, z) -> {
-            double weight = weightAt(x, z);
-            return weight == 0.0 ? 0.0f : (float) (weight * sampler.sampleValue(samplerContext, x, y, z));
+            GateContext gate = underground ? caveContext : gateContext;
+            if (gate == null) return 0.0f;
+
+            int quartX = QuartPos.fromBlock(x);
+            int quartZ = QuartPos.fromBlock(z);
+            float weight = weights.get().get(gate, quartX, quartZ);
+            return weight == 0.0f ? 0.0f : weight * sampler.sampleValue(samplerContext, x, y, z);
         };
     }
 
-    private double weightAt(int x, int z) {
-        GateContext gate = gateContext;
-        if (gate == null) {
-            return 0.0;
-        }
-        int quartX = QuartPos.fromBlock(x);
-        int quartZ = QuartPos.fromBlock(z);
+    private final class WeightCache {
+        private final long[] keys = new long[256];
+        private final float[] values = new float[256];
+        private int generation = -1;
 
-        QuartBiomeCache cache = BIOME_CACHE.get();
+        float get(GateContext gate, int quartX, int quartZ) {
+            if (generation != gate.generation()) {
+                Arrays.fill(values, -1.0f);
+                generation = gate.generation();
+            }
+            int slot = ((quartX & 15) << 4) | (quartZ & 15);
+            long key = ((long) quartX << 32) | (quartZ & 0xFFFFFFFFL);
+            float cached = values[slot];
+            if (cached >= 0.0f && keys[slot] == key) return cached;
+            float weight = weightAt(gate, quartX, quartZ);
+            keys[slot] = key;
+            values[slot] = weight;
+            return weight;
+        }
+    }
+
+    private float weightAt(GateContext gate, int quartX, int quartZ) {
+        QuartBiomeCache cache = (underground ? CAVE_BIOME_CACHE : BIOME_CACHE).get();
         if (cache.generation != gate.generation()) {
             cache.reset(gate.generation());
         }
 
         int matches = 0;
-        int total = 0;
+        int side = 2 * this.blurRadius + 1;
         for (int dx = -this.blurRadius; dx <= this.blurRadius; dx++) {
             for (int dz = -this.blurRadius; dz <= this.blurRadius; dz++) {
-                total++;
                 Holder<Biome> biome = cache.get(gate, quartX + dx, quartZ + dz);
+                if (biome == null) continue;
                 for (ResourceKey<Biome> key : this.biomes) {
                     if (biome.is(key)) {
                         matches++;
@@ -197,15 +169,15 @@ public final class BiomeGateDensityFunction implements DensityFunction {
             }
         }
         if (matches == 0) {
-            return 0.0;
+            return 0.0f;
         }
-        return Mth.smoothstep((float) matches / total);
+        return Mth.smoothstep((float) matches / (side * side));
     }
 
     @Override
     public DensityFunction rewriteChildren(DfRewriteRule rule) {
         DensityFunction rewritten = rule.rewrite(input);
-        return rewritten == input ? this : new BiomeGateDensityFunction(rewritten, biomes, blurRadius);
+        return rewritten == input ? this : new BiomeGateDensityFunction(rewritten, biomes, blurRadius, underground);
     }
 
     @Override

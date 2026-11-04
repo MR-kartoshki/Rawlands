@@ -21,6 +21,8 @@ public final class RawlandsDensityFunctionTypes {
         register("climate_gate", ClimateGateDensityFunction.DATA_CODEC);
         register("biome_gate", BiomeGateDensityFunction.DATA_CODEC);
         register("directional_ridge", DirectionalRidgeDensityFunction.DATA_CODEC);
+        register("regional_height", RegionalHeightFunction.CODEC);
+        register("regional_formations", RegionalFormationsFunction.CODEC);
     }
 
     private static void register(String name, MapCodec<? extends DensityFunction> codec) {

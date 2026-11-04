@@ -51,6 +51,9 @@ public record BiomeKeyRuleSource(ResourceKey<Biome> biome, MaterialRule then)
 
     @Override
     public RuleEvaluator compile(MaterialRuleContext context) {
+        if (context.possibleBiomes() != null && context.possibleBiomes().stream().noneMatch(holder -> holder.is(biome))) {
+            return (x, y, z) -> null;
+        }
         RuleEvaluator thenRule = this.then.compile(context);
         return (x, y, z) -> context.getBiome().is(this.biome) ? thenRule.tryApply(x, y, z) : null;
     }

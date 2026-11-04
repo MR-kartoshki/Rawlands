@@ -1,6 +1,7 @@
 package mrkartoshki.rawlands.world.biome;
 
 import com.mojang.datafixers.util.Pair;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -9,12 +10,54 @@ import net.minecraft.world.level.biome.Climate;
 import terrablender.api.Region;
 import terrablender.api.RegionType;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Consumer;
 
 public class RawlandsRegion extends Region {
 
     // This is how much of the world Rawlands occupies. Vanilla overworld region uses weight 8. This means that if you play with ONLY Rawlands it will occupy roughly half of the World, HOWEVER, that does NOT mean that half of the world is Rawlands biomes, it means that half of the world is the Rawlands region, and then biomes are distributed inside the region according to the climate parameters. So if you have a lot of biomes with rare climate parameters, they will be rarer than biomes with common climate parameters, even if they are in the same region.
     private static final int WEIGHT = 8;
+
+    private static final List<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> LANDFORMS = landforms();
+
+    private static List<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> landforms() {
+        Climate.Parameter surfaceDepth = Climate.Parameter.span(-0.09f, 0.13f);
+        Climate.Parameter anyRidge = Climate.Parameter.span(-1.0f, 1.0f);
+        return List.of(
+            Pair.of(Climate.parameters(
+                Climate.Parameter.span(0.27f, 0.79f), Climate.Parameter.span(-0.92f, -0.16f),
+                Climate.Parameter.span(0.01f, 0.58f), Climate.Parameter.span(0.16f, 1.0f),
+                surfaceDepth, anyRidge, 0.0f), ModBiomes.SALT_FLAT),
+            Pair.of(Climate.parameters(
+                Climate.Parameter.span(0.39f, 0.8f), Climate.Parameter.span(-0.58f, -0.08f),
+                Climate.Parameter.span(0.14f, 0.65f), Climate.Parameter.span(-0.50f, 0.08f),
+                surfaceDepth, anyRidge, 0.0f), ModBiomes.DRAGONBLOOD_WOODLAND),
+            Pair.of(Climate.parameters(
+                Climate.Parameter.span(0.02f, 0.38f), Climate.Parameter.span(-0.31f, 0.42f),
+                Climate.Parameter.span(0.2f, 0.81f), Climate.Parameter.span(-0.63f, -0.16f),
+                surfaceDepth, anyRidge, 0.0f), ModBiomes.KARST_HIGHLANDS),
+            Pair.of(Climate.parameters(
+                Climate.Parameter.span(0.55f, 0.8f), Climate.Parameter.span(-0.05f, 0.30f),
+                Climate.Parameter.span(0.25f, 0.65f), Climate.Parameter.span(-0.15f, 0.20f),
+                surfaceDepth, anyRidge, 0.0f), ModBiomes.MEDITERRANEAN_SCRUBLAND)
+        );
+    }
+
+    public static boolean canShapeSurface(Holder<Biome> biome, Climate.Sampler sampler,
+                                          int quartX, int quartZ) {
+        for (var entry : LANDFORMS) {
+            if (!biome.is(entry.getSecond())) continue;
+            Climate.TargetPoint climate = sampler.sample(quartX, 0, quartZ);
+            Climate.ParameterPoint band = entry.getFirst();
+            return band.temperature().distance(climate.temperature()) == 0 &&
+                band.humidity().distance(climate.humidity()) == 0 &&
+                band.continentalness().distance(climate.continentalness()) == 0 &&
+                band.erosion().distance(climate.erosion()) == 0 &&
+                band.weirdness().distance(climate.weirdness()) == 0;
+        }
+        return true;
+    }
 
     public RawlandsRegion(Identifier name) {
         super(name, RegionType.OVERWORLD, WEIGHT);
@@ -23,10 +66,76 @@ public class RawlandsRegion extends Region {
     @Override
     public void addBiomes(Registry<Biome> registry,
                           Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
+        Climate.Parameter anyRidge = Climate.Parameter.span(-1.0f, 1.0f);
+        List<Climate.Parameter[]> reservations = LANDFORMS.stream().map(pair -> axes(pair.getFirst())).toList();
+
+        // Remove the occupied bands from inherited mappings in this region. Exact R-tree
+        // ties depend on query history, which cannot be allowed to steer terrain density.
+        addExistingBiomes(pair -> {
+            List<Climate.ParameterPoint> points = List.of(pair.getFirst());
+            for (Climate.Parameter[] reserved : reservations) {
+                List<Climate.ParameterPoint> remainder = new ArrayList<>();
+                for (Climate.ParameterPoint point : points) subtract(point, reserved, remainder);
+                points = remainder;
+            }
+            for (Climate.ParameterPoint point : points) mapper.accept(Pair.of(point, pair.getSecond()));
+        });
+        LANDFORMS.forEach(mapper);
+        addBiome(mapper, Climate.parameters(
+            Climate.Parameter.span(0.27f, 1.0f), Climate.Parameter.span(-1.0f, -0.20f),
+            Climate.Parameter.span(0.01f, 0.61f), Climate.Parameter.span(0.17f, 1.0f),
+            Climate.Parameter.span(0.22f, 0.82f), anyRidge, 0.0f
+        ), ModBiomes.SALT_CAVERNS);
+    }
+
+    private static void subtract(Climate.ParameterPoint point, Climate.Parameter[] reserved,
+                                 List<Climate.ParameterPoint> result) {
+        Climate.Parameter[] remaining = axes(point);
+        for (int i = 0; i < remaining.length; i++) {
+            if (remaining[i].min() > reserved[i].max() || remaining[i].max() < reserved[i].min()) {
+                result.add(point);
+                return;
+            }
+        }
+        // Peel off the disjoint sides of the intersection, one axis at a time.
+        for (int i = 0; i < remaining.length; i++) {
+            long min = remaining[i].min();
+            long max = remaining[i].max();
+            long first = reserved[i].min();
+            long last = reserved[i].max();
+            if (min < first) {
+                remaining[i] = new Climate.Parameter(min, first - 1);
+                result.add(pointWithAxes(remaining, point.offset()));
+            }
+            if (max > last) {
+                remaining[i] = new Climate.Parameter(last + 1, max);
+                result.add(pointWithAxes(remaining, point.offset()));
+            }
+            remaining[i] = new Climate.Parameter(Math.max(min, first), Math.min(max, last));
+        }
+        if (point.depth().min() == 0 && point.depth().max() == 0) {
+            long sky = reserved[4].min() - 1;
+            long subsoil = reserved[4].max() + 1;
+            remaining[4] = new Climate.Parameter(sky, sky);
+            result.add(pointWithAxes(remaining, point.offset()));
+            remaining[4] = new Climate.Parameter(subsoil, subsoil);
+            result.add(pointWithAxes(remaining, point.offset()));
+        }
+    }
+
+    private static Climate.Parameter[] axes(Climate.ParameterPoint point) {
+        return new Climate.Parameter[] {point.temperature(), point.humidity(), point.continentalness(),
+            point.erosion(), point.depth(), point.weirdness()};
+    }
+
+    private static Climate.ParameterPoint pointWithAxes(Climate.Parameter[] axes, long offset) {
+        return new Climate.ParameterPoint(axes[0], axes[1], axes[2], axes[3], axes[4], axes[5], offset);
+    }
+
+    private void addExistingBiomes(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
         // Replace vanilla overworld biomes with Rawlands biomes in the Rawlands region.
         addModifiedVanillaOverworldBiomes(mapper, builder -> {
             builder.replaceBiome(net.minecraft.world.level.biome.Biomes.PLAINS,        ModBiomes.ROCKY_FIELDS);
-            builder.replaceBiome(net.minecraft.world.level.biome.Biomes.DESERT,        ModBiomes.SALT_FLAT);
             builder.replaceBiome(net.minecraft.world.level.biome.Biomes.MANGROVE_SWAMP,ModBiomes.FLOODED_DELTA);
             builder.replaceBiome(net.minecraft.world.level.biome.Biomes.WARM_OCEAN,    ModBiomes.CORAL_FOREST);
             builder.replaceBiome(net.minecraft.world.level.biome.Biomes.STONY_SHORE,   ModBiomes.MIST_COAST);
@@ -88,6 +197,7 @@ public class RawlandsRegion extends Region {
 
         // Depth
         final Climate.Parameter surface    = Climate.Parameter.point(0.0f);      // surface
+        final Climate.Parameter strictWinDepth = Climate.Parameter.span(0.005f, 0.05f);
         final Climate.Parameter underground= Climate.Parameter.span(0.2f, 0.9f);      // underground
 
 
@@ -106,11 +216,6 @@ public class RawlandsRegion extends Region {
             scaldingTemp, soakingHumid, coastalBand, slopeErosion, surface, fullWeird, 0.0f
         ), ModBiomes.CORAL_FOREST);
 
-        // SALT_FLAT
-        addBiome(mapper, Climate.parameters(
-            scaldingTemp, aridHumid, lowlandBand, plainsErosion, surface, normalWeird, 0.0f
-        ), ModBiomes.SALT_FLAT);
-
         // GRAVEL_FLATS
         addBiome(mapper, Climate.parameters(
             coolTemp, dryHumid, lowlandBand, flatErosion, surface, normalWeird, 0.0f
@@ -125,11 +230,6 @@ public class RawlandsRegion extends Region {
         addBiome(mapper, Climate.parameters(
             warmTemp, aridHumid, temperateBand, plainsErosion, surface, normalWeird, 0.0f
         ), ModBiomes.SHRUBLAND);
-
-        // MEDITERRANEAN_SCRUBLAND
-        addBiome(mapper, Climate.parameters(
-            hotTemp, moderateHumid, temperateBand, slopeErosion, surface, fullWeird, 0.0f
-        ), ModBiomes.MEDITERRANEAN_SCRUBLAND);
 
         // DEAD_FOREST
         addBiome(mapper, Climate.parameters(
@@ -187,13 +287,10 @@ public class RawlandsRegion extends Region {
             surface, fullWeird, 0.0f
         ), ModBiomes.GLACIAL_FLATS);
 
-        // AMBER_STEPPE: hot dry inland steppe, flat-to-rolling, wider temp and humidity ranges.
-        // Temp capped at 0.8: the scalding band above is ceded to DUNE_SEA.
+        // Salt basin climate is subtracted from the Amber Steppe placement above.
         addBiome(mapper, Climate.parameters(
-            Climate.Parameter.span( 0.4f,  0.8f),   // warm-to-hot (scalding ceded to DUNE_SEA)
-            Climate.Parameter.span(-1.0f, -0.05f),  // bone-dry to nearly moderate (was aridHumid -1.0 to -0.35 only)
-            Climate.Parameter.span(-0.15f,  0.7f),  // lowland to upper temperate (was temperateBand 0.25-0.65 only)
-            Climate.Parameter.span( 0.1f,  0.65f),  // gentle slopes to flat plains (was rollErosion 0.2-0.5 only)
+            Climate.Parameter.span(0.4f, 0.8f), Climate.Parameter.span(-1.0f, -0.05f),
+            Climate.Parameter.span(-0.15f, 0.7f), Climate.Parameter.span(0.1f, 0.65f),
             surface, fullWeird, 0.0f
         ), ModBiomes.AMBER_STEPPE);
 
@@ -235,8 +332,6 @@ public class RawlandsRegion extends Region {
         // The gate sampler's constant depth in Rawlands.java is set inside this span for
         // the same strict-win reason. ALPS doesn't need any of this: replaceBiome inherits
         // vanilla's own parameter points, which are unique and tie-free.
-        final Climate.Parameter strictWinDepth = Climate.Parameter.span(0.005f, 0.05f);
-
         // Tighter strict-win depth for surface-only biomes (Dune Sea, Fungi Forest). With the
         // shared span (0.005, 0.05) they stayed the nearest match against vanilla cave biomes
         // (DRIPSTONE_CAVES depth ~ (0.2, 0.9)) down to depth ≈ 0.125, i.e. ~10 blocks below the
@@ -258,14 +353,14 @@ public class RawlandsRegion extends Region {
         ), ModBiomes.FUNGI_FOREST);
 
         // DUNE_SEA: scalding arid inland erg. Interior-disjoint from its hot neighbours:
-        // SALT_FLAT sits in the coastal-lowland cont band (-0.15..0.25), AMBER_STEPPE caps at
+        // SALT_FLAT and AMBER_STEPPE cap at
         // temp 0.8 (band ceded above), MEDITERRANEAN_SCRUBLAND is moderate-humidity. The
         // asymmetric dune shape (gentle windward slope, steep slip face) is applied by
         // rawlands:dune_sea/gated_shape via the biome_gate density function.
         addBiome(mapper, Climate.parameters(
             Climate.Parameter.span( 0.8f,  1.0f),   // scalding
             Climate.Parameter.span(-1.0f, -0.35f),  // arid
-            Climate.Parameter.span( 0.25f,  0.7f),  // inland (SALT_FLAT owns the lowland band)
+            Climate.Parameter.span( 0.25f,  0.7f),  // inland
             Climate.Parameter.span( 0.2f,  0.75f),  // rolling to flat; dunes supply the relief
             surfaceOnlyDepth, fullWeird, 0.0f
         ), ModBiomes.DUNE_SEA);

@@ -1,12 +1,56 @@
 package mrkartoshki.rawlands.world;
 
 import net.minecraft.util.Mth;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.levelgen.PositionalRandomFactory;
+import mrkartoshki.rawlands.Rawlands;
 
 public final class Geology {
+    public static final Identifier REGION = Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "regional_geology");
     public static final long HABITAT = 0x645F714F15E37C51L;
     public static final long STRATA = 0x3089BAE6A3AA26D3L;
 
     private Geology() {}
+
+    public static long seed(PositionalRandomFactory factory) {
+        return factory.fromHashOf(REGION).nextLong();
+    }
+
+    public static double cellBoundary(long seed, int x, int z) {
+        double scale = 10.1 + 1.8 * noise(seed ^ 17L, x / 210.0, z / 210.0);
+        double px = (x + 2.8 * noise(seed ^ 83L, x / 26.0, z / 26.0)) / 10.1;
+        double pz = (z + 2.8 * noise(seed ^ 97L, x / 26.0, z / 26.0)) / 10.1;
+        int cellX = Mth.floor(px);
+        int cellZ = Mth.floor(pz);
+        double first = Double.POSITIVE_INFINITY;
+        double second = Double.POSITIVE_INFINITY;
+        double nearestX = 0;
+        double nearestZ = 0;
+        double otherX = 0;
+        double otherZ = 0;
+        for (int dz = -1; dz <= 1; dz++) {
+            for (int dx = -1; dx <= 1; dx++) {
+                int ix = cellX + dx;
+                int iz = cellZ + dz;
+                double sx = ix + 0.15 + 0.7 * unit(seed ^ 19L, ix, iz);
+                double sz = iz + 0.15 + 0.7 * unit(seed ^ 23L, ix, iz);
+                double distance = Mth.square(px - sx) + Mth.square(pz - sz);
+                if (distance < first) {
+                    second = first;
+                    otherX = nearestX;
+                    otherZ = nearestZ;
+                    first = distance;
+                    nearestX = sx;
+                    nearestZ = sz;
+                } else if (distance < second) {
+                    second = distance;
+                    otherX = sx;
+                    otherZ = sz;
+                }
+            }
+        }
+        return scale * (second - first) / (2 * Math.hypot(nearestX - otherX, nearestZ - otherZ));
+    }
 
     public static double habitat(long seed, int x, int z) {
         return noise(seed ^ HABITAT, x / 120.0, z / 120.0)
