@@ -299,5 +299,14 @@
   "block.rawlands.dragonblood_resin_brick_stairs": "Dragonblood Resin Brick Stairs",
   "block.rawlands.dragonblood_resin_brick_slab": "Dragonblood Resin Brick Slab",
   "block.rawlands.dragonblood_resin_brick_wall": "Dragonblood Resin Brick Wall",
-  "trim_material.rawlands.dragonblood_resin": "Dragonblood Resin"
+  "trim_material.rawlands.dragonblood_resin": "Dragonblood Resin",
+  "biome.rawlands.dragonblood_woodland": "Dragonblood Woodland",
+  "biome.rawlands.salt_caverns": "Salt Caverns",
+  "biome.rawlands.karst_highlands": "Karst Highlands",
+  "entity.rawlands.dragonblood_boat": "Dragonblood Boat",
+  "entity.rawlands.dragonblood_chest_boat": "Dragonblood Boat with Chest",
+  "entity.rawlands.bottle_tree_boat": "Bottle Tree Boat",
+  "entity.rawlands.bottle_tree_chest_boat": "Bottle Tree Boat with Chest",
+  "entity.rawlands.olive_boat": "Olive Boat",
+  "entity.rawlands.olive_chest_boat": "Olive Boat with Chest"
 }

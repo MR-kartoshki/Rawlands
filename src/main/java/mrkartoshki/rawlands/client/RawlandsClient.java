@@ -24,6 +24,7 @@ public class RawlandsClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		DragonbloodTrimModels.register();
 		BlockColorRegistry.register(
 			List.of(BlockTintSources.constant(0xFFA8B49B)),
 			ModBlocks.OLIVE_LEAVES, ModBlocks.FLOWERING_OLIVE_LEAVES, ModBlocks.FRUITING_OLIVE_LEAVES
