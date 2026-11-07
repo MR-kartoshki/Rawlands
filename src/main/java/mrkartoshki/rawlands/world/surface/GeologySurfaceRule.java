@@ -79,19 +79,23 @@ public record GeologySurfaceRule(Kind kind) implements MaterialRule {
         int depth = context.stoneDepthAbove();
         if (depth > 2 || y < context.getMinSurfaceLevel() - 6) return null;
 
-        double habitat = Geology.habitat(seed, x, z);
-        if (y >= 78 && steep(context)) {
-            return (depth == 1 ? ExpansionBlocks.ROCKY_SOIL : ExpansionBlocks.LIMESTONE).defaultBlockState();
+        double pan = Geology.saltPan(seed, x, z);
+        double island = Geology.saltIslandHeight(seed, x, z, pan);
+        if (y >= context.getSeaLevel() && (island > 1.8 || y >= 78 && steep(context))) {
+            if (island > 4.5 && steep(context)) return ExpansionBlocks.WEATHERED_LIMESTONE.defaultBlockState();
+            return (depth == 1 && !steep(context) ? ExpansionBlocks.ROCKY_SOIL : ExpansionBlocks.LIMESTONE).defaultBlockState();
         }
-        if (depth == 2) {
-            return (habitat > 0.47 ? ExpansionBlocks.PINK_SALT : ModBlocks.SALT_BLOCK).defaultBlockState();
-        }
-        if (y < context.getSeaLevel() || habitat > 0.57) {
-            return (habitat > 0.72 ? ExpansionBlocks.PINK_SALT : ExpansionBlocks.BRINE_CRUST).defaultBlockState();
+
+        double mineral = Geology.noise(seed ^ Geology.STRATA, x / 54.0, z / 54.0)
+            + 0.24 * Geology.noise(seed ^ 173L, x / 14.0, z / 14.0);
+        if (depth == 2) return (mineral > 0.35 ? ExpansionBlocks.PINK_SALT : ModBlocks.SALT_BLOCK).defaultBlockState();
+        if (y < context.getSeaLevel() || pan < -0.53) {
+            return (mineral > 0.24 ? ExpansionBlocks.PINK_SALT : ExpansionBlocks.BRINE_CRUST).defaultBlockState();
         }
 
         double seam = Geology.cellBoundary(seed, x, z);
         if (seam < 0.63) return ModBlocks.COARSE_SALT.defaultBlockState();
+        if (mineral > 0.31) return ExpansionBlocks.PINK_SALT.defaultBlockState();
         if (seam < 1.16) return ModBlocks.SALT_BLOCK.defaultBlockState();
         return ModBlocks.FINE_SALT.defaultBlockState();
     }

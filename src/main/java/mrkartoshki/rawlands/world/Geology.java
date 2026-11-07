@@ -57,6 +57,16 @@ public final class Geology {
             + 0.26 * noise(seed ^ (HABITAT >>> 1), x / 29.0, z / 29.0);
     }
 
+    public static double saltPan(long seed, int x, int z) {
+        return noise(seed ^ 997L, x / 29.0, z / 29.0);
+    }
+
+    public static double saltIslandHeight(long seed, int x, int z, double pan) {
+        if (pan <= 0.39) return 0;
+        double upland = noise(seed ^ 877L, x / 94.0, z / 94.0);
+        return 12 * smooth((pan - 0.39) / 0.43) * smooth((upland - 0.03) / 0.38);
+    }
+
     public static double noise(long seed, double x, double z) {
         int ix = Mth.floor(x);
         int iz = Mth.floor(z);

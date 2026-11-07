@@ -166,7 +166,12 @@ public record MineralPoolsFeature(Kind kind) implements Feature {
         }
         for (BlockPos pos : pool.basin) {
             BlockPos bed = pos.below(pool.depth + 1);
-            Block floorBlock = travertine || Geology.unit(seed, pos.getX(), pos.getZ()) < 0.86 ? floor : ExpansionBlocks.PINK_SALT;
+            boolean pink = switch (kind) {
+                case TERRACES -> false;
+                case BASIN -> Geology.noise(seed, pos.getX() / 8.0, pos.getZ() / 8.0) > 0.14;
+                case CAVERN -> Geology.unit(seed, pos.getX(), pos.getZ()) >= 0.86;
+            };
+            Block floorBlock = pink ? ExpansionBlocks.PINK_SALT : floor;
             setBlock(level, bed, floorBlock.defaultBlockState());
             shoreSupport(level, bed, pool.foundations, foot);
             if (natural(level.getBlockState(pos))) setBlock(level, pos, Blocks.AIR.defaultBlockState());

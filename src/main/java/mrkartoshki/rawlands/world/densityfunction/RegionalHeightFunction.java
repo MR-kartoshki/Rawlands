@@ -80,10 +80,9 @@ public record RegionalHeightFunction(Form form) implements DensityFunction {
         double bands = (region + 1) * 2.8;
         double base = 65 + 2.65 * (Math.floor(bands) + Geology.smooth((bands % 1 - 0.38) / 0.24));
         double small = Geology.noise(seed ^ 877L, x / 94.0, z / 94.0);
-        double pan = Geology.noise(seed ^ 997L, x / 29.0, z / 29.0);
+        double pan = Geology.saltPan(seed, x, z);
         double basin = -2.7 * Geology.smooth((-pan - 0.30) / 0.52);
-        double island = 12 * Geology.smooth((pan - 0.54) / 0.39) * Geology.smooth((small - 0.21) / 0.35);
-        return base + small * 0.8 + basin + island;
+        return base + small * 0.8 + basin + Geology.saltIslandHeight(seed, x, z, pan);
     }
 
     @Override
