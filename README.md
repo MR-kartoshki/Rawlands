@@ -1,10 +1,17 @@
 
-[![Rawlands](https://github.com/MR-kartoshki/Rawlands/blob/26.2/banner.png?raw=true)](https://modrinth.com/mod/rawlands)
+[![Rawlands](banner.png)](https://modrinth.com/mod/rawlands)
 
 ---
 
 ## Features
-This mod adds several new biomes to the game along with new blocks and features.
+Rawlands adds overworld biomes shaped by distinctive terrain, geology, and vegetation. It uses TerraBlender to place its biomes alongside vanilla biomes.
+
+- **Karst Highlands** has limestone cliffs, pinnacles, arches, sinkholes, and travertine springs.
+- **Dragonblood Woodland** has rocky plateaus, umbrella-shaped Dragonblood trees, flowering Bottle Trees, and renewable resin.
+- **Salt Caverns** has underground galleries, crystalline chambers, halite clusters, salt columns, and brine lakes.
+- **Salt Flat** has broad polygonal crust, pink salt deposits, shallow brine pools, and sparse limestone islands.
+- **Mediterranean Scrubland** has limestone hills, dry meadows, and olive groves. Fruiting leaves can be harvested for olives.
+- Olive, Dragonblood, and Bottle Tree have full wood sets, including signs, hanging signs, boats, and chest boats.
 <details>
 <summary><b>Biomes</b></summary>
 
@@ -12,6 +19,9 @@ This mod adds several new biomes to the game along with new blocks and features.
 - Shrubland
 - Subalpine Meadow
 - Mediterranean Scrubland
+- Karst Highlands
+- Dragonblood Woodland
+- Salt Caverns
 - Flooded Delta
 - Dead Forest
 - Temperate Rainforest
@@ -37,13 +47,15 @@ This mod adds several new biomes to the game along with new blocks and features.
 </details>
 
 <details>
-<summary><b>Blocks</b></summary>
+<summary><b>Selected blocks</b></summary>
 
 | Block | Generates in |
 |-------|--------------|
-| Salt Block | Salt Flat |
-| Coarse Salt | Salt Flat |
-| Fine Salt | Salt Flat |
+| Salt Block, Coarse Salt, Fine Salt, and Pink Salt | Salt Flat, Salt Caverns |
+| Halite and Salt Crystal Clusters | Salt Caverns |
+| Limestone | Karst Highlands, Mediterranean Scrubland, Salt Flat |
+| Travertine | Karst Highlands |
+| Dragonblood Resin Clump | Resin-coated Dragonblood logs |
 | Dry Scrub | Dead Forest, Shrubland, Mediterranean Scrubland, Gravel Flats, Amber Steppe |
 | Olive Leaves | Mediterranean Scrubland |
 | Olive Sapling | Mediterranean Scrubland |
@@ -59,7 +71,6 @@ This mod adds several new biomes to the game along with new blocks and features.
 <summary><b>Misc</b></summary>
 
 - **Coarse salt** falls faster than sand or gravel
-- **Dead Forest** has custom background music
 - **Abyssal Trenches** has custom ambient sounds and particles
 - **Azalea Trees** have a 10% chance to get replaced by the mod's new **Large Azalea Tree**
 
@@ -91,13 +102,13 @@ Feature order cycle errors have been seen when used together with this version o
 <details>
 <summary><b>Requirements</b></summary>
 
-| Dependency    | Version  |
-|---------------|----------|
-| Minecraft     | 26.3     |
-| Java          | 25+      |
-| Fabric Loader | 0.19.3+  |
-| Fabric API    | 0.158.0+ |
-| TerraBlender  | any      |
+| Dependency    | Tested version |
+|---------------|----------------|
+| Minecraft     | 26.3 |
+| Java          | 25 |
+| Fabric Loader | 0.20.1 |
+| Fabric API    | 0.169.0+26.3 |
+| TerraBlender  | 26.3-26.3.0.0.9 |
 
 </details>
 
@@ -105,15 +116,15 @@ Feature order cycle errors have been seen when used together with this version o
 <summary><b>Building from Source</b></summary>
 
 ```bash
-./gradlew.bat build
+./gradlew build
 ```
 Pushes and pull requests build the mod automatically.
 
 ```bash
-./gradlew.bat runDatagen
+./gradlew runDatagen
 ```
 
-Generated data is written to `build/generated/rawlands/`. The output JAR is in `build/libs/`.
+On Windows, use `gradlew.bat` in place of `./gradlew`. Generated data is written to `build/generated/rawlands/`. The output JAR is in `build/libs/`.
 
 </details>
 
