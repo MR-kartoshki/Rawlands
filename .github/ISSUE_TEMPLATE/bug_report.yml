@@ -1,0 +1,29 @@
+name: Bug report
+description: Report a crash, incorrect behavior, or a compatibility issue.
+body:
+  - type: textarea
+    id: bug
+    attributes:
+      label: What happened?
+      description: Describe what you saw and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the seed, coordinates, and whether the chunks were newly generated if the bug involves world generation.
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Game and mod versions
+      description: List the Minecraft, Rawlands, Fabric Loader, Fabric API, and TerraBlender versions, and specify whether this happened in singleplayer or on a dedicated server.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs, screenshots, and other mods
+      description: Attach latest.log and the crash report if available. Include relevant screenshots and your mod and datapack list for compatibility issues.
