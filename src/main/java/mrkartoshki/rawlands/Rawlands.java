@@ -6,6 +6,7 @@ import mrkartoshki.rawlands.entity.ModEntityTypes;
 import mrkartoshki.rawlands.item.ModItems;
 import mrkartoshki.rawlands.sound.ModSounds;
 import mrkartoshki.rawlands.particle.ModParticles;
+import mrkartoshki.rawlands.world.biome.RawlandsRegion;
 import mrkartoshki.rawlands.world.densityfunction.BiomeGateDensityFunction;
 import mrkartoshki.rawlands.world.densityfunction.RawlandsDensityFunctionTypes;
 import mrkartoshki.rawlands.world.feature.ModFeatures;
@@ -46,7 +47,7 @@ public class Rawlands implements ModInitializer {
 				Climate.Sampler real = randomState.createClimateSampler(SamplerContext.EMPTY_UNCACHED);
 				// The actual depth graph uses the surface biome gate to calculate terrain height.
 				BiomeGateDensityFunction.setContext(world.getChunkSource().getGenerator().getBiomeSource(),
-						withDepth(randomState, real, 0.03f), withDepth(randomState, real, 0.52f));
+						withDepth(randomState, real, RawlandsRegion.SURFACE_SAMPLE_DEPTH), withDepth(randomState, real, 0.52f));
 			}
 		});
 		ServerLevelEvents.UNLOAD.register((server, world) -> {

@@ -19,6 +19,9 @@ public class RawlandsRegion extends Region {
     // This is how much of the world Rawlands occupies. Vanilla overworld region uses weight 8. This means that if you play with ONLY Rawlands it will occupy roughly half of the World, HOWEVER, that does NOT mean that half of the world is Rawlands biomes, it means that half of the world is the Rawlands region, and then biomes are distributed inside the region according to the climate parameters. So if you have a lot of biomes with rare climate parameters, they will be rarer than biomes with common climate parameters, even if they are in the same region.
     private static final int WEIGHT = 8;
 
+    public static final float SURFACE_SAMPLE_DEPTH = 0.03f;
+    private static final long SURFACE_SAMPLE = Climate.quantizeCoord(SURFACE_SAMPLE_DEPTH);
+    private static final Climate.Parameter SURFACE_COLUMN = Climate.Parameter.span(-4.0f, 0.13f);
     private static final List<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> LANDFORMS = landforms();
 
     private static List<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> landforms() {
@@ -68,6 +71,16 @@ public class RawlandsRegion extends Region {
                           Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
         Climate.Parameter anyRidge = Climate.Parameter.span(-1.0f, 1.0f);
         List<Climate.Parameter[]> reservations = LANDFORMS.stream().map(pair -> axes(pair.getFirst())).toList();
+        Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> columnMapper = pair -> {
+            Climate.ParameterPoint point = pair.getFirst();
+            if (point.depth().max() <= SURFACE_COLUMN.max()) {
+                // Keep the distance at the terrain gate's sample depth when extending a biome into the sky.
+                long offset = Math.round(Math.hypot(point.offset(), point.depth().distance(SURFACE_SAMPLE)));
+                point = new Climate.ParameterPoint(point.temperature(), point.humidity(), point.continentalness(),
+                    point.erosion(), SURFACE_COLUMN, point.weirdness(), offset);
+            }
+            mapper.accept(Pair.of(point, pair.getSecond()));
+        };
 
         // Remove the occupied bands from inherited mappings in this region. Exact R-tree
         // ties depend on query history, which cannot be allowed to steer terrain density.
@@ -78,9 +91,9 @@ public class RawlandsRegion extends Region {
                 for (Climate.ParameterPoint point : points) subtract(point, reserved, remainder);
                 points = remainder;
             }
-            for (Climate.ParameterPoint point : points) mapper.accept(Pair.of(point, pair.getSecond()));
+            for (Climate.ParameterPoint point : points) columnMapper.accept(Pair.of(point, pair.getSecond()));
         });
-        LANDFORMS.forEach(mapper);
+        LANDFORMS.forEach(columnMapper);
         addBiome(mapper, Climate.parameters(
             Climate.Parameter.span(0.27f, 1.0f), Climate.Parameter.span(-1.0f, -0.20f),
             Climate.Parameter.span(0.01f, 0.61f), Climate.Parameter.span(0.17f, 1.0f),
@@ -112,14 +125,6 @@ public class RawlandsRegion extends Region {
                 result.add(pointWithAxes(remaining, point.offset()));
             }
             remaining[i] = new Climate.Parameter(Math.max(min, first), Math.min(max, last));
-        }
-        if (point.depth().min() == 0 && point.depth().max() == 0) {
-            long sky = reserved[4].min() - 1;
-            long subsoil = reserved[4].max() + 1;
-            remaining[4] = new Climate.Parameter(sky, sky);
-            result.add(pointWithAxes(remaining, point.offset()));
-            remaining[4] = new Climate.Parameter(subsoil, subsoil);
-            result.add(pointWithAxes(remaining, point.offset()));
         }
     }
 
@@ -308,37 +313,7 @@ public class RawlandsRegion extends Region {
             mildTemp, dryHumid, lowlandBand, plainsErosion, surface, fullWeird, 0.0f
         ), ModBiomes.PRAIRIE);
 
-        // Depth span used by the custom-shaped/gated biomes below instead of the usual
-        // surface point(0). Two constraints have to be satisfied simultaneously:
-        //
-        //  1. STRICT WIN at surface: everywhere inside an addBiome box the climate search
-        //     would otherwise tie at distance 0 with one of the copied vanilla points
-        //     (they tile the whole space, all pinned at depth point 0). Vanilla's
-        //     Climate.RTree breaks exact ties via a ThreadLocal "last result", i.e. by
-        //     worker-thread history, which is non-deterministic across chunk generations.
-        //     The biome_gate density function re-queries biomes while shaping terrain, so
-        //     tie flicker showed up as broken, corruption-looking chunks at chunk borders.
-        //  2. NO BIOME IN AIR: the biome must NOT win in air columns above its own
-        //     terrain. Climate depth goes negative for Y above the terrain baseline, so a
-        //     span that extends into negative depth (e.g. our earlier span(-0.3, 0.1))
-        //     matches sky columns and paints the biome into empty air.
-        //
-        // A strictly-positive narrow span solves both: near surface (real depth ~ +0.02)
-        // it strict-wins against vanilla's depth-0 points; above the baseline (real depth
-        // negative) it is FARTHER from the query than vanilla's depth 0, so vanilla wins;
-        // and it is narrow enough not to trespass on vanilla's cave-biome depth region
-        // (~0.2-0.9), which retains cave biomes underground.
-        //
-        // The gate sampler's constant depth in Rawlands.java is set inside this span for
-        // the same strict-win reason. ALPS doesn't need any of this: replaceBiome inherits
-        // vanilla's own parameter points, which are unique and tie-free.
-        // Tighter strict-win depth for surface-only biomes (Dune Sea, Fungi Forest). With the
-        // shared span (0.005, 0.05) they stayed the nearest match against vanilla cave biomes
-        // (DRIPSTONE_CAVES depth ~ (0.2, 0.9)) down to depth ≈ 0.125, i.e. ~10 blocks below the
-        // surface, so the biome name (and its features) reached into caves. Capping the max at
-        // 0.02 moves the crossover with the cave biomes up close to the true surface, handing
-        // shallow caves back to the vanilla cave biomes. Fjords keeps the wider span because
-        // it needs to cover the water column down into deep channels its own shape carves.
+        // Fungi and dunes keep a narrower priority band than fjords at the reference depth.
         final Climate.Parameter surfaceOnlyDepth = Climate.Parameter.span(0.005f, 0.02f);
 
         // FUNGI_FOREST: mild + soaking humid lowland with gentle terrain. Deliberately disjoint
