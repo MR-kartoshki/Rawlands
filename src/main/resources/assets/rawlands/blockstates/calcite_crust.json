@@ -5,16 +5,13 @@
         "model": "rawlands:block/calcite_crust"
       },
       {
-        "model": "rawlands:block/calcite_crust",
-        "y": 90
+        "model": "rawlands:block/calcite_crust_rot90"
       },
       {
-        "model": "rawlands:block/calcite_crust",
-        "y": 180
+        "model": "rawlands:block/calcite_crust_rot180"
       },
       {
-        "model": "rawlands:block/calcite_crust",
-        "y": 270
+        "model": "rawlands:block/calcite_crust_rot270"
       }
     ]
   }

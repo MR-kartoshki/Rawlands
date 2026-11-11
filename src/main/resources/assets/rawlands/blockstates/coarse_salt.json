@@ -1,7 +1,18 @@
 {
   "variants": {
-    "": {
-      "model": "rawlands:block/coarse_salt"
-    }
+    "": [
+      {
+        "model": "rawlands:block/coarse_salt"
+      },
+      {
+        "model": "rawlands:block/coarse_salt_rot90"
+      },
+      {
+        "model": "rawlands:block/coarse_salt_rot180"
+      },
+      {
+        "model": "rawlands:block/coarse_salt_rot270"
+      }
+    ]
   }
 }

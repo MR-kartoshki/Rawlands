@@ -5,16 +5,13 @@
         "model": "rawlands:block/pink_salt"
       },
       {
-        "model": "rawlands:block/pink_salt",
-        "y": 90
+        "model": "rawlands:block/pink_salt_rot90"
       },
       {
-        "model": "rawlands:block/pink_salt",
-        "y": 180
+        "model": "rawlands:block/pink_salt_rot180"
       },
       {
-        "model": "rawlands:block/pink_salt",
-        "y": 270
+        "model": "rawlands:block/pink_salt_rot270"
       }
     ]
   }

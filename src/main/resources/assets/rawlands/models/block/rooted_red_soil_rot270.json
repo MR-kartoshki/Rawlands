@@ -1,0 +1,6 @@
+{
+  "parent": "rawlands:block/cube_all_rot270",
+  "textures": {
+    "all": "rawlands:block/rooted_red_soil"
+  }
+}

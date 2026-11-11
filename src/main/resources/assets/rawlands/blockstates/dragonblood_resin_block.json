@@ -5,16 +5,13 @@
         "model": "rawlands:block/dragonblood_resin_block"
       },
       {
-        "model": "rawlands:block/dragonblood_resin_block",
-        "y": 90
+        "model": "rawlands:block/dragonblood_resin_block_rot90"
       },
       {
-        "model": "rawlands:block/dragonblood_resin_block",
-        "y": 180
+        "model": "rawlands:block/dragonblood_resin_block_rot180"
       },
       {
-        "model": "rawlands:block/dragonblood_resin_block",
-        "y": 270
+        "model": "rawlands:block/dragonblood_resin_block_rot270"
       }
     ]
   }

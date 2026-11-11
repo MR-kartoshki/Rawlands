@@ -1,7 +1,21 @@
 {
   "variants": {
-    "": {
-      "model": "rawlands:block/karst_grass_block"
-    }
+    "": [
+      {
+        "model": "rawlands:block/karst_grass_block"
+      },
+      {
+        "model": "rawlands:block/karst_grass_block",
+        "y": 90
+      },
+      {
+        "model": "rawlands:block/karst_grass_block",
+        "y": 180
+      },
+      {
+        "model": "rawlands:block/karst_grass_block",
+        "y": 270
+      }
+    ]
   }
 }

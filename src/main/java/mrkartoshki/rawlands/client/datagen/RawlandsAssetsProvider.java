@@ -35,15 +35,15 @@ public final class RawlandsAssetsProvider implements DataProvider {
 		List<CompletableFuture<?>> futures = new ArrayList<>();
 
 		futures.add(saveJson(output, blockStateOutput.json(id("salt_block")), axisBlockState("rawlands:block/salt_block")));
-		futures.add(saveJson(output, blockStateOutput.json(id("coarse_salt")), topRotatingBlockState("rawlands:block/coarse_salt")));
-		futures.add(saveJson(output, blockStateOutput.json(id("fine_salt")), topRotatingBlockState("rawlands:block/fine_salt")));
+		futures.add(saveJson(output, blockStateOutput.json(id("coarse_salt")), rotatingBlockState("rawlands:block/coarse_salt")));
+		futures.add(saveJson(output, blockStateOutput.json(id("fine_salt")), rotatingBlockState("rawlands:block/fine_salt")));
 		futures.add(saveJson(output, blockStateOutput.json(id("dry_scrub")), crossBlockState("rawlands:block/dry_scrub")));
 		futures.add(saveJson(output, blockStateOutput.json(id("broadleaf_lupine")), tallFlowerBlockState("rawlands:block/broadleaf_lupine_bottom", "rawlands:block/broadleaf_lupine_top")));
 
 		futures.add(saveJson(output, modelOutput.json(id("block/salt_block")), cubeAllModel("rawlands:block/salt_block")));
 		for (int rot : new int[]{0, 90, 180, 270}) {
-			futures.add(saveJson(output, modelOutput.json(id("block/coarse_salt" + rotSuffix(rot))), cubeAllTopRotatedModel("rawlands:block/coarse_salt", rot)));
-			futures.add(saveJson(output, modelOutput.json(id("block/fine_salt"   + rotSuffix(rot))), cubeAllTopRotatedModel("rawlands:block/fine_salt",   rot)));
+			futures.add(saveJson(output, modelOutput.json(id("block/coarse_salt" + rotSuffix(rot))), cubeAllRotatedModel("rawlands:block/coarse_salt", rot)));
+			futures.add(saveJson(output, modelOutput.json(id("block/fine_salt"   + rotSuffix(rot))), cubeAllRotatedModel("rawlands:block/fine_salt",   rot)));
 		}
 		futures.add(saveJson(output, modelOutput.json(id("block/dry_scrub")), crossModel("rawlands:block/dry_scrub")));
 		futures.add(saveJson(output, modelOutput.json(id("block/broadleaf_lupine_bottom")), crossModel("rawlands:block/broadleaf_lupine_bottom")));
@@ -117,7 +117,7 @@ public final class RawlandsAssetsProvider implements DataProvider {
 		return rotation == 0 ? "" : "_rot" + rotation;
 	}
 
-	private static JsonObject topRotatingBlockState(String baseModel) {
+	private static JsonObject rotatingBlockState(String baseModel) {
 		JsonObject root = new JsonObject();
 		JsonObject variants = new JsonObject();
 		JsonArray weightedVariants = new JsonArray();
@@ -131,50 +131,12 @@ public final class RawlandsAssetsProvider implements DataProvider {
 		return root;
 	}
 
-	private static JsonObject cubeAllTopRotatedModel(String texture, int topRotation) {
-		JsonObject textures = new JsonObject();
-		textures.addProperty("all", texture);
-		textures.addProperty("particle", "#all");
-
-		JsonObject faces = new JsonObject();
-		for (String dir : new String[]{"north", "south", "east", "west", "down"}) {
-			faces.add(dir, plainFace(dir));
+	private static JsonObject cubeAllRotatedModel(String texture, int rotation) {
+		JsonObject model = cubeAllModel(texture);
+		if (rotation != 0) {
+			model.addProperty("parent", "rawlands:block/cube_all_rot" + rotation);
 		}
-		faces.add("up", rotatedFace("up", topRotation));
-
-		JsonObject element = new JsonObject();
-		element.add("from", intArr(0, 0, 0));
-		element.add("to",   intArr(16, 16, 16));
-		element.add("faces", faces);
-
-		JsonArray elements = new JsonArray();
-		elements.add(element);
-
-		JsonObject root = new JsonObject();
-		root.addProperty("parent", "minecraft:block/block");
-		root.add("textures", textures);
-		root.add("elements", elements);
-		return root;
-	}
-
-	private static JsonObject plainFace(String cullface) {
-		JsonObject face = new JsonObject();
-		face.add("uv", intArr(0, 0, 16, 16));
-		face.addProperty("texture", "#all");
-		face.addProperty("cullface", cullface);
-		return face;
-	}
-
-	private static JsonObject rotatedFace(String cullface, int uvRotation) {
-		JsonObject face = plainFace(cullface);
-		if (uvRotation != 0) face.addProperty("rotation", uvRotation);
-		return face;
-	}
-
-	private static JsonArray intArr(int... values) {
-		JsonArray arr = new JsonArray();
-		for (int v : values) arr.add(v);
-		return arr;
+		return model;
 	}
 
 	private static JsonObject axisBlockState(String model) {

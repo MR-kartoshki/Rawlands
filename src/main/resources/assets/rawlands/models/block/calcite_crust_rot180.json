@@ -1,0 +1,6 @@
+{
+  "parent": "rawlands:block/cube_all_rot180",
+  "textures": {
+    "all": "rawlands:block/calcite_crust"
+  }
+}
