@@ -7,6 +7,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Climate;
+import net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList;
 import terrablender.api.Region;
 import terrablender.api.RegionType;
 
@@ -22,9 +23,9 @@ public class RawlandsRegion extends Region {
     public static final float SURFACE_SAMPLE_DEPTH = 0.03f;
     private static final long SURFACE_SAMPLE = Climate.quantizeCoord(SURFACE_SAMPLE_DEPTH);
     private static final Climate.Parameter SURFACE_COLUMN = Climate.Parameter.span(-4.0f, 0.13f);
-    private static final List<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> LANDFORMS = landforms();
+    private static final List<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> RESERVED_SURFACES = reservedSurfaces();
 
-    private static List<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> landforms() {
+    private static List<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> reservedSurfaces() {
         Climate.Parameter surfaceDepth = Climate.Parameter.span(-0.09f, 0.13f);
         Climate.Parameter anyRidge = Climate.Parameter.span(-1.0f, 1.0f);
         return List.of(
@@ -43,13 +44,37 @@ public class RawlandsRegion extends Region {
             Pair.of(Climate.parameters(
                 Climate.Parameter.span(0.55f, 0.8f), Climate.Parameter.span(-0.05f, 0.30f),
                 Climate.Parameter.span(0.25f, 0.65f), Climate.Parameter.span(-0.15f, 0.20f),
-                surfaceDepth, anyRidge, 0.0f), ModBiomes.MEDITERRANEAN_SCRUBLAND)
+                surfaceDepth, anyRidge, 0.0f), ModBiomes.MEDITERRANEAN_SCRUBLAND),
+            Pair.of(Climate.parameters(
+                Climate.Parameter.span(-0.47f, -0.01f), Climate.Parameter.span(-0.58f, -0.09f),
+                Climate.Parameter.span(-0.105f, 0.18f), Climate.Parameter.span(0.46f, 0.73f),
+                surfaceDepth, Climate.Parameter.span(-0.55f, 0.55f), 0.0f), ModBiomes.ROCKY_FIELDS),
+            Pair.of(Climate.parameters(
+                Climate.Parameter.span(0.31f, 0.90f), Climate.Parameter.span(0.43f, 1.0f),
+                Climate.Parameter.span(-0.175f, 0.13f), Climate.Parameter.span(0.04f, 0.72f),
+                surfaceDepth, anyRidge, 0.0f), ModBiomes.FLOODED_DELTA),
+            Pair.of(Climate.parameters(
+                Climate.Parameter.span(0.64f, 1.0f), Climate.Parameter.span(0.16f, 1.0f),
+                Climate.Parameter.span(-0.47f, -0.235f), Climate.Parameter.span(-1.0f, 1.0f),
+                surfaceDepth, anyRidge, 0.0f), ModBiomes.CORAL_FOREST),
+            Pair.of(Climate.parameters(
+                Climate.Parameter.span(-0.38f, 0.26f), Climate.Parameter.span(0.06f, 0.65f),
+                Climate.Parameter.span(-0.175f, -0.095f), Climate.Parameter.span(-0.65f, -0.08f),
+                surfaceDepth, anyRidge, 0.0f), ModBiomes.MIST_COAST),
+            Pair.of(Climate.parameters(
+                Climate.Parameter.span(-0.44f, -0.08f), Climate.Parameter.span(0.18f, 0.75f),
+                Climate.Parameter.span(0.26f, 0.77f), Climate.Parameter.span(-0.40f, 0.26f),
+                surfaceDepth, anyRidge, 0.0f), ModBiomes.SEQUOIA_FOREST),
+            Pair.of(Climate.parameters(
+                Climate.Parameter.span(-1.0f, -0.45f), Climate.Parameter.span(-0.80f, 0.85f),
+                Climate.Parameter.span(0.25f, 1.0f), Climate.Parameter.span(-1.0f, -0.56f),
+                surfaceDepth, anyRidge, 0.0f), ModBiomes.ALPS)
         );
     }
 
     public static boolean canShapeSurface(Holder<Biome> biome, Climate.Sampler sampler,
                                           int quartX, int quartZ) {
-        for (var entry : LANDFORMS) {
+        for (var entry : RESERVED_SURFACES) {
             if (!biome.is(entry.getSecond())) continue;
             Climate.TargetPoint climate = sampler.sample(quartX, 0, quartZ);
             Climate.ParameterPoint band = entry.getFirst();
@@ -70,7 +95,7 @@ public class RawlandsRegion extends Region {
     public void addBiomes(Registry<Biome> registry,
                           Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
         Climate.Parameter anyRidge = Climate.Parameter.span(-1.0f, 1.0f);
-        List<Climate.Parameter[]> reservations = LANDFORMS.stream().map(pair -> axes(pair.getFirst())).toList();
+        List<Climate.Parameter[]> reservations = RESERVED_SURFACES.stream().map(pair -> axes(pair.getFirst())).toList();
         Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> columnMapper = pair -> {
             Climate.ParameterPoint point = pair.getFirst();
             if (point.depth().max() <= SURFACE_COLUMN.max()) {
@@ -84,7 +109,7 @@ public class RawlandsRegion extends Region {
 
         // Remove the occupied bands from inherited mappings in this region. Exact R-tree
         // ties depend on query history, which cannot be allowed to steer terrain density.
-        addExistingBiomes(pair -> {
+        Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> unreservedMapper = pair -> {
             List<Climate.ParameterPoint> points = List.of(pair.getFirst());
             for (Climate.Parameter[] reserved : reservations) {
                 List<Climate.ParameterPoint> remainder = new ArrayList<>();
@@ -92,8 +117,11 @@ public class RawlandsRegion extends Region {
                 points = remainder;
             }
             for (Climate.ParameterPoint point : points) columnMapper.accept(Pair.of(point, pair.getSecond()));
-        });
-        LANDFORMS.forEach(columnMapper);
+        };
+        MultiNoiseBiomeSourceParameterList.knownPresets().get(MultiNoiseBiomeSourceParameterList.Preset.OVERWORLD)
+            .values().forEach(unreservedMapper);
+        addRegionalBiomes(unreservedMapper);
+        RESERVED_SURFACES.forEach(columnMapper);
         addBiome(mapper, Climate.parameters(
             Climate.Parameter.span(0.27f, 1.0f), Climate.Parameter.span(-1.0f, -0.20f),
             Climate.Parameter.span(0.01f, 0.61f), Climate.Parameter.span(0.17f, 1.0f),
@@ -137,32 +165,7 @@ public class RawlandsRegion extends Region {
         return new Climate.ParameterPoint(axes[0], axes[1], axes[2], axes[3], axes[4], axes[5], offset);
     }
 
-    private void addExistingBiomes(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
-        // Replace vanilla overworld biomes with Rawlands biomes in the Rawlands region.
-        addModifiedVanillaOverworldBiomes(mapper, builder -> {
-            builder.replaceBiome(net.minecraft.world.level.biome.Biomes.PLAINS,        ModBiomes.ROCKY_FIELDS);
-            builder.replaceBiome(net.minecraft.world.level.biome.Biomes.MANGROVE_SWAMP,ModBiomes.FLOODED_DELTA);
-            builder.replaceBiome(net.minecraft.world.level.biome.Biomes.WARM_OCEAN,    ModBiomes.CORAL_FOREST);
-            builder.replaceBiome(net.minecraft.world.level.biome.Biomes.STONY_SHORE,   ModBiomes.MIST_COAST);
-            builder.replaceBiome(net.minecraft.world.level.biome.Biomes.OLD_GROWTH_PINE_TAIGA, ModBiomes.SEQUOIA_FOREST);
-            // ALPS takes over vanilla's whole cold mountain stack: the peaks, plus the snowy
-            // slopes and groves that skirt them. Those four slots are contiguous in climate
-            // space, so a single massif reads as one biome from the treeline to the summit
-            // instead of stopping at the peak. rawlands:alps/gated_shape gates on the biome, so
-            // the asymmetric ridge terrain widens with the footprint rather than staying pinned
-            // to the old summit area.
-            //
-            // Inheriting vanilla's parameter points keeps the biome boundary tied to the terrain
-            // height that produced it. A custom addBiome box does not: it loses distance ties
-            // against the vanilla points tiling the same space, and its edges drift away from
-            // mountain height, which shows up as the biome flipping partway up a slope or
-            // matching in mid-air.
-            builder.replaceBiome(net.minecraft.world.level.biome.Biomes.JAGGED_PEAKS,  ModBiomes.ALPS);
-            builder.replaceBiome(net.minecraft.world.level.biome.Biomes.FROZEN_PEAKS,  ModBiomes.ALPS);
-            builder.replaceBiome(net.minecraft.world.level.biome.Biomes.SNOWY_SLOPES, ModBiomes.ALPS);
-            builder.replaceBiome(net.minecraft.world.level.biome.Biomes.GROVE,        ModBiomes.ALPS);
-        });
-
+    private void addRegionalBiomes(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
         // Continentalness
         final Climate.Parameter oceanBand     = Climate.Parameter.span(-1.0f, -0.55f); // ocean
         final Climate.Parameter coastalBand   = Climate.Parameter.span(-0.55f, -0.15f);// coastal
@@ -176,7 +179,6 @@ public class RawlandsRegion extends Region {
         final Climate.Parameter mildTemp     = Climate.Parameter.span( 0.0f,  0.25f); // mild
         final Climate.Parameter warmTemp     = Climate.Parameter.span( 0.25f,  0.55f);// warm
         final Climate.Parameter hotTemp      = Climate.Parameter.span( 0.55f,  0.8f); // hot
-        final Climate.Parameter scaldingTemp = Climate.Parameter.span( 0.8f,  1.0f);  // scorching
         final Climate.Parameter coldHalfTemp = Climate.Parameter.span(-1.0f,   0.0f); // cold half of the temperature range
 
         // Humidity
@@ -188,7 +190,6 @@ public class RawlandsRegion extends Region {
         final Climate.Parameter fullRangeHumid= Climate.Parameter.span(-1.0f,  1.0f); // full range for ocean biomes
 
         // Erosion
-        final Climate.Parameter peakErosion  = Climate.Parameter.span(-1.0f, -0.5f);  // mountain peaks
         final Climate.Parameter hillErosion  = Climate.Parameter.span(-0.5f, -0.15f); // hilly
         final Climate.Parameter slopeErosion = Climate.Parameter.span(-0.15f,  0.2f); // gentle slopes
         final Climate.Parameter rollErosion  = Climate.Parameter.span( 0.2f,   0.5f); // rolling terrain
@@ -211,25 +212,10 @@ public class RawlandsRegion extends Region {
             coldHalfTemp, fullRangeHumid, oceanBand, fullErosion, surface, normalWeird, 0.0f
         ), ModBiomes.ABYSSAL_TRENCHES);
 
-        // FLOODED_DELTA
-        addBiome(mapper, Climate.parameters(
-            warmTemp, soakingHumid, coastalBand, rollErosion, surface, fullWeird, 0.0f
-        ), ModBiomes.FLOODED_DELTA);
-
-        // CORAL_FOREST
-        addBiome(mapper, Climate.parameters(
-            scaldingTemp, soakingHumid, coastalBand, slopeErosion, surface, fullWeird, 0.0f
-        ), ModBiomes.CORAL_FOREST);
-
         // GRAVEL_FLATS
         addBiome(mapper, Climate.parameters(
             coolTemp, dryHumid, lowlandBand, flatErosion, surface, normalWeird, 0.0f
         ), ModBiomes.GRAVEL_FLATS);
-
-        // ROCKY_FIELDS
-        addBiome(mapper, Climate.parameters(
-            coolTemp, dryHumid, lowlandBand, plainsErosion, surface, fullWeird, 0.0f
-        ), ModBiomes.ROCKY_FIELDS);
 
         // SHRUBLAND
         addBiome(mapper, Climate.parameters(
@@ -267,14 +253,14 @@ public class RawlandsRegion extends Region {
         ), ModBiomes.SUBALPINE_MEADOW);
 
         // ALPINE_FOREST: cold elevated terrain, any humidity, hills and moderate peaks,
-        // upper-temperate to high continentalness. The deepest erosion band (-1.0 to -0.6)
+        // upper-temperate to high continentalness. The deepest erosion band (below -0.56)
         // is left to ALPS so the two boxes stay disjoint (ties in the nearest-point climate
         // search are unpredictable).
         addBiome(mapper, Climate.parameters(
             Climate.Parameter.span(-1.0f, -0.45f),  // cold (slightly looser than coldTemp)
             Climate.Parameter.span(-0.5f,  0.55f),  // dry-to-wet (was moderateHumid only)
             Climate.Parameter.span( 0.4f,  1.0f),   // upper temperate + high (was highBand only)
-            Climate.Parameter.span(-0.6f, -0.1f),   // hills + moderate peaks (deepest band ceded to ALPS)
+            Climate.Parameter.span(-0.56f, -0.1f),  // hills and moderate peaks
             surface, fullWeird, 0.0f
         ), ModBiomes.ALPINE_FOREST);
 
@@ -292,7 +278,6 @@ public class RawlandsRegion extends Region {
             surface, fullWeird, 0.0f
         ), ModBiomes.GLACIAL_FLATS);
 
-        // Salt basin climate is subtracted from the Amber Steppe placement above.
         addBiome(mapper, Climate.parameters(
             Climate.Parameter.span(0.4f, 0.8f), Climate.Parameter.span(-1.0f, -0.05f),
             Climate.Parameter.span(-0.15f, 0.7f), Climate.Parameter.span(0.1f, 0.65f),
@@ -352,14 +337,5 @@ public class RawlandsRegion extends Region {
             Climate.Parameter.span(-0.5f,  0.3f),   // hills to gentle; walls come from our shape
             strictWinDepth, fullWeird, 0.0f
         ), ModBiomes.FJORDS);
-
-        // ALPS is placed via replaceBiome(JAGGED_PEAKS / FROZEN_PEAKS) above, not a custom
-        // climate box (see the comment there). Its asymmetric cliff/moss terrain shape is
-        // applied by rawlands:alps/gated_shape (data/rawlands/worldgen/density_function/alps/),
-        // whose climate gate covers the vanilla peak-biome climate (deep erosion, inland).
-
-        // SEQUOIA_FOREST is placed via replaceBiome(OLD_GROWTH_PINE_TAIGA) above, not a custom
-        // climate box: inheriting vanilla's exact parameter points sidesteps the depth/tie-break
-        // issues a custom addBiome box needs surfaceOnlyDepth/strictWinDepth workarounds for.
     }
 }
