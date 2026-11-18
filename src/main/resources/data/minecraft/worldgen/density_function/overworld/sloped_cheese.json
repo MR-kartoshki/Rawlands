@@ -53,7 +53,7 @@
               "right": {
                 "type": "minecraft:mul",
                 "left": "rawlands:karst/mask",
-                "right": 0.35
+                "right": 0.51
               }
             },
             "right": {

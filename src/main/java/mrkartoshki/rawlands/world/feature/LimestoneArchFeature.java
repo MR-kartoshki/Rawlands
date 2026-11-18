@@ -28,7 +28,7 @@ public final class LimestoneArchFeature implements Feature {
 
     @Override
     public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
-        if (origin.getY() < 83 || origin.getY() > 181) return false;
+        if (origin.getY() < 83 || origin.getY() > 198) return false;
         for (int attempt = 0; attempt < 3; attempt++) {
             if (tryArch(level, random, origin)) return true;
         }

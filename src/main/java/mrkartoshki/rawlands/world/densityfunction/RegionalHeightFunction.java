@@ -28,20 +28,38 @@ public record RegionalHeightFunction(Form form) implements DensityFunction {
     }
 
     private static double karstHeight(long seed, int x, int z) {
-        double province = Geology.noise(seed, x / 340.0, z / 340.0);
-        double slope = Geology.noise(seed ^ 7L, x / 92.0, z / 92.0);
-        double warpX = x + 23 * Geology.noise(seed ^ 41L, x / 118.0, z / 118.0);
-        double warpZ = z + 23 * Geology.noise(seed ^ 79L, x / 118.0, z / 118.0);
-        double ridges = 1 - Math.abs(Geology.noise(seed ^ 103L, warpX / 52.0, warpZ / 52.0));
-        double ridgeHeight = 24 * Geology.smooth((ridges - 0.43) / 0.52);
-        double pinnacles = province > -0.5
-            ? 29 * Geology.smooth((Geology.noise(seed ^ 167L, warpX / 13.0, warpZ / 15.0) - 0.37) / 0.48)
-                * Geology.smooth((ridges - 0.5) / 0.38)
-            : 0;
-        double fissureNoise = Math.abs(Geology.noise(seed ^ 23L, warpX / 19.0, warpZ / 44.0));
-        double fissures = 19 * Geology.smooth((0.075 - fissureNoise) / 0.075)
-            * Geology.smooth((slope - 0.1) / 0.55);
-        return 111 + province * 26 + slope * 13 + ridgeHeight + pinnacles - fissures - sinkhole(seed, x, z);
+        double province = Geology.noise(seed, x / 270.0, z / 270.0);
+        double bench = Geology.noise(seed ^ 7L, x / 86.0, z / 86.0);
+        double warpX = x + 31 * Geology.noise(seed ^ 41L, x / 96.0, z / 96.0);
+        double warpZ = z + 31 * Geology.noise(seed ^ 79L, x / 96.0, z / 96.0);
+
+        double ridge = 1 - Math.abs(Geology.noise(seed ^ 103L, warpX / 68.0, warpZ / 47.0));
+        double scarp = 38 * Geology.smooth((ridge - 0.47) / 0.26);
+        double gorgeLine = Math.abs(Geology.noise(seed ^ 23L, warpX / 43.0, warpZ / 61.0));
+        double gorge = Geology.smooth((0.19 - gorgeLine) / 0.18);
+        double gorgeDepth = gorge * (19 + 8 * bench);
+
+        double cluster = Geology.noise(seed ^ 167L, warpX / 89.0, warpZ / 89.0) + 0.34 * ridge;
+        double tower = karstTower(seed, warpX, warpZ) * Geology.smooth((cluster - 0.04) / 0.55) * (1 - 0.92 * gorge);
+        return 120 + province * 17 + bench * 10 + scarp + tower - gorgeDepth - sinkhole(seed, x, z);
+    }
+
+    private static double karstTower(long seed, double x, double z) {
+        int spacing = 23;
+        int cellX = Mth.floor(x / spacing);
+        int cellZ = Mth.floor(z / spacing);
+        long anchor = Geology.hash(seed ^ 349L, cellX, cellZ);
+        if ((anchor & 7) == 0) return 0;
+
+        // Keep each footprint inside its warped cell so towers never have a seam.
+        double dx = x - (cellX * spacing + 10 + (anchor >>> 12 & 3));
+        double dz = z - (cellZ * spacing + 10 + (anchor >>> 14 & 3));
+        double radius = 6 + (anchor >>> 17 & 7) * 0.47;
+        double stretch = 0.71 + (anchor >>> 20 & 7) * 0.04;
+        double distance = Math.sqrt(dx * dx + dz * dz / (stretch * stretch)) / radius;
+        double apron = Geology.smooth((1 - distance) / 0.26);
+        double summit = Geology.smooth((0.79 - distance) / 0.47);
+        return (23 + (anchor >>> 26 & 31) * 0.9) * (0.25 * apron + 0.75 * summit);
     }
 
     private static double sinkhole(long seed, int x, int z) {
@@ -56,7 +74,7 @@ public record RegionalHeightFunction(Form form) implements DensityFunction {
         double stretch = 0.72 + (anchor >>> 24 & 7) * 0.05;
         double distortion = 1 + 0.23 * Geology.noise(seed ^ 61L, x / 6.5, z / 6.5);
         double distance = Math.sqrt(dx * dx + dz * dz / (stretch * stretch)) / (radius * distortion);
-        return (5 + (anchor >>> 28 & 15)) * Geology.smooth(1 - distance * distance);
+        return (8 + (anchor >>> 28 & 15)) * Geology.smooth((1 - distance) / 0.65);
     }
 
     private static double dragonbloodHeight(long seed, int x, int z) {
@@ -92,7 +110,7 @@ public record RegionalHeightFunction(Form form) implements DensityFunction {
 
     @Override
     public Interval range() {
-        return Interval.of(-0.75f, 0.61f);
+        return form == Form.KARST ? Interval.of(-0.89f, 0.85f) : Interval.of(-0.75f, 0.61f);
     }
 
     @Override

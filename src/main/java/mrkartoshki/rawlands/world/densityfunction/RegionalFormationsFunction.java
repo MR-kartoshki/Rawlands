@@ -53,8 +53,9 @@ public record RegionalFormationsFunction(DensityFunction base, DensityFunction c
                                      DensitySampler surface) implements DensitySampler {
         private static final int CAVE_BOTTOM = -35;
         private static final int CAVE_TOP = 53;
-        private static final int ARCH_BOTTOM = 76;
-        private static final int ARCH_TOP = 210;
+        private static final int ARCH_BOTTOM = 72;
+        private static final int ARCH_TOP = 226;
+        private static final int ARCH_SPACING = 88;
 
         @Override
         public float sampleValue(SamplerContext context, int x, int y, int z) {
@@ -67,7 +68,8 @@ public record RegionalFormationsFunction(DensityFunction base, DensityFunction c
                     return Math.min(density, column.density(seed, x, y, z, weight));
                 }
             } else if (y >= ARCH_BOTTOM && y <= ARCH_TOP && density < 0.7f) {
-                ArchSection arch = archAt(context, x, z);
+                ArchPlan plan = planArch(context, Math.floorDiv(x, ARCH_SPACING), Math.floorDiv(z, ARCH_SPACING));
+                ArchSection arch = plan == null ? null : plan.sectionAt(x, z);
                 if (arch != null) return Math.max(density, arch.density(seed, x, y, z));
             }
             return density;
@@ -85,8 +87,21 @@ public record RegionalFormationsFunction(DensityFunction base, DensityFunction c
             int lastCave = Math.min(volume.sizeY() - 1, Math.floorDiv(CAVE_TOP - volume.minBlockY(), volume.stepBlockY()));
             int firstArch = Math.max(0, Mth.positiveCeilDiv(ARCH_BOTTOM - volume.minBlockY(), volume.stepBlockY()));
             int lastArch = Math.min(volume.sizeY() - 1, Math.floorDiv(ARCH_TOP - volume.minBlockY(), volume.stepBlockY()));
+            int firstCellX = Math.floorDiv(volume.minBlockX(), ARCH_SPACING);
+            int firstCellZ = Math.floorDiv(volume.minBlockZ(), ARCH_SPACING);
+            int cellsX = Math.floorDiv(volume.maxBlockX(), ARCH_SPACING) - firstCellX + 1;
+            int cellsZ = Math.floorDiv(volume.maxBlockZ(), ARCH_SPACING) - firstCellZ + 1;
+            ArchPlan[] arches = canBuild ? new ArchPlan[cellsX * cellsZ] : null;
+            if (arches != null) {
+                for (int rz = 0; rz < cellsZ; rz++) {
+                    for (int rx = 0; rx < cellsX; rx++) {
+                        arches[rz * cellsX + rx] = planArch(context, firstCellX + rx, firstCellZ + rz);
+                    }
+                }
+            }
             for (int iz = 0; iz < volume.sizeZ(); iz++) {
                 int z = volume.blockZ(iz);
+                int archRow = (Math.floorDiv(z, ARCH_SPACING) - firstCellZ) * cellsX;
                 for (int ix = 0; ix < volume.sizeX(); ix++) {
                     int x = volume.blockX(ix);
                     if (canCarve) {
@@ -104,8 +119,9 @@ public record RegionalFormationsFunction(DensityFunction base, DensityFunction c
                             }
                         }
                     }
-                    if (canBuild) {
-                        ArchSection arch = archAt(context, x, z);
+                    if (arches != null) {
+                        ArchPlan plan = arches[archRow + Math.floorDiv(x, ARCH_SPACING) - firstCellX];
+                        ArchSection arch = plan == null ? null : plan.sectionAt(x, z);
                         if (arch != null) {
                             for (int iy = firstArch; iy <= lastArch; iy++) {
                                 int index = volume.indexUnchecked(ix, iy, iz);
@@ -117,53 +133,80 @@ public record RegionalFormationsFunction(DensityFunction base, DensityFunction c
             }
         }
 
-        private ArchSection archAt(SamplerContext context, int x, int z) {
-            int spacing = 112;
-            int regionX = Math.floorDiv(x, spacing);
-            int regionZ = Math.floorDiv(z, spacing);
-            long anchor = Geology.hash(seed ^ 0x593E3AD2L, regionX, regionZ);
-            if ((anchor & 7) >= 3) return null;
-            int centerX = regionX * spacing + 45 + (int) (anchor >>> 12 & 15);
-            int centerZ = regionZ * spacing + 45 + (int) (anchor >>> 16 & 15);
-            int dx = x - centerX;
-            int dz = z - centerZ;
-            if (Math.abs(dx) > 27 || Math.abs(dz) > 27) return null;
+        private ArchPlan planArch(SamplerContext context, int regionX, int regionZ) {
+            long region = Geology.hash(seed ^ 0x593E3AD2L, regionX, regionZ);
+            if ((region & 7) >= 5) return null;
+            for (int attempt = 0; attempt < 6; attempt++) {
+                long anchor = attempt == 0 ? region : Geology.hash(region, attempt, 0);
+                int x = regionX * ARCH_SPACING + 28 + (int) (anchor >>> 12 & 31);
+                int z = regionZ * ARCH_SPACING + 28 + (int) (anchor >>> 17 & 31);
+                if (archMask.sampleValue(context, x, 0, z) < 0.72f) continue;
+                float middle = surface.sampleValue(context, x, 0, z);
+                for (int turn = 0; turn < 3; turn++) {
+                    var plan = orientArch(context, x, z, middle, anchor, turn);
+                    if (plan != null) return plan;
+                }
+            }
+            return null;
+        }
 
-            double angle = (anchor >>> 22 & 31) * Math.PI / 16;
+        private ArchPlan orientArch(SamplerContext context, int centerX, int centerZ, float middle, long anchor, int turn) {
+            double angle = ((anchor >>> 22 & 31) + turn * 6) * Math.PI / 16;
             double ux = Math.cos(angle);
             double uz = Math.sin(angle);
-            double half = 17 + (anchor >>> 27 & 7) * 0.72;
-            double along = dx * ux + dz * uz;
-            double cross = dz * ux - dx * uz;
-            if (Math.abs(along) > half + 4.5 || Math.abs(cross) > 8) return null;
-            if (archMask.sampleValue(context, centerX, 0, centerZ) < 0.85f) return null;
+            double half = 16.5 + (anchor >>> 27 & 7) * 0.79;
 
             int footDx = (int) Math.round(ux * half);
             int footDz = (int) Math.round(uz * half);
-            if (archMask.sampleValue(context, centerX - footDx, 0, centerZ - footDz) < 0.65f ||
-                archMask.sampleValue(context, centerX + footDx, 0, centerZ + footDz) < 0.65f) return null;
+            if (archMask.sampleValue(context, centerX - footDx, 0, centerZ - footDz) < 0.54f ||
+                archMask.sampleValue(context, centerX + footDx, 0, centerZ + footDz) < 0.54f) return null;
             float left = surface.sampleValue(context, centerX - footDx, 0, centerZ - footDz);
             float right = surface.sampleValue(context, centerX + footDx, 0, centerZ + footDz);
-            float middle = surface.sampleValue(context, centerX, 0, centerZ);
-            if (Math.abs(left - right) > 22 || middle > (left + right) * 0.5 + 6 || Math.min(left, right) < 83) return null;
+            double rise = 17 + (anchor >>> 32 & 7);
+            if (Math.abs(left - right) > 26 || middle > (left + right) * 0.5 + rise - 13 ||
+                Math.min(left, right) < 80 || Math.max(left, right) + rise > ARCH_TOP - 3) return null;
 
-            double t = Mth.clamp(along / half, -1.0, 1.0);
-            double rise = 12 + (anchor >>> 32 & 7);
-            double curve = Math.sqrt(1 - t * t);
-            double base = Mth.lerp((t + 1) * 0.5, left, right);
-            double crown = base - 4 + rise * curve;
-            double thickness = 3.2 + 1.5 * (1 - curve) + 0.7 * Math.sin(t * 3);
-            double shoulder = cross - 2.8 * (1 - t * t) * (t + 0.36);
-            if (Math.abs(t) > 0.95) thickness += 0.6;
-            return new ArchSection(crown, thickness, Math.abs(shoulder), Math.max(0, Math.abs(along) - half));
+            int pathDx = (int) Math.round(uz * 8);
+            int pathDz = (int) Math.round(ux * 8);
+            float front = surface.sampleValue(context, centerX - pathDx, 0, centerZ + pathDz);
+            float back = surface.sampleValue(context, centerX + pathDx, 0, centerZ - pathDz);
+            if (Math.abs(front - middle) > 7 || Math.abs(back - middle) > 7) return null;
+            return new ArchPlan(centerX, centerZ, ux, uz, half, rise, left, right);
         }
     }
 
-    private record ArchSection(double crown, double thickness, double cross, double end) {
+    private record ArchPlan(int x, int z, double ux, double uz, double half, double rise, float left, float right) {
+        ArchSection sectionAt(int blockX, int blockZ) {
+            int dx = blockX - x;
+            int dz = blockZ - z;
+            if (Math.abs(dx) > 28 || Math.abs(dz) > 28) return null;
+            double along = dx * ux + dz * uz;
+            double cross = dz * ux - dx * uz;
+            if (Math.abs(along) > half + 6.3 || Math.abs(cross) > 9) return null;
+
+            double t = Mth.clamp(along / half, -1.0, 1.0);
+            double curve = Math.sqrt(1 - t * t);
+            double base = Mth.lerp((t + 1) * 0.5, left, right);
+            double crown = base - 2.5 + rise * curve + 2.2 * t * curve;
+            double thickness = 3.9 + 1.35 * (1 - curve) + 0.8 * Math.sin(t * 3);
+            double shoulder = cross - 2.8 * (1 - t * t) * (t + 0.36);
+            double footDistance = Mth.square((Math.abs(along) - half) / 5.3) + Mth.square(cross / 6.2);
+            return new ArchSection(crown, thickness, shoulder, Math.max(0, Math.abs(along) - half),
+                along < 0 ? left : right, footDistance);
+        }
+    }
+
+    private record ArchSection(double crown, double thickness, double cross, double end,
+                               double footHeight, double footDistance) {
         float density(long seed, int x, int y, int z) {
-            if (Math.abs(y - crown) > thickness + 1.1) return Float.NEGATIVE_INFINITY;
+            boolean inFooting = footDistance < 1.24 && y >= footHeight - 22 && y < footHeight + 5;
+            if (!inFooting && Math.abs(y - crown) > thickness + 1.1) return Float.NEGATIVE_INFINITY;
             double distance = Mth.square((y - crown) / thickness) + Mth.square(cross / (thickness + 1.35))
                 + Mth.square(end / thickness);
+            if (inFooting) {
+                double taper = Math.max(0, (y - footHeight) * 0.052);
+                distance = Math.min(distance, footDistance + taper);
+            }
             double erosion = 0.24 * Geology.noise(seed ^ 0xA7C39L, x / 4.3, y / 3.0, z / 4.3);
             double rock = 1 - distance + erosion;
             return rock > 0 ? (float) (0.36 * rock) : Float.NEGATIVE_INFINITY;

@@ -42,7 +42,7 @@ public record MineralPoolsFeature(Kind kind) implements Feature {
     }
 
     private boolean terraces(WorldGenLevel level, BlockPos origin, RandomSource random) {
-        if (origin.getY() < 89 || origin.getY() > 166) return false;
+        if (origin.getY() < 89 || origin.getY() > 180) return false;
         Direction downhill = downhill(level, origin);
         if (downhill == null) return false;
 

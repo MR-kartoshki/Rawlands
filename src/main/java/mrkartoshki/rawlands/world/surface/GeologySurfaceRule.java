@@ -58,9 +58,11 @@ public record GeologySurfaceRule(Kind kind) implements MaterialRule {
 
     private static BlockState karst(MaterialRuleContext context, long seed, int x, int y, int z) {
         int depth = context.stoneDepthAbove();
-        if (y < context.getMinSurfaceLevel() - 22 || depth > 7) return null;
+        if (y < context.getMinSurfaceLevel() - 34 || depth > 17) return null;
         double habitat = Geology.habitat(seed, x, z);
-        boolean rockFace = steep(context) || habitat < -0.27 || y < context.getMinSurfaceLevel();
+        boolean cliff = steep(context);
+        if (!cliff && depth > 7) return null;
+        boolean rockFace = cliff || habitat < -0.26 || y < context.getMinSurfaceLevel();
         if (!rockFace && depth <= 3) {
             if (depth > 1) return ExpansionBlocks.ROCKY_SOIL.defaultBlockState();
             if (habitat > 0.02) return ExpansionBlocks.KARST_GRASS.defaultBlockState();
