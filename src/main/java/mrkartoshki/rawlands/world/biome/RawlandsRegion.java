@@ -1,6 +1,7 @@
 package mrkartoshki.rawlands.world.biome;
 
 import com.mojang.datafixers.util.Pair;
+import mrkartoshki.rawlands.Rawlands;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
@@ -22,8 +23,12 @@ public class RawlandsRegion extends Region {
 
     public static final float SURFACE_SAMPLE_DEPTH = 0.03f;
     private static final long SURFACE_SAMPLE = Climate.quantizeCoord(SURFACE_SAMPLE_DEPTH);
+    private static final long CLIMATE_LIMIT = Climate.quantizeCoord(1.0f);
+    private static final int DEPTH_AXIS = 4;
     private static final Climate.Parameter SURFACE_COLUMN = Climate.Parameter.span(-4.0f, 0.13f);
-    private static final List<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> RESERVED_SURFACES = reservedSurfaces();
+    private static final BiomeSizeConfig SIZES = BiomeSizeConfig.load();
+    private static final List<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> RESERVED_SURFACES = reservedSurfaces()
+        .stream().map(RawlandsRegion::scaleProfile).toList();
 
     private static List<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> reservedSurfaces() {
         Climate.Parameter surfaceDepth = Climate.Parameter.span(-0.09f, 0.13f);
@@ -95,7 +100,6 @@ public class RawlandsRegion extends Region {
     public void addBiomes(Registry<Biome> registry,
                           Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
         Climate.Parameter anyRidge = Climate.Parameter.span(-1.0f, 1.0f);
-        List<Climate.Parameter[]> reservations = RESERVED_SURFACES.stream().map(pair -> axes(pair.getFirst())).toList();
         Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> columnMapper = pair -> {
             Climate.ParameterPoint point = pair.getFirst();
             if (point.depth().max() <= SURFACE_COLUMN.max()) {
@@ -107,26 +111,71 @@ public class RawlandsRegion extends Region {
             mapper.accept(Pair.of(point, pair.getSecond()));
         };
 
-        // Remove the occupied bands from inherited mappings in this region. Exact R-tree
-        // ties depend on query history, which cannot be allowed to steer terrain density.
-        Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> unreservedMapper = pair -> {
-            List<Climate.ParameterPoint> points = List.of(pair.getFirst());
-            for (Climate.Parameter[] reserved : reservations) {
-                List<Climate.ParameterPoint> remainder = new ArrayList<>();
-                for (Climate.ParameterPoint point : points) subtract(point, reserved, remainder);
-                points = remainder;
-            }
-            for (Climate.ParameterPoint point : points) columnMapper.accept(Pair.of(point, pair.getSecond()));
-        };
+        // Larger profiles can overlap. Keep their order so terrain gates never rely on R-tree ties.
+        List<Climate.Parameter[]> reservations = new ArrayList<>();
+        List<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> reservedSurfaces = new ArrayList<>();
+        for (var pair : RESERVED_SURFACES) {
+            mapUnreserved(pair, reservations, reservedSurfaces::add);
+            reservations.add(axes(pair.getFirst()));
+        }
         MultiNoiseBiomeSourceParameterList.knownPresets().get(MultiNoiseBiomeSourceParameterList.Preset.OVERWORLD)
-            .values().forEach(unreservedMapper);
-        addRegionalBiomes(unreservedMapper);
-        RESERVED_SURFACES.forEach(columnMapper);
-        addBiome(mapper, Climate.parameters(
+            .values().forEach(pair -> mapUnreserved(pair, reservations, columnMapper));
+        addRegionalBiomes(pair -> mapUnreserved(scaleProfile(pair), reservations, columnMapper));
+        reservedSurfaces.forEach(columnMapper);
+        mapper.accept(scaleProfile(Pair.of(Climate.parameters(
             Climate.Parameter.span(0.27f, 1.0f), Climate.Parameter.span(-1.0f, -0.20f),
             Climate.Parameter.span(0.01f, 0.61f), Climate.Parameter.span(0.17f, 1.0f),
             Climate.Parameter.span(0.22f, 0.82f), anyRidge, 0.0f
-        ), ModBiomes.SALT_CAVERNS);
+        ), ModBiomes.SALT_CAVERNS)));
+    }
+
+    private static Pair<Climate.ParameterPoint, ResourceKey<Biome>> scaleProfile(
+        Pair<Climate.ParameterPoint, ResourceKey<Biome>> entry) {
+        if (!entry.getSecond().identifier().getNamespace().equals(Rawlands.MOD_ID)) return entry;
+        double size = SIZES.sizeOf(entry.getSecond());
+        if (size == 1) return entry;
+        Climate.ParameterPoint point = entry.getFirst();
+        Climate.Parameter[] bands = axes(point);
+        int constrainedAxes = 0;
+        for (int i = 0; i < bands.length; i++) {
+            if (i != DEPTH_AXIS && isConstrained(bands[i])) constrainedAxes++;
+        }
+        if (constrainedAxes == 0) return entry;
+
+        // Applying the full multiplier to each axis would shrink or grow the profile several times over.
+        double widthScale = Math.pow(size, 1.0 / constrainedAxes);
+        for (int i = 0; i < bands.length; i++) {
+            if (i != DEPTH_AXIS && isConstrained(bands[i])) bands[i] = scaleBand(bands[i], widthScale);
+        }
+        return Pair.of(pointWithAxes(bands, point.offset()), entry.getSecond());
+    }
+
+    private static boolean isConstrained(Climate.Parameter band) {
+        return band.min() != band.max() && (band.min() > -CLIMATE_LIMIT || band.max() < CLIMATE_LIMIT);
+    }
+
+    private static Climate.Parameter scaleBand(Climate.Parameter band, double size) {
+        long min = band.min();
+        long max = band.max();
+        long width = Math.min(2 * CLIMATE_LIMIT, Math.max(1, Math.round((max - min) * size)));
+        // Anchor extreme climates so shrinking a profile doesn't move it away from the extreme.
+        if (min <= -CLIMATE_LIMIT) return new Climate.Parameter(-CLIMATE_LIMIT, -CLIMATE_LIMIT + width);
+        if (max >= CLIMATE_LIMIT) return new Climate.Parameter(CLIMATE_LIMIT - width, CLIMATE_LIMIT);
+        long start = Math.clamp(Math.round((min + max - width) * 0.5), -CLIMATE_LIMIT, CLIMATE_LIMIT - width);
+        return new Climate.Parameter(start, start + width);
+    }
+
+    private static void mapUnreserved(Pair<Climate.ParameterPoint, ResourceKey<Biome>> pair,
+                                      List<Climate.Parameter[]> reservations,
+                                      Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
+        List<Climate.ParameterPoint> points = List.of(pair.getFirst());
+        for (Climate.Parameter[] reserved : reservations) {
+            List<Climate.ParameterPoint> remainder = new ArrayList<>();
+            for (Climate.ParameterPoint point : points) subtract(point, reserved, remainder);
+            if (remainder.isEmpty()) return;
+            points = remainder;
+        }
+        for (Climate.ParameterPoint point : points) mapper.accept(Pair.of(point, pair.getSecond()));
     }
 
     private static void subtract(Climate.ParameterPoint point, Climate.Parameter[] reserved,
