@@ -7,8 +7,7 @@
     "height_rand_b": 0,
     "form": "bottle",
     "spread": 2,
-    "roots": "rawlands:bottle_tree_root",
-    "branches": "rawlands:bottle_tree_branch"
+    "roots": "rawlands:bottle_tree_root"
   },
   "foliage_placer": {
     "type": "rawlands:cluster_foliage",

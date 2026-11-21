@@ -3,7 +3,7 @@
   "placement": [
     {
       "type": "minecraft:count",
-      "count": 3
+      "count": 7
     },
     {
       "type": "minecraft:in_square"
@@ -14,9 +14,16 @@
     },
     {
       "type": "rawlands:habitat",
-      "min": 0.12,
-      "max": 0.79,
-      "edge": 0.12
+      "min": -0.46,
+      "max": 1.5,
+      "edge": 0.24
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:would_survive",
+        "state": "rawlands:dragonblood_sapling"
+      }
     },
     {
       "type": "minecraft:biome"

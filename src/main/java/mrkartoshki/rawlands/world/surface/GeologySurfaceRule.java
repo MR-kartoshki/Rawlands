@@ -42,16 +42,20 @@ public record GeologySurfaceRule(Kind kind) implements MaterialRule {
 
     private static BlockState dragonblood(MaterialRuleContext context, long seed, int x, int y, int z) {
         int depth = context.stoneDepthAbove();
-        if (depth > 4 || y < context.getMinSurfaceLevel()) return null;
+        if (depth > 3 || y < context.getMinSurfaceLevel()) return null;
+
+        double patch = Geology.noise(seed ^ Geology.STRATA, x / 21.0, z / 21.0)
+            + 0.26 * Geology.noise(seed ^ 817L, x / 7.0, z / 7.0);
+        if (patch < 0.56) return null;
 
         double habitat = Geology.habitat(seed, x, z);
-        if (habitat < -0.51 && (depth <= 2 || steep(context))) {
+        if (habitat < -0.32 && patch > 0.72) {
             return (depth == 1 ? ExpansionBlocks.ROCKY_PLATEAU : ExpansionBlocks.LIMESTONE).defaultBlockState();
         }
         if (depth == 1) {
             if (steep(context)) return ExpansionBlocks.ROCKY_RED_SOIL.defaultBlockState();
-            if (habitat < -0.24) return ExpansionBlocks.LIMESTONE_SCATTER.defaultBlockState();
-            if (habitat > 0.25) return ExpansionBlocks.DRY_GRASS.defaultBlockState();
+            if (habitat < -0.16) return ExpansionBlocks.LIMESTONE_SCATTER.defaultBlockState();
+            if (habitat > 0.28) return ExpansionBlocks.DRY_GRASS.defaultBlockState();
         }
         return (depth > 1 && habitat > 0.12 ? ExpansionBlocks.ROOTED_RED_SOIL : ExpansionBlocks.RED_SOIL).defaultBlockState();
     }

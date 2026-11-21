@@ -3,7 +3,7 @@
   "placement": [
     {
       "type": "minecraft:count",
-      "count": 2
+      "count": 3
     },
     {
       "type": "minecraft:in_square"
@@ -14,9 +14,16 @@
     },
     {
       "type": "rawlands:habitat",
-      "min": -0.24,
-      "max": 0.45,
-      "edge": 0.12
+      "min": -0.58,
+      "max": 0.55,
+      "edge": 0.14
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:would_survive",
+        "state": "rawlands:bottle_tree_sapling"
+      }
     },
     {
       "type": "minecraft:biome"
