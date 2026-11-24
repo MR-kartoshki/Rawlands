@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "rawlands:block/frost_cracked_gneiss"
+  }
+}

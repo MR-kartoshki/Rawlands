@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rawlands:block/banded_gneiss"
+      },
+      {
+        "model": "rawlands:block/banded_gneiss",
+        "y": 90
+      },
+      {
+        "model": "rawlands:block/banded_gneiss",
+        "y": 180
+      },
+      {
+        "model": "rawlands:block/banded_gneiss",
+        "y": 270
+      }
+    ]
+  }
+}

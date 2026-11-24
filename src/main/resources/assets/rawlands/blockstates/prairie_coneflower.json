@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rawlands:block/prairie_coneflower"
+      },
+      {
+        "model": "rawlands:block/prairie_coneflower",
+        "y": 90
+      },
+      {
+        "model": "rawlands:block/prairie_coneflower",
+        "y": 180
+      },
+      {
+        "model": "rawlands:block/prairie_coneflower",
+        "y": 270
+      }
+    ]
+  }
+}

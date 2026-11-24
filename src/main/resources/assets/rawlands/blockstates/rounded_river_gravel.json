@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rawlands:block/rounded_river_gravel"
+      },
+      {
+        "model": "rawlands:block/rounded_river_gravel_rot90"
+      },
+      {
+        "model": "rawlands:block/rounded_river_gravel_rot180"
+      },
+      {
+        "model": "rawlands:block/rounded_river_gravel_rot270"
+      }
+    ]
+  }
+}

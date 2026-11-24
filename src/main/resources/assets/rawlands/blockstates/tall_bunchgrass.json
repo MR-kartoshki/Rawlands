@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "rawlands:block/tall_bunchgrass_bottom"
+    },
+    "half=upper": {
+      "model": "rawlands:block/tall_bunchgrass_top"
+    }
+  }
+}

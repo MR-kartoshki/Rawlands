@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "rawlands:block/cross_bedded_sandstone",
+    "end": "rawlands:block/cross_bedded_sandstone_top"
+  }
+}

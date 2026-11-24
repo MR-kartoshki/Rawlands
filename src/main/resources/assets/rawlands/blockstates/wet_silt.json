@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rawlands:block/wet_silt"
+      },
+      {
+        "model": "rawlands:block/wet_silt_rot90"
+      },
+      {
+        "model": "rawlands:block/wet_silt_rot180"
+      },
+      {
+        "model": "rawlands:block/wet_silt_rot270"
+      }
+    ]
+  }
+}

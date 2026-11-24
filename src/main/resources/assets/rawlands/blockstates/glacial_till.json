@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rawlands:block/glacial_till"
+      },
+      {
+        "model": "rawlands:block/glacial_till_rot90"
+      },
+      {
+        "model": "rawlands:block/glacial_till_rot180"
+      },
+      {
+        "model": "rawlands:block/glacial_till_rot270"
+      }
+    ]
+  }
+}

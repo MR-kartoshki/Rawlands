@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rawlands:block/sea_aster"
+      },
+      {
+        "model": "rawlands:block/sea_aster",
+        "y": 90
+      },
+      {
+        "model": "rawlands:block/sea_aster",
+        "y": 180
+      },
+      {
+        "model": "rawlands:block/sea_aster",
+        "y": 270
+      }
+    ]
+  }
+}

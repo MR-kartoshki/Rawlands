@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rawlands:block/weathered_gneiss"
+      },
+      {
+        "model": "rawlands:block/weathered_gneiss_rot90"
+      },
+      {
+        "model": "rawlands:block/weathered_gneiss_rot180"
+      },
+      {
+        "model": "rawlands:block/weathered_gneiss_rot270"
+      }
+    ]
+  }
+}

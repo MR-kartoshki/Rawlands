@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rawlands:block/oasis_sedge"
+      },
+      {
+        "model": "rawlands:block/oasis_sedge",
+        "y": 90
+      },
+      {
+        "model": "rawlands:block/oasis_sedge",
+        "y": 180
+      },
+      {
+        "model": "rawlands:block/oasis_sedge",
+        "y": 270
+      }
+    ]
+  }
+}

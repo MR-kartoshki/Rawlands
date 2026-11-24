@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "minecraft:block/sand",
+    "end": "rawlands:block/wind_rippled_sand_top"
+  }
+}

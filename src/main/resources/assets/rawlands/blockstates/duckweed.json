@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rawlands:block/duckweed"
+      },
+      {
+        "model": "rawlands:block/duckweed",
+        "y": 90
+      },
+      {
+        "model": "rawlands:block/duckweed",
+        "y": 180
+      },
+      {
+        "model": "rawlands:block/duckweed",
+        "y": 270
+      }
+    ]
+  }
+}

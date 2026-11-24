@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rawlands:block/frost_cracked_gneiss"
+      },
+      {
+        "model": "rawlands:block/frost_cracked_gneiss_rot90"
+      },
+      {
+        "model": "rawlands:block/frost_cracked_gneiss_rot180"
+      },
+      {
+        "model": "rawlands:block/frost_cracked_gneiss_rot270"
+      }
+    ]
+  }
+}

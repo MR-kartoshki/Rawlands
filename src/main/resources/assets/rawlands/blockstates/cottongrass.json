@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rawlands:block/cottongrass"
+      },
+      {
+        "model": "rawlands:block/cottongrass",
+        "y": 90
+      },
+      {
+        "model": "rawlands:block/cottongrass",
+        "y": 180
+      },
+      {
+        "model": "rawlands:block/cottongrass",
+        "y": 270
+      }
+    ]
+  }
+}

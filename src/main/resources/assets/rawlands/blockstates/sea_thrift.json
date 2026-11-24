@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rawlands:block/sea_thrift"
+      },
+      {
+        "model": "rawlands:block/sea_thrift",
+        "y": 90
+      },
+      {
+        "model": "rawlands:block/sea_thrift",
+        "y": 180
+      },
+      {
+        "model": "rawlands:block/sea_thrift",
+        "y": 270
+      }
+    ]
+  }
+}

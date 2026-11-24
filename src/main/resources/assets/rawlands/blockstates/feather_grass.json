@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rawlands:block/feather_grass"
+      },
+      {
+        "model": "rawlands:block/feather_grass",
+        "y": 90
+      },
+      {
+        "model": "rawlands:block/feather_grass",
+        "y": 180
+      },
+      {
+        "model": "rawlands:block/feather_grass",
+        "y": 270
+      }
+    ]
+  }
+}

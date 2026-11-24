@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rawlands:block/cross_bedded_sandstone"
+      },
+      {
+        "model": "rawlands:block/cross_bedded_sandstone",
+        "y": 90
+      },
+      {
+        "model": "rawlands:block/cross_bedded_sandstone",
+        "y": 180
+      },
+      {
+        "model": "rawlands:block/cross_bedded_sandstone",
+        "y": 270
+      }
+    ]
+  }
+}
