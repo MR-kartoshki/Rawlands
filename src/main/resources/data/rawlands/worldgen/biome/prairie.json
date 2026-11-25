@@ -193,7 +193,9 @@
       "rawlands:prairie_exposed_dirt",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
-      "minecraft:patch_firefly_bush_near_water"
+      "minecraft:patch_firefly_bush_near_water",
+      "rawlands:prairie_coneflower",
+      "rawlands:tall_bunchgrass"
     ],
     [
       "minecraft:freeze_top_layer"

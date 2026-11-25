@@ -8,6 +8,11 @@
     "rawlands:red_soil",
     "rawlands:rooted_red_soil",
     "rawlands:rocky_red_soil",
-    "rawlands:limestone_scatter"
+    "rawlands:limestone_scatter",
+    "rawlands:silt",
+    "rawlands:wet_silt",
+    "rawlands:glacial_till",
+    "rawlands:rounded_river_gravel",
+    "rawlands:wind_rippled_sand"
   ]
 }

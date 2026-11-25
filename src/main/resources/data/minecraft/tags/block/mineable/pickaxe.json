@@ -69,6 +69,15 @@
     "rawlands:salt_cluster_medium",
     "rawlands:salt_cluster_large",
     "rawlands:pointed_limestone_dripstone",
-    "rawlands:pointed_salt_dripstone"
+    "rawlands:pointed_salt_dripstone",
+    "rawlands:gneiss",
+    "rawlands:banded_gneiss",
+    "rawlands:cracked_gneiss_bricks",
+    "rawlands:gneiss_bricks",
+    "rawlands:polished_gneiss",
+    "rawlands:weathered_gneiss",
+    "rawlands:frost_cracked_gneiss",
+    "rawlands:wave_worn_shale",
+    "rawlands:cross_bedded_sandstone"
   ]
 }

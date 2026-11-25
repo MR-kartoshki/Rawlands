@@ -194,7 +194,9 @@
       "rawlands:flooded_delta_short_cattail",
       "rawlands:flooded_delta_tall_cattail",
       "rawlands:flooded_delta_seagrass",
-      "rawlands:flooded_delta_water_puddle"
+      "rawlands:flooded_delta_water_puddle",
+      "rawlands:duckweed",
+      "rawlands:reed_clump"
     ],
     []
   ]

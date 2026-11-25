@@ -33,11 +33,44 @@ public record GeologySurfaceRule(Kind kind) implements MaterialRule {
     public RuleEvaluator compile(MaterialRuleContext context) {
         long seed = Geology.seed(context.getOrCreateRandomFactory(Geology.REGION));
         return switch (kind) {
+            case FJORDS, GLACIAL_FLATS, FLOODED_DELTA, MIST_COAST, DUNE_SEA, GRAVEL_FLATS, PRAIRIE, AMBER_STEPPE ->
+                (x, y, z) -> regionalSurface(kind, context, seed, x, y, z);
             case DRAGONBLOOD -> (x, y, z) -> dragonblood(context, seed, x, y, z);
             case KARST -> (x, y, z) -> karst(context, seed, x, y, z);
             case SALT_FLAT -> (x, y, z) -> saltFlat(context, seed, x, y, z);
             case SALT_CAVERNS -> (x, y, z) -> saltCaverns(context, seed, x, y, z);
         };
+    }
+
+    private static BlockState regionalSurface(Kind kind, MaterialRuleContext context, long seed, int x, int y, int z) {
+        int depth = context.stoneDepthAbove();
+        if (depth > 8 || y < context.getMinSurfaceLevel() - 12) return null;
+        double habitat = Geology.habitat(seed, x, z);
+        boolean cliff = steep(context);
+        boolean coastal = y <= context.getSeaLevel() + 1;
+        var block = switch (kind) {
+            case FJORDS -> !cliff && !coastal ? null : switch (Math.floorMod(y + (int)(habitat * 5), 17)) {
+                case 0, 1, 2, 3, 4, 5 -> ExpansionBlocks.BANDED_GNEISS;
+                case 6, 7, 8, 9 -> ExpansionBlocks.WEATHERED_GNEISS;
+                default -> ExpansionBlocks.GNEISS;
+            };
+            case GLACIAL_FLATS -> habitat < -0.02 && depth <= 3
+                ? (cliff || habitat < -0.41 ? ExpansionBlocks.FROST_CRACKED_GNEISS : ExpansionBlocks.GLACIAL_TILL) : null;
+            case FLOODED_DELTA -> depth <= 3 && (coastal || habitat > 0.13)
+                ? (coastal ? ExpansionBlocks.WET_SILT : ExpansionBlocks.SILT) : null;
+            case MIST_COAST -> (cliff || coastal && habitat > -0.12) && depth <= 5
+                ? ExpansionBlocks.WAVE_WORN_SHALE : null;
+            case DUNE_SEA -> coastal ? null : cliff && habitat < 0.1
+                ? ExpansionBlocks.CROSS_BEDDED_SANDSTONE : depth == 1
+                ? ExpansionBlocks.WIND_RIPPLED_SAND : depth > 3 && habitat < 0.35
+                ? ExpansionBlocks.CROSS_BEDDED_SANDSTONE : null;
+            case GRAVEL_FLATS -> depth <= 3 && habitat > -0.38 ? ExpansionBlocks.ROUNDED_RIVER_GRAVEL : null;
+            case PRAIRIE -> depth == 1 && habitat < -0.46 ? net.minecraft.world.level.block.Blocks.COARSE_DIRT : null;
+            case AMBER_STEPPE -> depth <= 2 && habitat < -0.26
+                ? (cliff ? net.minecraft.world.level.block.Blocks.STONE : net.minecraft.world.level.block.Blocks.COARSE_DIRT) : null;
+            default -> null;
+        };
+        return block == null ? null : block.defaultBlockState();
     }
 
     private static BlockState dragonblood(MaterialRuleContext context, long seed, int x, int y, int z) {
@@ -130,6 +163,7 @@ public record GeologySurfaceRule(Kind kind) implements MaterialRule {
     }
 
     public enum Kind implements StringRepresentable {
+        FJORDS("fjords"), GLACIAL_FLATS("glacial_flats"), FLOODED_DELTA("flooded_delta"), MIST_COAST("mist_coast"), DUNE_SEA("dune_sea"), GRAVEL_FLATS("gravel_flats"), PRAIRIE("prairie"), AMBER_STEPPE("amber_steppe"),
         DRAGONBLOOD("dragonblood"), KARST("karst"), SALT_FLAT("salt_flat"), SALT_CAVERNS("salt_caverns");
 
         private final String name;

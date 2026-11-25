@@ -1527,7 +1527,31 @@
         },
         "second": "rawlands:salt_basin/height"
       },
-      "right": "rawlands:mediterranean/gullies"
+      "right": {
+        "type": "minecraft:add",
+        "left": "rawlands:mediterranean/gullies",
+        "right": {
+          "type": "minecraft:add",
+          "left": "rawlands:landscapes/flooded_delta",
+          "right": {
+            "type": "minecraft:add",
+            "left": "rawlands:landscapes/glacial_flats",
+            "right": {
+              "type": "minecraft:add",
+              "left": "rawlands:landscapes/mist_coast",
+              "right": {
+                "type": "minecraft:add",
+                "left": "rawlands:landscapes/gravel_flats",
+                "right": {
+                  "type": "minecraft:add",
+                  "left": "rawlands:landscapes/prairie",
+                  "right": "rawlands:landscapes/amber_steppe"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

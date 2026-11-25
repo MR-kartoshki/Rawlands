@@ -9,7 +9,7 @@
       "snowy": "false"
     }
   },
-  "replaceable": "minecraft:sand",
+  "replaceable": "#rawlands:oasis_sand",
   "surface": "floor",
   "vegetation_chance": 0.55,
   "vegetation_feature": {

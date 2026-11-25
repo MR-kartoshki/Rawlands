@@ -192,7 +192,8 @@
       "minecraft:pile_snow",
       "rawlands:glacial_flats_frozen_driftwood",
       "rawlands:glacial_flats_spruce_tree",
-      "rawlands:glacial_flats_dead_bush"
+      "rawlands:glacial_flats_dead_bush",
+      "rawlands:cottongrass"
     ],
     [
       "minecraft:freeze_top_layer"

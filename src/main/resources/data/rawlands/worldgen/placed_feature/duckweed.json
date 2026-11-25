@@ -1,0 +1,38 @@
+{
+  "feature": "rawlands:duckweed",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 4
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "rawlands:habitat",
+      "min": -0.6,
+      "max": 0.65
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:air"
+      }
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:would_survive",
+        "state": "rawlands:duckweed"
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

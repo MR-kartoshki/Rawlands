@@ -22,9 +22,29 @@ public record RegionalHeightFunction(Form form) implements DensityFunction {
                 case DRAGONBLOOD -> dragonbloodHeight(seed, x, z) - 128;
                 case SALT_BASIN -> saltHeight(seed, x, z) - 128;
                 case MEDITERRANEAN_GULLY -> gully(seed, x, z);
+                case FLOODED_DELTA, GLACIAL_FLATS, MIST_COAST, GRAVEL_FLATS, PRAIRIE, AMBER_STEPPE -> regionalRelief(form, seed, x, z);
             };
             return (float) (offset / 128.0);
         };
+    }
+
+    private static double regionalRelief(Form form, long seed, int x, int z) {
+        double bench = Geology.noise(seed ^ 3983L, x / 62.0, z / 62.0);
+        return switch (form) {
+            case FLOODED_DELTA -> -12 * channel(seed, x, z, 41, 98) + 3 * bench;
+            case GLACIAL_FLATS -> 9 * Geology.smooth((bench - 0.05) / 0.48) - 7 * channel(seed, z, x, 32, 113);
+            case MIST_COAST -> 12 * Geology.smooth((bench - 0.1) / 0.55) - 5 * channel(seed, x, z, 28, 72);
+            case GRAVEL_FLATS -> 5 * (1 - channel(seed, x, z, 24, 84)) - 3;
+            case PRAIRIE -> 5 * bench - 4 * channel(seed, x, z, 43, 107);
+            case AMBER_STEPPE -> 10 * Geology.smooth((bench + 0.15) / 0.35) - 5 - 8 * channel(seed, z, x, 41, 78);
+            default -> throw new IllegalArgumentException("Expected a regional relief form: " + form);
+        };
+    }
+
+    private static double channel(long seed, int x, int z, double width, double length) {
+        double warp = 18 * Geology.noise(seed ^ 4381L, x / 61.0, z / 61.0);
+        double line = Math.abs(Geology.noise(seed ^ 4297L, (x + warp) / width, z / length));
+        return Geology.smooth((0.23 - line) / 0.23);
     }
 
     private static double karstHeight(long seed, int x, int z) {
@@ -124,7 +144,8 @@ public record RegionalHeightFunction(Form form) implements DensityFunction {
     }
 
     public enum Form implements StringRepresentable {
-        KARST("karst"), DRAGONBLOOD("dragonblood"), SALT_BASIN("salt_basin"), MEDITERRANEAN_GULLY("mediterranean_gully");
+        KARST("karst"), DRAGONBLOOD("dragonblood"), SALT_BASIN("salt_basin"), MEDITERRANEAN_GULLY("mediterranean_gully"),
+        FLOODED_DELTA("flooded_delta"), GLACIAL_FLATS("glacial_flats"), MIST_COAST("mist_coast"), GRAVEL_FLATS("gravel_flats"), PRAIRIE("prairie"), AMBER_STEPPE("amber_steppe");
 
         private final String name;
 

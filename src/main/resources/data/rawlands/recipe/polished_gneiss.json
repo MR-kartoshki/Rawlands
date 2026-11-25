@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "rawlands:gneiss",
+  "result": {
+    "id": "rawlands:polished_gneiss"
+  }
+}

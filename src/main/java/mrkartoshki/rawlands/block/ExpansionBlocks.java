@@ -6,17 +6,22 @@ import mrkartoshki.rawlands.Rawlands;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.PlaceOnWaterBlockItem;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeafLitterBlock;
+import net.minecraft.world.level.block.LilyPadBlock;
 import net.minecraft.world.level.block.MultifaceBlock;
 import net.minecraft.world.level.block.PointedDripstoneBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
@@ -39,6 +44,7 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 
 import static mrkartoshki.rawlands.block.ModBlocks.properties;
 import static mrkartoshki.rawlands.block.ModBlocks.register;
+import static mrkartoshki.rawlands.block.ModBlocks.registerBlockOnly;
 
 public final class ExpansionBlocks {
     public static final TagKey<Block> ROCK_GROWTH = TagKey.create(Registries.BLOCK, id("rock_growth"));
@@ -132,9 +138,42 @@ public final class ExpansionBlocks {
     public static final Block MEDIUM_SALT_CLUSTER = cluster("salt_cluster_medium", 4, 4);
     public static final Block LARGE_SALT_CLUSTER = cluster("salt_cluster_large", 7, 3);
 
+    public static final Block GNEISS = stone("gneiss");
+    public static final Block BANDED_GNEISS = stone("banded_gneiss");
+    public static final Block CRACKED_GNEISS_BRICKS = stone("cracked_gneiss_bricks");
+    public static final Block GNEISS_BRICKS = stone("gneiss_bricks");
+    public static final Block POLISHED_GNEISS = stone("polished_gneiss");
+    public static final Block WEATHERED_GNEISS = stone("weathered_gneiss");
+    public static final Block FROST_CRACKED_GNEISS = stone("frost_cracked_gneiss");
+    public static final Block WAVE_WORN_SHALE = stone("wave_worn_shale");
+    public static final Block CROSS_BEDDED_SANDSTONE = stone("cross_bedded_sandstone");
+    public static final Block SILT = soil("silt", MapColor.DIRT);
+    public static final Block WET_SILT = soil("wet_silt", MapColor.DIRT);
+    public static final Block GLACIAL_TILL = soil("glacial_till", MapColor.DIRT);
+    public static final Block ROUNDED_RIVER_GRAVEL = soil("rounded_river_gravel", MapColor.DIRT);
+    public static final Block WIND_RIPPLED_SAND = soil("wind_rippled_sand", MapColor.SAND);
+    public static final Block OASIS_SEDGE = plant("oasis_sedge");
+    public static final Block DUCKWEED = registerBlockOnly("duckweed", new LilyPadBlock(plantProperties("duckweed")));
+    public static final Block REED_CLUMP = plant("reed_clump");
+    public static final Block COTTONGRASS = plant("cottongrass");
+    public static final Block SEA_ASTER = plant("sea_aster");
+    public static final Block SEA_THRIFT = plant("sea_thrift");
+    public static final Block FEATHER_GRASS = plant("feather_grass");
+    public static final Block PRAIRIE_CONEFLOWER = plant("prairie_coneflower");
+    public static final Block TALL_BUNCHGRASS = tallPlant("tall_bunchgrass");
+
     private ExpansionBlocks() {}
 
     public static void registerAll() {
+        Registry.register(BuiltInRegistries.ITEM, id("duckweed"), new PlaceOnWaterBlockItem(DUCKWEED,
+            new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id("duckweed"))).useBlockDescriptionPrefix()));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(output ->
+            List.of(GNEISS, BANDED_GNEISS, CRACKED_GNEISS_BRICKS, GNEISS_BRICKS,
+                POLISHED_GNEISS, WEATHERED_GNEISS, FROST_CRACKED_GNEISS, WAVE_WORN_SHALE,
+                CROSS_BEDDED_SANDSTONE, SILT, WET_SILT, GLACIAL_TILL,
+                ROUNDED_RIVER_GRAVEL, WIND_RIPPLED_SAND, OASIS_SEDGE, DUCKWEED,
+                REED_CLUMP, COTTONGRASS, SEA_ASTER, SEA_THRIFT,
+                FEATHER_GRASS, PRAIRIE_CONEFLOWER, TALL_BUNCHGRASS).forEach(output::accept));
         masonry("limestone", LIMESTONE);
         masonry("limestone_brick", LIMESTONE_BRICKS);
         masonry("travertine", TRAVERTINE);
