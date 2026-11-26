@@ -120,7 +120,8 @@ public record RegionalHeightFunction(Form form) implements DensityFunction {
         double small = Geology.noise(seed ^ 877L, x / 94.0, z / 94.0);
         double pan = Geology.saltPan(seed, x, z);
         double basin = -2.7 * Geology.smooth((-pan - 0.30) / 0.52);
-        return base + small * 0.8 + basin + Geology.saltIslandHeight(seed, x, z, pan);
+        double crustRidge = 1.8 * (1 - Geology.smooth(Geology.cellBoundary(seed, x, z) / 1.7));
+        return base + small * 0.8 + basin + crustRidge + Geology.saltIslandHeight(seed, x, z, pan);
     }
 
     @Override

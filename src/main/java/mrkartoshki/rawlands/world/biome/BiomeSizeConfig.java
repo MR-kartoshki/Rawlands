@@ -32,7 +32,7 @@ final class BiomeSizeConfig {
         Map.entry("prairie", 1.20),
         Map.entry("rocky_fields", 0.88),
         Map.entry("rocky_shrubland", 0.93),
-        Map.entry("salt_flat", 1.25),
+        Map.entry("salt_flat", 0.85),
         Map.entry("sequoia_forest", 1.10),
         Map.entry("shrubland", 1.10),
         Map.entry("subalpine_meadow", 0.9),
