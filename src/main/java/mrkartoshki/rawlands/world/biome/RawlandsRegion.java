@@ -7,6 +7,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList;
 import terrablender.api.Region;
@@ -24,11 +25,46 @@ public class RawlandsRegion extends Region {
     public static final float SURFACE_SAMPLE_DEPTH = 0.03f;
     private static final long SURFACE_SAMPLE = Climate.quantizeCoord(SURFACE_SAMPLE_DEPTH);
     private static final long CLIMATE_LIMIT = Climate.quantizeCoord(1.0f);
+    private static final int CONTINENTALNESS_AXIS = 2;
     private static final int DEPTH_AXIS = 4;
     private static final Climate.Parameter SURFACE_COLUMN = Climate.Parameter.span(-4.0f, 0.13f);
     private static final BiomeSizeConfig SIZES = BiomeSizeConfig.load();
-    private static final List<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> RESERVED_SURFACES = reservedSurfaces()
-        .stream().map(RawlandsRegion::scaleProfile).toList();
+    private static final List<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> VANILLA =
+        MultiNoiseBiomeSourceParameterList.knownPresets().get(MultiNoiseBiomeSourceParameterList.Preset.OVERWORLD).values();
+    private static final List<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> RESERVED_SURFACES = placedSurfaces();
+
+    private static List<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> placedSurfaces() {
+        var result = new ArrayList<Pair<Climate.ParameterPoint, ResourceKey<Biome>>>();
+        for (var profile : reservedSurfaces()) {
+            var scaled = scaleProfile(profile);
+            if (!scaled.getSecond().equals(ModBiomes.MIST_COAST)) {
+                result.add(scaled);
+                continue;
+            }
+            for (var entry : VANILLA) {
+                var biome = entry.getSecond();
+                var point = entry.getFirst();
+                if (point.depth().max() != 0 || !(biome.equals(Biomes.RIVER) || biome.equals(Biomes.FROZEN_RIVER)
+                    || biome.identifier().getPath().endsWith("ocean"))) continue;
+                var bands = axes(scaled.getFirst());
+                var water = axes(point);
+                boolean intersects = true;
+                for (int i = 0; i < bands.length; i++) {
+                    if (i == DEPTH_AXIS) continue;
+                    long min = Math.max(bands[i].min(), water[i].min());
+                    long max = Math.min(bands[i].max(), water[i].max());
+                    if (min > max) {
+                        intersects = false;
+                        break;
+                    }
+                    bands[i] = new Climate.Parameter(min, max);
+                }
+                // Match vanilla's surface priority so the water profile cannot grab nearby land.
+                if (intersects) result.add(Pair.of(pointWithAxes(bands, SURFACE_SAMPLE), ModBiomes.MIST_COAST));
+            }
+        }
+        return List.copyOf(result);
+    }
 
     private static List<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> reservedSurfaces() {
         Climate.Parameter surfaceDepth = Climate.Parameter.span(-0.09f, 0.13f);
@@ -64,7 +100,7 @@ public class RawlandsRegion extends Region {
                 surfaceDepth, anyRidge, 0.0f), ModBiomes.CORAL_FOREST),
             Pair.of(Climate.parameters(
                 Climate.Parameter.span(-0.38f, 0.26f), Climate.Parameter.span(0.06f, 0.65f),
-                Climate.Parameter.span(-0.175f, -0.095f), Climate.Parameter.span(-0.65f, -0.08f),
+                Climate.Parameter.span(-0.29f, 0.65f), Climate.Parameter.span(-0.65f, 0.65f),
                 surfaceDepth, anyRidge, 0.0f), ModBiomes.MIST_COAST),
             Pair.of(Climate.parameters(
                 Climate.Parameter.span(-0.44f, -0.08f), Climate.Parameter.span(0.18f, 0.75f),
@@ -79,17 +115,18 @@ public class RawlandsRegion extends Region {
 
     public static boolean canShapeSurface(Holder<Biome> biome, Climate.Sampler sampler,
                                           int quartX, int quartZ) {
+        Climate.TargetPoint climate = null;
         for (var entry : RESERVED_SURFACES) {
             if (!biome.is(entry.getSecond())) continue;
-            Climate.TargetPoint climate = sampler.sample(quartX, 0, quartZ);
+            if (climate == null) climate = sampler.sample(quartX, 0, quartZ);
             Climate.ParameterPoint band = entry.getFirst();
-            return band.temperature().distance(climate.temperature()) == 0 &&
+            if (band.temperature().distance(climate.temperature()) == 0 &&
                 band.humidity().distance(climate.humidity()) == 0 &&
                 band.continentalness().distance(climate.continentalness()) == 0 &&
                 band.erosion().distance(climate.erosion()) == 0 &&
-                band.weirdness().distance(climate.weirdness()) == 0;
+                band.weirdness().distance(climate.weirdness()) == 0) return true;
         }
-        return true;
+        return climate == null;
     }
 
     public RawlandsRegion(Identifier name) {
@@ -118,8 +155,7 @@ public class RawlandsRegion extends Region {
             mapUnreserved(pair, reservations, reservedSurfaces::add);
             reservations.add(axes(pair.getFirst()));
         }
-        MultiNoiseBiomeSourceParameterList.knownPresets().get(MultiNoiseBiomeSourceParameterList.Preset.OVERWORLD)
-            .values().forEach(pair -> mapUnreserved(pair, reservations, columnMapper));
+        VANILLA.forEach(pair -> mapUnreserved(pair, reservations, columnMapper));
         addRegionalBiomes(pair -> mapUnreserved(scaleProfile(pair), reservations, columnMapper));
         reservedSurfaces.forEach(columnMapper);
         mapper.accept(scaleProfile(Pair.of(Climate.parameters(
@@ -138,14 +174,14 @@ public class RawlandsRegion extends Region {
         Climate.Parameter[] bands = axes(point);
         int constrainedAxes = 0;
         for (int i = 0; i < bands.length; i++) {
-            if (i != DEPTH_AXIS && isConstrained(bands[i])) constrainedAxes++;
+            if (i != DEPTH_AXIS && !(i == CONTINENTALNESS_AXIS && entry.getSecond().equals(ModBiomes.MIST_COAST)) && isConstrained(bands[i])) constrainedAxes++;
         }
         if (constrainedAxes == 0) return entry;
 
         // Applying the full multiplier to each axis would shrink or grow the profile several times over.
         double widthScale = Math.pow(size, 1.0 / constrainedAxes);
         for (int i = 0; i < bands.length; i++) {
-            if (i != DEPTH_AXIS && isConstrained(bands[i])) bands[i] = scaleBand(bands[i], widthScale);
+            if (i != DEPTH_AXIS && !(i == CONTINENTALNESS_AXIS && entry.getSecond().equals(ModBiomes.MIST_COAST)) && isConstrained(bands[i])) bands[i] = scaleBand(bands[i], widthScale);
         }
         return Pair.of(pointWithAxes(bands, point.offset()), entry.getSecond());
     }

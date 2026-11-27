@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "rawlands:biome_gate",
+    "biomes": [
+      "rawlands:mist_coast"
+    ],
+    "blur_radius": 4,
+    "input": 1
+  }
+}
