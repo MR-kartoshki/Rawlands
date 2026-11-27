@@ -18,6 +18,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 import net.minecraft.world.item.BoatItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.Consumable;
 
@@ -60,20 +61,15 @@ public final class ModItems {
 	}
 
 	public static void initialize() {
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(output -> {
-			output.accept(OLIVE);
-		});
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(output ->
-				List.of(SALT, HALITE_SHARD, DRAGONBLOOD_RESIN, DRAGONBLOOD_RESIN_BRICK).forEach(output::accept));
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output -> {
-			output.accept(SEQUOIA_BOAT);
-			output.accept(SEQUOIA_CHEST_BOAT);
-			output.accept(OLIVE_BOAT);
-			output.accept(OLIVE_CHEST_BOAT);
-			output.accept(DRAGONBLOOD_BOAT);
-			output.accept(DRAGONBLOOD_CHEST_BOAT);
-			output.accept(BOTTLE_TREE_BOAT);
-			output.accept(BOTTLE_TREE_CHEST_BOAT);
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output ->
+			output.insertAfter(Items.BAMBOO_CHEST_RAFT, SEQUOIA_BOAT, SEQUOIA_CHEST_BOAT,
+				OLIVE_BOAT, OLIVE_CHEST_BOAT, DRAGONBLOOD_BOAT,
+				DRAGONBLOOD_CHEST_BOAT, BOTTLE_TREE_BOAT, BOTTLE_TREE_CHEST_BOAT));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(output ->
+			output.insertAfter(Items.APPLE, OLIVE));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(output -> {
+			output.insertAfter(Items.AMETHYST_SHARD, SALT, HALITE_SHARD);
+			output.insertAfter(Items.RESIN_BRICK, DRAGONBLOOD_RESIN, DRAGONBLOOD_RESIN_BRICK);
 		});
 	}
 

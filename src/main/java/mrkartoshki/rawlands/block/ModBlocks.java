@@ -5,7 +5,6 @@ import java.util.List;
 
 import mrkartoshki.rawlands.Rawlands;
 import mrkartoshki.rawlands.item.DeltaLilyItem;
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.Direction;
@@ -15,7 +14,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
@@ -367,43 +365,6 @@ public final class ModBlocks {
 		);
 
 		registerFlammables();
-
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(output -> {
-			output.accept(OLIVE_SAPLING);
-			output.accept(SALT_BLOCK);
-			output.accept(COARSE_SALT);
-			output.accept(FINE_SALT);
-			output.accept(DRY_SCRUB);
-			output.accept(OLIVE_LEAVES);
-			output.accept(FLOWERING_OLIVE_LEAVES);
-			output.accept(FRUITING_OLIVE_LEAVES);
-			output.accept(BROADLEAF_LUPINE);
-			output.accept(SHORT_CATTAIL);
-			output.accept(TALL_CATTAIL);
-			output.accept(NIGHTSHADE);
-			output.accept(DELTA_LILY);
-			output.accept(SEQUOIA_LEAVES);
-			output.accept(SEQUOIA_SAPLING);
-		});
-
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(output -> {
-			output.accept(SEQUOIA_LOG);
-			output.accept(STRIPPED_SEQUOIA_LOG);
-			output.accept(SEQUOIA_WOOD);
-			output.accept(STRIPPED_SEQUOIA_WOOD);
-			output.accept(SEQUOIA_PLANKS);
-			output.accept(SEQUOIA_STAIRS);
-			output.accept(SEQUOIA_SLAB);
-			output.accept(SEQUOIA_FENCE);
-			output.accept(SEQUOIA_FENCE_GATE);
-			output.accept(SEQUOIA_DOOR);
-			output.accept(SEQUOIA_TRAPDOOR);
-			output.accept(SEQUOIA_PRESSURE_PLATE);
-			output.accept(SEQUOIA_BUTTON);
-			output.accept(SEQUOIA_SIGN);
-			output.accept(SEQUOIA_HANGING_SIGN);
-			output.accept(SEQUOIA_SHELF);
-		});
 	}
 
 	public static List<Block> allBlocks() {

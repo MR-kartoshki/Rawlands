@@ -15,6 +15,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PlaceOnWaterBlockItem;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.AmethystClusterBlock;
@@ -167,38 +168,46 @@ public final class ExpansionBlocks {
     public static void registerAll() {
         Registry.register(BuiltInRegistries.ITEM, id("duckweed"), new PlaceOnWaterBlockItem(DUCKWEED,
             new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id("duckweed"))).useBlockDescriptionPrefix()));
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(output ->
-            List.of(GNEISS, BANDED_GNEISS, CRACKED_GNEISS_BRICKS, GNEISS_BRICKS,
-                POLISHED_GNEISS, WEATHERED_GNEISS, FROST_CRACKED_GNEISS, WAVE_WORN_SHALE,
-                CROSS_BEDDED_SANDSTONE, SILT, WET_SILT, GLACIAL_TILL,
-                ROUNDED_RIVER_GRAVEL, WIND_RIPPLED_SAND, OASIS_SEDGE, DUCKWEED,
-                REED_CLUMP, COTTONGRASS, SEA_ASTER, SEA_THRIFT,
-                FEATHER_GRASS, PRAIRIE_CONEFLOWER, TALL_BUNCHGRASS).forEach(output::accept));
-        masonry("limestone", LIMESTONE);
-        masonry("limestone_brick", LIMESTONE_BRICKS);
-        masonry("travertine", TRAVERTINE);
-        masonry("travertine_brick", TRAVERTINE_BRICKS);
-        masonry("salt_brick", SALT_BRICKS);
-        masonry("dragonblood_resin_brick", DRAGONBLOOD_RESIN_BRICKS);
+        var limestone = masonry("limestone", LIMESTONE);
+        var limestoneBricks = masonry("limestone_brick", LIMESTONE_BRICKS);
+        var travertine = masonry("travertine", TRAVERTINE);
+        var travertineBricks = masonry("travertine_brick", TRAVERTINE_BRICKS);
+        var saltBricks = masonry("salt_brick", SALT_BRICKS);
+        var resinBricks = masonry("dragonblood_resin_brick", DRAGONBLOOD_RESIN_BRICKS);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(output -> {
+            output.insertAfter(Items.POLISHED_ANDESITE_SLAB, GNEISS, BANDED_GNEISS, WEATHERED_GNEISS,
+                FROST_CRACKED_GNEISS, POLISHED_GNEISS, GNEISS_BRICKS, CRACKED_GNEISS_BRICKS, WAVE_WORN_SHALE,
+                LIMESTONE, limestone.stairs(), limestone.slab(), limestone.wall(), LAYERED_LIMESTONE,
+                WEATHERED_LIMESTONE, LIMESTONE_RUBBLE, MOSSY_LIMESTONE, POLISHED_LIMESTONE, CUT_LIMESTONE,
+                CHISELED_LIMESTONE, LIMESTONE_PILLAR, LIMESTONE_BRICKS,
+                limestoneBricks.stairs(), limestoneBricks.slab(), limestoneBricks.wall(),
+                CRACKED_LIMESTONE_BRICKS, MOSSY_LIMESTONE_BRICKS, LIMESTONE_TILES,
+                TRAVERTINE, travertine.stairs(), travertine.slab(), travertine.wall(), POLISHED_TRAVERTINE,
+                CUT_TRAVERTINE, CHISELED_TRAVERTINE, TRAVERTINE_PILLAR, TRAVERTINE_BRICKS,
+                travertineBricks.stairs(), travertineBricks.slab(), travertineBricks.wall(),
+                CRACKED_TRAVERTINE_BRICKS, TRAVERTINE_TILES);
+            output.insertAfter(Items.CUT_RED_SANDSTONE_SLAB, CROSS_BEDDED_SANDSTONE);
+            output.insertAfter(Items.SMOOTH_QUARTZ_SLAB, ModBlocks.SALT_BLOCK, LAYERED_SALT, PINK_SALT,
+                POLISHED_SALT, CHISELED_SALT, SALT_PILLAR, SALT_BRICKS,
+                saltBricks.stairs(), saltBricks.slab(), saltBricks.wall(), CRACKED_SALT_BRICKS, SALT_TILES);
+            output.insertAfter(Items.CHISELED_RESIN_BRICKS, DRAGONBLOOD_RESIN_BLOCK, POLISHED_DRAGONBLOOD_RESIN,
+                DRAGONBLOOD_RESIN_BRICKS, resinBricks.stairs(), resinBricks.slab(), resinBricks.wall(),
+                CHISELED_DRAGONBLOOD_RESIN);
+        });
         var flammables = FlammableBlockRegistry.getDefaultInstance();
         List.of(DRAGONBLOOD_LEAVES, FLOWERING_DRAGONBLOOD_LEAVES, BOTTLE_TREE_LEAVES, FLOWERING_BOTTLE_TREE_LEAVES)
             .forEach(block -> flammables.add(block, 30, 60));
         List.of(DRAGONBLOOD_ROOT, BOTTLE_TREE_ROOT, BOTTLE_TREE_BRANCH, RESIN_COATED_DRAGONBLOOD_LOG)
             .forEach(block -> flammables.add(block, 5, 5));
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(output ->
-            List.of(OLIVE_LEAF_LITTER, DRY_LEAF_LITTER, LIMESTONE, WEATHERED_LIMESTONE, TRAVERTINE, ROCKY_SOIL,
-                RED_SOIL, ROOTED_RED_SOIL, LIMESTONE_SCATTER, ALOE, TALL_ALOE, ROCK_SUCCULENT, THORN_SHRUB,
-                SILVERLEAF_SHRUB, DESERT_ROSE, BLOOMING_DESERT_ROSE, DESERT_LILY, SOCOTRAN_VIOLET, CLIFF_FERN,
-                LARGE_CLIFF_FERN, CLIFF_VINES, KARST_SHRUB, ROCK_ORCHID, STONECROP, PALE_LICHEN, HALITE, PINK_SALT,
-                DRAGONBLOOD_SAPLING, FLOWERING_DRAGONBLOOD_SAPLING, BOTTLE_TREE_SAPLING, FLOWERING_BOTTLE_TREE_SAPLING,
-                POINTED_LIMESTONE, POINTED_SALT, SMALL_SALT_CLUSTER, MEDIUM_SALT_CLUSTER, LARGE_SALT_CLUSTER)
-                .forEach(output::accept));
     }
 
-    private static void masonry(String name, Block base) {
-        register(name + "_stairs", new StairBlock(base.defaultBlockState(), stoneProperties(name + "_stairs")));
-        register(name + "_slab", new SlabBlock(stoneProperties(name + "_slab")));
-        register(name + "_wall", new WallBlock(stoneProperties(name + "_wall")));
+    private record Masonry(Block stairs, Block slab, Block wall) {}
+
+    private static Masonry masonry(String name, Block base) {
+        return new Masonry(
+            register(name + "_stairs", new StairBlock(base.defaultBlockState(), stoneProperties(name + "_stairs"))),
+            register(name + "_slab", new SlabBlock(stoneProperties(name + "_slab"))),
+            register(name + "_wall", new WallBlock(stoneProperties(name + "_wall"))));
     }
 
     private static Block stone(String name) {

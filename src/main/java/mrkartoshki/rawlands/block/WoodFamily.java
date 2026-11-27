@@ -3,7 +3,6 @@ package mrkartoshki.rawlands.block;
 import java.util.List;
 
 import mrkartoshki.rawlands.Rawlands;
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
@@ -15,7 +14,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
@@ -50,6 +48,8 @@ public final class WoodFamily {
     public static final WoodFamily BOTTLE_TREE = new WoodFamily("bottle_tree", MapColor.TERRACOTTA_ORANGE);
 
     private static final List<WoodFamily> ALL = List.of(OLIVE, DRAGONBLOOD, BOTTLE_TREE);
+
+    final List<Block> buildingBlocks;
 
     public final Block log;
     public final Block sign;
@@ -106,10 +106,8 @@ public final class WoodFamily {
         List.of(log, wood, strippedLog, strippedWood).forEach(block -> flammables.add(block, 5, 5));
         List.of(planks, stairs, slab, fence, gate, door, trapdoor, sign, wallSign, hangingSign, wallHangingSign, shelf)
             .forEach(block -> flammables.add(block, 5, 20));
-        var blocks = List.of(log, wood, strippedLog, strippedWood, planks, stairs, slab, fence, gate,
-            door, trapdoor, button, plate, sign, hangingSign, shelf);
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS)
-            .register(output -> blocks.forEach(output::accept));
+        buildingBlocks = List.of(log, wood, strippedLog, strippedWood, planks, stairs, slab, fence, gate,
+            door, trapdoor, plate, button);
     }
 
     private static Block register(String name, Block block) {
