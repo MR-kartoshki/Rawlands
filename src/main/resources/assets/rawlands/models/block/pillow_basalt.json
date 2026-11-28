@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "rawlands:block/pillow_basalt",
+    "end": "rawlands:block/pillow_basalt_top"
+  }
+}

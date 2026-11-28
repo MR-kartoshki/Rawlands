@@ -1,0 +1,40 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "rawlands:block/sulfur_crust"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0.12
+      ],
+      "to": [
+        16,
+        16,
+        0.12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#particle"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#particle"
+        }
+      }
+    }
+  ]
+}

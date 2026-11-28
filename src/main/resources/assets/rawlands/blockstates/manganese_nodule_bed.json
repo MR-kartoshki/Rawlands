@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rawlands:block/manganese_nodule_bed"
+      },
+      {
+        "model": "rawlands:block/manganese_nodule_bed_2"
+      },
+      {
+        "model": "rawlands:block/manganese_nodule_bed_3"
+      },
+      {
+        "model": "rawlands:block/manganese_nodule_bed_4"
+      }
+    ]
+  }
+}

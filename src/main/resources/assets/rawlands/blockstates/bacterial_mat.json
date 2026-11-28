@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rawlands:block/bacterial_mat"
+      },
+      {
+        "model": "rawlands:block/bacterial_mat_2"
+      },
+      {
+        "model": "rawlands:block/bacterial_mat_3"
+      },
+      {
+        "model": "rawlands:block/bacterial_mat_4"
+      }
+    ]
+  }
+}

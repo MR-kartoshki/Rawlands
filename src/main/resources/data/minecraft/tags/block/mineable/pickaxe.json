@@ -78,6 +78,20 @@
     "rawlands:weathered_gneiss",
     "rawlands:frost_cracked_gneiss",
     "rawlands:wave_worn_shale",
-    "rawlands:cross_bedded_sandstone"
+    "rawlands:cross_bedded_sandstone",
+    "rawlands:weathered_basalt",
+    "rawlands:manganese_nodule_bed",
+    "rawlands:pillow_basalt",
+    "rawlands:sulfide_chimney",
+    "rawlands:porous_sulfide_chimney",
+    "rawlands:layered_sulfide_chimney",
+    "rawlands:oxidized_sulfide_chimney",
+    "rawlands:inactive_sulfide_chimney",
+    "rawlands:carbonate_chimney",
+    "rawlands:porous_carbonate_chimney",
+    "rawlands:layered_carbonate_chimney",
+    "rawlands:hydrothermal_vent",
+    "rawlands:carbonate_vent",
+    "rawlands:sulfur_crust"
   ]
 }
