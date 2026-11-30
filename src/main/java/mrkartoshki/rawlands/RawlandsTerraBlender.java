@@ -118,17 +118,8 @@ public class RawlandsTerraBlender implements TerraBlenderApi {
                                                 MaterialRules.state(Blocks.SANDSTONE.defaultBlockState()))
                                 )
                         ),
-                        // ABYSSAL_TRENCHES: sand cave floor (seagrass-compatible), deepslate beneath
                         new BiomeKeyRuleSource(ModBiomes.ABYSSAL_TRENCHES,
-                                MaterialRules.sequence(
-                                        MaterialRules.ifTrue(ON_FLOOR,
-                                                MaterialRules.state(Blocks.SAND.defaultBlockState())),
-                                        MaterialRules.ifTrue(UNDER_FLOOR,
-                                                MaterialRules.state(Blocks.DEEPSLATE.defaultBlockState())),
-                                        MaterialRules.ifTrue(DEEP_UNDER_FLOOR,
-                                                MaterialRules.state(Blocks.DEEPSLATE.defaultBlockState()))
-                                )
-                        ),
+                                new GeologySurfaceRule(GeologySurfaceRule.Kind.ABYSSAL_TRENCHES)),
                         // MIST_COAST: gravel shore over stone
                         new BiomeKeyRuleSource(ModBiomes.MIST_COAST,
                                 MaterialRules.sequence(

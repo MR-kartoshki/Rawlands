@@ -2,6 +2,7 @@ package mrkartoshki.rawlands.world.surface;
 
 import com.mojang.serialization.MapCodec;
 import mrkartoshki.rawlands.Rawlands;
+import mrkartoshki.rawlands.block.AbyssalBlocks;
 import mrkartoshki.rawlands.block.ExpansionBlocks;
 import mrkartoshki.rawlands.block.ModBlocks;
 import mrkartoshki.rawlands.world.Geology;
@@ -10,6 +11,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.material.MaterialRuleContext;
 import net.minecraft.world.level.levelgen.material.rule.MaterialRule;
@@ -38,6 +40,7 @@ public record GeologySurfaceRule(Kind kind) implements MaterialRule {
             case DRAGONBLOOD -> (x, y, z) -> dragonblood(context, seed, x, y, z);
             case KARST -> (x, y, z) -> karst(context, seed, x, y, z);
             case SALT_FLAT -> (x, y, z) -> saltFlat(context, seed, x, y, z);
+            case ABYSSAL_TRENCHES -> (x, y, z) -> abyssal(context, seed, x, y, z);
             case SALT_CAVERNS -> (x, y, z) -> saltCaverns(context, seed, x, y, z);
         };
     }
@@ -139,6 +142,26 @@ public record GeologySurfaceRule(Kind kind) implements MaterialRule {
         return ModBlocks.FINE_SALT.defaultBlockState();
     }
 
+    private static BlockState abyssal(MaterialRuleContext context, long seed, int x, int y, int z) {
+        int depth = context.stoneDepthAbove();
+        if (depth > 4 || y >= context.getSeaLevel() - 3 || y < -52) return null;
+        if (context.waterHeight() <= y || context.waterHeight() > context.getSeaLevel() + 1) return null;
+
+        double mineral = Geology.habitat(seed, x, z);
+        boolean scarp = steep(context) || mineral > 0.19;
+        if (!scarp) {
+            if (depth > 2) return null;
+            return (depth == 1 && mineral < -0.22 ? AbyssalBlocks.MANGANESE_NODULE_BED : AbyssalBlocks.ABYSSAL_SEDIMENT)
+                .defaultBlockState();
+        }
+        double seam = Geology.noise(seed ^ Geology.STRATA, x / 43.0, y / 11.0, z / 43.0);
+        if (mineral > 0.38 && seam > -0.28) return AbyssalBlocks.PILLOW_BASALT.defaultBlockState();
+        if (seam > 0.39) return Blocks.BASALT.defaultBlockState();
+        if (seam < -0.34) return Blocks.TUFF.defaultBlockState();
+        if (depth > 1 && y < 0) return Blocks.DEEPSLATE.defaultBlockState();
+        return AbyssalBlocks.WEATHERED_BASALT.defaultBlockState();
+    }
+
     private static BlockState saltCaverns(MaterialRuleContext context, long seed, int x, int y, int z) {
         if (y < -31 || y > 49 || Math.min(context.stoneDepthAbove(), context.stoneDepthBelow()) > 4) return null;
 
@@ -164,7 +187,8 @@ public record GeologySurfaceRule(Kind kind) implements MaterialRule {
 
     public enum Kind implements StringRepresentable {
         FJORDS("fjords"), GLACIAL_FLATS("glacial_flats"), FLOODED_DELTA("flooded_delta"), MIST_COAST("mist_coast"), DUNE_SEA("dune_sea"), GRAVEL_FLATS("gravel_flats"), PRAIRIE("prairie"), AMBER_STEPPE("amber_steppe"),
-        DRAGONBLOOD("dragonblood"), KARST("karst"), SALT_FLAT("salt_flat"), SALT_CAVERNS("salt_caverns");
+        DRAGONBLOOD("dragonblood"), KARST("karst"), SALT_FLAT("salt_flat"), SALT_CAVERNS("salt_caverns"),
+        ABYSSAL_TRENCHES("abyssal_trenches");
 
         private final String name;
 

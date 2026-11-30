@@ -23,6 +23,7 @@ public final class RawlandsDensityFunctionTypes {
         register("directional_ridge", DirectionalRidgeDensityFunction.DATA_CODEC);
         register("regional_height", RegionalHeightFunction.CODEC);
         register("regional_formations", RegionalFormationsFunction.CODEC);
+        register("abyssal_terrain", AbyssalTerrainFunction.CODEC);
     }
 
     private static void register(String name, MapCodec<? extends DensityFunction> codec) {

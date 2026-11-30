@@ -71,6 +71,10 @@ public class RawlandsRegion extends Region {
         Climate.Parameter anyRidge = Climate.Parameter.span(-1.0f, 1.0f);
         return List.of(
             Pair.of(Climate.parameters(
+                Climate.Parameter.span(-1.0f, 0.0f), Climate.Parameter.span(-1.0f, 1.0f),
+                Climate.Parameter.span(-1.0f, -0.55f), Climate.Parameter.span(-1.0f, 1.0f),
+                surfaceDepth, Climate.Parameter.span(-0.3f, 0.3f), 0.0f), ModBiomes.ABYSSAL_TRENCHES),
+            Pair.of(Climate.parameters(
                 Climate.Parameter.span(0.27f, 0.79f), Climate.Parameter.span(-0.92f, -0.16f),
                 Climate.Parameter.span(0.01f, 0.58f), Climate.Parameter.span(0.16f, 1.0f),
                 surfaceDepth, anyRidge, 0.0f), ModBiomes.SALT_FLAT),
@@ -252,7 +256,6 @@ public class RawlandsRegion extends Region {
 
     private void addRegionalBiomes(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
         // Continentalness
-        final Climate.Parameter oceanBand     = Climate.Parameter.span(-1.0f, -0.55f); // ocean
         final Climate.Parameter coastalBand   = Climate.Parameter.span(-0.55f, -0.15f);// coastal
         final Climate.Parameter lowlandBand   = Climate.Parameter.span(-0.15f,  0.25f);// lowland
         final Climate.Parameter temperateBand = Climate.Parameter.span( 0.25f,  0.65f);// temperate
@@ -264,7 +267,6 @@ public class RawlandsRegion extends Region {
         final Climate.Parameter mildTemp     = Climate.Parameter.span( 0.0f,  0.25f); // mild
         final Climate.Parameter warmTemp     = Climate.Parameter.span( 0.25f,  0.55f);// warm
         final Climate.Parameter hotTemp      = Climate.Parameter.span( 0.55f,  0.8f); // hot
-        final Climate.Parameter coldHalfTemp = Climate.Parameter.span(-1.0f,   0.0f); // cold half of the temperature range
 
         // Humidity
         final Climate.Parameter aridHumid    = Climate.Parameter.span(-1.0f, -0.35f); // bone dry
@@ -291,11 +293,6 @@ public class RawlandsRegion extends Region {
         final Climate.Parameter strictWinDepth = Climate.Parameter.span(0.005f, 0.05f);
         final Climate.Parameter underground= Climate.Parameter.span(0.2f, 0.9f);      // underground
 
-
-        // ABYSSAL_TRENCHES
-        addBiome(mapper, Climate.parameters(
-            coldHalfTemp, fullRangeHumid, oceanBand, fullErosion, surface, normalWeird, 0.0f
-        ), ModBiomes.ABYSSAL_TRENCHES);
 
         // GRAVEL_FLATS
         addBiome(mapper, Climate.parameters(

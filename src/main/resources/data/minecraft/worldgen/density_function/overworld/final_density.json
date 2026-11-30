@@ -1,7 +1,22 @@
 {
-  "type": "rawlands:regional_formations",
-  "base": "rawlands:vanilla_final_density",
-  "cavern_mask": "rawlands:salt_caverns/mask",
-  "arch_mask": "rawlands:karst/mask",
+  "type": "rawlands:abyssal_terrain",
+  "base": {
+    "type": "rawlands:regional_formations",
+    "base": "rawlands:vanilla_final_density",
+    "cavern_mask": "rawlands:salt_caverns/mask",
+    "arch_mask": "rawlands:karst/mask",
+    "surface": "minecraft:overworld/preliminary_surface_level"
+  },
+  "mask": {
+    "type": "minecraft:cache",
+    "input": {
+      "type": "rawlands:biome_gate",
+      "biomes": [
+        "rawlands:abyssal_trenches"
+      ],
+      "blur_radius": 5,
+      "input": 1
+    }
+  },
   "surface": "minecraft:overworld/preliminary_surface_level"
 }
