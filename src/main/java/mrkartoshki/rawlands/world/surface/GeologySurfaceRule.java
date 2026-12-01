@@ -40,6 +40,7 @@ public record GeologySurfaceRule(Kind kind) implements MaterialRule {
             case DRAGONBLOOD -> (x, y, z) -> dragonblood(context, seed, x, y, z);
             case KARST -> (x, y, z) -> karst(context, seed, x, y, z);
             case SALT_FLAT -> (x, y, z) -> saltFlat(context, seed, x, y, z);
+            case CORAL_FOREST -> (x, y, z) -> coral(context, seed, x, y, z);
             case ABYSSAL_TRENCHES -> (x, y, z) -> abyssal(context, seed, x, y, z);
             case SALT_CAVERNS -> (x, y, z) -> saltCaverns(context, seed, x, y, z);
         };
@@ -142,6 +143,17 @@ public record GeologySurfaceRule(Kind kind) implements MaterialRule {
         return ModBlocks.FINE_SALT.defaultBlockState();
     }
 
+    private static BlockState coral(MaterialRuleContext context, long seed, int x, int y, int z) {
+        int depth = context.stoneDepthAbove();
+        if (depth > 4 || y < 14 || y >= context.getSeaLevel() - 3 || y >= context.waterHeight()) return null;
+
+        double reef = Geology.reef(seed, x, z);
+        if (reef < 0.14 && !steep(context)) return (depth <= 2 ? Blocks.SAND : Blocks.SANDSTONE).defaultBlockState();
+        double bands = Geology.noise(seed ^ Geology.STRATA, x / 23.0, y / 6.0, z / 23.0);
+        if (bands > 0.3 && (steep(context) || reef > 0.4)) return ExpansionBlocks.WEATHERED_LIMESTONE.defaultBlockState();
+        return ExpansionBlocks.LIMESTONE.defaultBlockState();
+    }
+
     private static BlockState abyssal(MaterialRuleContext context, long seed, int x, int y, int z) {
         int depth = context.stoneDepthAbove();
         if (depth > 4 || y >= context.getSeaLevel() - 3 || y < -52) return null;
@@ -188,7 +200,7 @@ public record GeologySurfaceRule(Kind kind) implements MaterialRule {
     public enum Kind implements StringRepresentable {
         FJORDS("fjords"), GLACIAL_FLATS("glacial_flats"), FLOODED_DELTA("flooded_delta"), MIST_COAST("mist_coast"), DUNE_SEA("dune_sea"), GRAVEL_FLATS("gravel_flats"), PRAIRIE("prairie"), AMBER_STEPPE("amber_steppe"),
         DRAGONBLOOD("dragonblood"), KARST("karst"), SALT_FLAT("salt_flat"), SALT_CAVERNS("salt_caverns"),
-        ABYSSAL_TRENCHES("abyssal_trenches");
+        ABYSSAL_TRENCHES("abyssal_trenches"), CORAL_FOREST("coral_forest");
 
         private final String name;
 

@@ -59,6 +59,7 @@ public class ModFeatures {
         ClusterFoliagePlacer.register();
         HabitatFilter.register();
         Registry.register(BuiltInRegistries.FEATURE_TYPE, Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "abyssal_ecosystem"), AbyssalEcosystemFeature.CODEC);
+        Registry.register(BuiltInRegistries.FEATURE_TYPE, Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "coral_reef"), CoralReefFeature.CODEC);
         Registry.register(BuiltInRegistries.FEATURE_TYPE, Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "limestone_arch"), LimestoneArchFeature.CODEC);
         Registry.register(BuiltInRegistries.FEATURE_TYPE, Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "mineral_pools"), MineralPoolsFeature.CODEC);
         Registry.register(BuiltInRegistries.FEATURE_TYPE, Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "mineral_formations"), MineralFormationsFeature.CODEC);

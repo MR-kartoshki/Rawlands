@@ -18,5 +18,16 @@
       "input": 1
     }
   },
-  "surface": "minecraft:overworld/preliminary_surface_level"
+  "surface": "minecraft:overworld/preliminary_surface_level",
+  "reef_mask": {
+    "type": "minecraft:cache",
+    "input": {
+      "type": "rawlands:biome_gate",
+      "biomes": [
+        "rawlands:coral_forest"
+      ],
+      "blur_radius": 4,
+      "input": 1
+    }
+  }
 }

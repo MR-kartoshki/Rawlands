@@ -14,26 +14,28 @@ import net.minecraft.world.level.levelgen.densityfunction.DfRewriteRule;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 
 public record AbyssalTerrainFunction(DensityFunction base, DensityFunction mask,
-                                     DensityFunction surface) implements DensityFunction {
+                                     DensityFunction surface, DensityFunction reefMask) implements DensityFunction {
     // The aquifer reads this reserved final density as an ocean-connected void.
     public static final float OCEAN_WATER_DENSITY = -256;
 
     public static final MapCodec<AbyssalTerrainFunction> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
         DensityFunction.CODEC.fieldOf("base").forGetter(AbyssalTerrainFunction::base),
         DensityFunction.CODEC.fieldOf("mask").forGetter(AbyssalTerrainFunction::mask),
-        DensityFunction.CODEC.fieldOf("surface").forGetter(AbyssalTerrainFunction::surface)
+        DensityFunction.CODEC.fieldOf("surface").forGetter(AbyssalTerrainFunction::surface),
+        DensityFunction.CODEC.optionalFieldOf("reef_mask", DensityFunctions.zero()).forGetter(AbyssalTerrainFunction::reefMask)
     ).apply(instance, AbyssalTerrainFunction::new));
 
     @Override
     public DensitySampler compileSampler(CompileContext context) {
         long seed = Geology.seed(context.createRandom(Geology.REGION).forkPositional());
-        return new Sampler(seed, base.compileSampler(context), mask.compileSampler(context), surface.compileSampler(context), DensityFunctions.blendAlpha().compileSampler(context),
+        return new Sampler(seed, base.compileSampler(context), mask.compileSampler(context), surface.compileSampler(context),
+            reefMask.compileSampler(context), DensityFunctions.blendAlpha().compileSampler(context),
             DensityFunctions.beardifier().compileSampler(context));
     }
 
     @Override
     public DensityFunction rewriteChildren(DfRewriteRule rule) {
-        return new AbyssalTerrainFunction(rule.rewrite(base), rule.rewrite(mask), rule.rewrite(surface));
+        return new AbyssalTerrainFunction(rule.rewrite(base), rule.rewrite(mask), rule.rewrite(surface), rule.rewrite(reefMask));
     }
 
     @Override
@@ -52,14 +54,17 @@ public record AbyssalTerrainFunction(DensityFunction base, DensityFunction mask,
     }
 
     private record Sampler(long seed, DensitySampler base, DensitySampler mask, DensitySampler surface,
-                           DensitySampler blend, DensitySampler beardifier)
+                           DensitySampler reefMask, DensitySampler blend, DensitySampler beardifier)
         implements DensitySampler {
         @Override
         public float sampleValue(SamplerContext context, int x, int y, int z) {
             float density = base.sampleValue(context, x, y, z);
             if (y < -52 || y > 59) return density;
             Column column = column(context, x, z);
-            return column == null ? density : carve(context, column, x, y, z, density);
+            if (column != null) return carve(context, column, x, y, z, density);
+            if (y < 14 || y > 55) return density;
+            Reef reef = reef(context, x, z);
+            return reef == null ? density : shapeReef(context, reef, x, y, z, density);
         }
 
         @Override
@@ -73,10 +78,15 @@ public record AbyssalTerrainFunction(DensityFunction base, DensityFunction mask,
                     int x = volume.blockX(ix);
                     int z = volume.blockZ(iz);
                     Column column = column(context, x, z);
-                    if (column == null) continue;
+                    Reef reef = column == null && volume.maxBlockY() >= 14 && volume.minBlockY() <= 55
+                        ? reef(context, x, z) : null;
+                    if (column == null && reef == null) continue;
                     for (int iy = first; iy <= last; iy++) {
                         int index = volume.indexUnchecked(ix, iy, iz);
-                        output.set(index, carve(context, column, x, volume.blockY(iy), z, output.get(index)));
+                        int y = volume.blockY(iy);
+                        float density = output.get(index);
+                        output.set(index, column != null ? carve(context, column, x, y, z, density)
+                            : shapeReef(context, reef, x, y, z, density));
                     }
                 }
             }
@@ -86,6 +96,40 @@ public record AbyssalTerrainFunction(DensityFunction base, DensityFunction mask,
             if (column.carveAt(y) <= 0) return density;
             if (Math.abs(beardifier.sampleValue(context, x, y, z)) > 0.015f) return density;
             return OCEAN_WATER_DENSITY;
+        }
+
+        private Reef reef(SamplerContext context, int x, int z) {
+            double weight = reefMask.sampleValue(context, x, 0, z);
+            if (weight < 0.08) return null;
+            weight = Geology.smooth(weight * blend.sampleValue(context, x, 0, z));
+            double seabed = surface.sampleValue(context, x, 0, z);
+            if (seabed < 24 || seabed > 54) return null;
+            double ridge = Geology.reef(seed, x, z);
+            double bench = Geology.smooth((ridge - 0.10) / 0.36);
+            double basin = Geology.smooth((-ridge - 0.08) / 0.40);
+            double relief = Geology.noise(seed ^ 708, x / 31.0, z / 31.0);
+            double crest = Math.min(54, seabed - 5 + weight * bench * (11 + 4 * relief));
+            double channel = seabed - 6 - 7 * basin * weight;
+
+            // Narrow cuts across the reef leave a roof where the crest is thick enough.
+            double slot = Geology.noise(seed ^ 220, x / 36.0, z / 36.0);
+            double throat = Geology.noise(seed ^ 704, x / 54.0, z / 54.0);
+            double arch = weight > 0.74 ? Math.min((0.115 - Math.abs(slot)) * 37, (throat - 0.30) * 15) : 0;
+            double pocket = weight > 0.68 ? Math.min((relief - 0.32) * 13, (0.50 - Math.abs(ridge - 0.10)) * 12) : 0;
+            return new Reef(seabed, crest, channel, basin * weight, bench * weight, arch, pocket);
+        }
+
+        private float shapeReef(SamplerContext context, Reef reef, int x, int y, int z, float density) {
+            if (y < 14 || y > 55 || y < reef.seabed() - 22 || y > Math.max(reef.seabed() + 5, reef.crest())) return density;
+            double bed = Math.min(reef.crest() - y, y - (reef.seabed() - 22)) * reef.shelf();
+            double passage = reef.arch() - Math.abs(y - (reef.seabed() - 4.5)) * 1.15;
+            double grotto = reef.pocket() - Math.abs(y - (reef.seabed() - 9)) * 1.35;
+            boolean flooded = reef.basin() > 0.38 && y > reef.channel()
+                || reef.shelf() > 0.55 && y < reef.crest() - 2 && passage > 0
+                || reef.shelf() < 0.68 && y < reef.seabed() - 3 && grotto > 0;
+            if (!flooded && bed <= 0.4) return density;
+            if (Math.abs(beardifier.sampleValue(context, x, y, z)) > 0.015f) return density;
+            return flooded ? OCEAN_WATER_DENSITY : Math.max(density, (float) Math.min(1, bed / 8));
         }
 
         private Column column(SamplerContext context, int x, int z) {
@@ -126,6 +170,9 @@ public record AbyssalTerrainFunction(DensityFunction base, DensityFunction mask,
                 arch, archY, archThickness);
         }
     }
+
+    private record Reef(double seabed, double crest, double channel, double basin, double shelf,
+                        double arch, double pocket) {}
 
     private record Column(double seabed, double floor, double incision, double caveY, double caveSize,
                           boolean arch, double archY, double archThickness) {

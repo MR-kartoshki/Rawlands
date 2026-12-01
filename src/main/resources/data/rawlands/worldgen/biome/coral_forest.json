@@ -219,13 +219,10 @@
     ],
     [
       "minecraft:glow_lichen",
+      "rawlands:coral_reef",
       "rawlands:coral_forest_seagrass",
       "rawlands:coral_forest_kelp",
-      "rawlands:coral_forest_coral_tree",
-      "rawlands:coral_forest_coral_mushroom",
-      "rawlands:coral_forest_coral_claw",
-      "rawlands:coral_forest_sea_pickle",
-      "rawlands:coral_forest_dead_coral_tree"
+      "rawlands:coral_forest_sea_pickle"
     ],
     [
       "minecraft:freeze_top_layer"

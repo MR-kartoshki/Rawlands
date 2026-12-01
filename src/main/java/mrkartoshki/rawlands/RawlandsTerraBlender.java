@@ -107,17 +107,8 @@ public class RawlandsTerraBlender implements TerraBlenderApi {
                                                 MaterialRules.state(Blocks.DIRT.defaultBlockState()))
                                 )
                         ),
-                        // CORAL_FOREST: sand seafloor over sandstone (ocean biome replacing Warm Ocean)
                         new BiomeKeyRuleSource(ModBiomes.CORAL_FOREST,
-                                MaterialRules.sequence(
-                                        MaterialRules.ifTrue(ON_FLOOR,
-                                                MaterialRules.state(Blocks.SAND.defaultBlockState())),
-                                        MaterialRules.ifTrue(UNDER_FLOOR,
-                                                MaterialRules.state(Blocks.SAND.defaultBlockState())),
-                                        MaterialRules.ifTrue(DEEP_UNDER_FLOOR,
-                                                MaterialRules.state(Blocks.SANDSTONE.defaultBlockState()))
-                                )
-                        ),
+                                new GeologySurfaceRule(GeologySurfaceRule.Kind.CORAL_FOREST)),
                         new BiomeKeyRuleSource(ModBiomes.ABYSSAL_TRENCHES,
                                 new GeologySurfaceRule(GeologySurfaceRule.Kind.ABYSSAL_TRENCHES)),
                         // MIST_COAST: gravel shore over stone

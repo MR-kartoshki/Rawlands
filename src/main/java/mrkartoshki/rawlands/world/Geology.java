@@ -57,6 +57,13 @@ public final class Geology {
             + 0.26 * noise(seed ^ (HABITAT >>> 1), x / 29.0, z / 29.0);
     }
 
+    public static double reef(long seed, int x, int z) {
+        double wx = x + 17 * noise(seed ^ 317L, x / 59.0, z / 59.0);
+        double wz = z + 17 * noise(seed ^ 613L, x / 59.0, z / 59.0);
+        return 0.63 - 2.2 * Math.abs(noise(seed ^ 931L, wx / 94.0, wz / 72.0))
+            + 0.26 * noise(seed ^ 43L, x / 21.0, z / 21.0);
+    }
+
     public static double saltPan(long seed, int x, int z) {
         return noise(seed ^ 997L, x / 29.0, z / 29.0);
     }
