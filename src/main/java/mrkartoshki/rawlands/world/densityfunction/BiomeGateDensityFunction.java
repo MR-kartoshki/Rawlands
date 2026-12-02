@@ -100,6 +100,16 @@ public final class BiomeGateDensityFunction implements DensityFunction {
     private static final ThreadLocal<QuartBiomeCache> CAVE_BIOME_CACHE =
         ThreadLocal.withInitial(QuartBiomeCache::new);
 
+    public static boolean isSurfaceBiome(ResourceKey<Biome> biome, int x, int z) {
+        GateContext gate = gateContext;
+        if (gate == null) return false;
+
+        QuartBiomeCache cache = BIOME_CACHE.get();
+        if (cache.generation != gate.generation()) cache.reset(gate.generation());
+        Holder<Biome> surface = cache.get(gate, QuartPos.fromBlock(x), QuartPos.fromBlock(z));
+        return surface != null && surface.is(biome);
+    }
+
     private final DensityFunction input;
     private final List<ResourceKey<Biome>> biomes;
     private final int blurRadius;

@@ -128,9 +128,7 @@
   ],
   "features": [
     [],
-    [
-      "minecraft:lake_lava_underground"
-    ],
+    [],
     [],
     [
       "minecraft:monster_room_deep"
@@ -168,12 +166,13 @@
     ],
     [],
     [
-      "minecraft:spring_water",
-      "minecraft:spring_lava"
+      "minecraft:spring_water"
     ],
     [
       "rawlands:abyssal_trenches_seagrass",
       "rawlands:abyssal_trenches_sea_pickle",
+      "rawlands:abyssal_trenches_living_coral",
+      "rawlands:abyssal_trenches_dead_coral_tree",
       "rawlands:abyssal_ecosystem"
     ],
     []

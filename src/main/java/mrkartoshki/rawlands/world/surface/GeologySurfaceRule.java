@@ -163,8 +163,19 @@ public record GeologySurfaceRule(Kind kind) implements MaterialRule {
         boolean scarp = steep(context) || mineral > 0.19;
         if (!scarp) {
             if (depth > 2) return null;
-            return (depth == 1 && mineral < -0.22 ? AbyssalBlocks.MANGANESE_NODULE_BED : AbyssalBlocks.ABYSSAL_SEDIMENT)
-                .defaultBlockState();
+            if (depth == 1) {
+                double nodules = Geology.noise(seed ^ 0x5D1B, x / 14.0, z / 14.0);
+                if (mineral < 0.05 && nodules > 0.48) return AbyssalBlocks.MANGANESE_NODULE_BED.defaultBlockState();
+
+                double deposit = Geology.noise(seed ^ 0x82F1, x / 14.0, z / 14.0)
+                    + 0.19 * Geology.noise(seed ^ 0xB93C, x / 5.0, z / 5.0);
+                if (deposit > 0.72 && mineral < -0.10) return Blocks.CLAY.defaultBlockState();
+                if (context.stoneDepthBelow() > 1) {
+                    if (deposit > 0.57) return Blocks.SAND.defaultBlockState();
+                    if (deposit < -0.61) return Blocks.GRAVEL.defaultBlockState();
+                }
+            }
+            return AbyssalBlocks.ABYSSAL_SEDIMENT.defaultBlockState();
         }
         double seam = Geology.noise(seed ^ Geology.STRATA, x / 43.0, y / 11.0, z / 43.0);
         if (mineral > 0.38 && seam > -0.28) return AbyssalBlocks.PILLOW_BASALT.defaultBlockState();

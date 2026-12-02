@@ -222,7 +222,8 @@ public final class AbyssalEcosystemFeature implements Feature {
         boolean active = type == FieldType.ACTIVE || type == FieldType.CARBONATE;
         double colony = Geology.noise(seed ^ 0x9EF541, x / 11.0, z / 11.0) + habitat * 0.35;
         boolean ventCommunity = active && (nearest < 17 * 17 || colony > -0.08);
-        if (ventCommunity ? chance > 0.33 : chance > 0.09 || habitat < 0.01) return false;
+        double threshold = ventCommunity ? 0.33 : colony > 0.08 ? 0.17 : 0.018;
+        if (chance > threshold) return false;
         int top = Math.min(sea - 7, level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z));
         if (top < -51) return false;
 
@@ -234,16 +235,17 @@ public final class AbyssalEcosystemFeature implements Feature {
             if (!ground.isFaceSturdy(level, pos.below(), Direction.UP) || ground.is(HYDROTHERMAL_VENT)
                 || ground.is(CARBONATE_VENT) || ground.is(INACTIVE_SULFIDE_CHIMNEY)) continue;
 
-            boolean sediment = ground.is(ABYSSAL_SEDIMENT) || ground.is(MANGANESE_NODULE_BED);
+            boolean sediment = ground.is(ABYSSAL_SEDIMENT) || ground.is(MANGANESE_NODULE_BED)
+                || ground.is(Blocks.SAND) || ground.is(Blocks.GRAVEL) || ground.is(Blocks.CLAY);
             Block organism;
             if (ventCommunity) {
                 organism = chance < 0.054 ? TALL_TUBE_WORM_COLONY : chance < 0.135 ? TUBE_WORM_COLONY
                     : chance < 0.224 ? VENT_MUSSELS : BACTERIAL_MAT;
             } else if (sediment) {
-                if (chance > 0.024 || y > 22) continue;
-                organism = LUMINOUS_ANEMONE;
+                if (chance > threshold * 0.68) continue;
+                organism = y < 28 && chance < threshold * 0.19 ? LUMINOUS_ANEMONE : GLASS_SPONGE;
             } else {
-                if (chance > (type == FieldType.EXTINCT ? 0.028 : 0.058)) continue;
+                if (type == FieldType.EXTINCT && chance > threshold * 0.36) continue;
                 organism = habitat > 0.3 ? GLASS_SPONGE : DEEP_SEA_FAN;
             }
 

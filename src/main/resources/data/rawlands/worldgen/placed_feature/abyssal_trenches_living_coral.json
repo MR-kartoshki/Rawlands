@@ -1,10 +1,36 @@
 {
   "feature": "rawlands:abyssal_trenches_living_coral",
   "placement": [
-    { "type": "minecraft:rarity_filter", "chance": 4 },
-    { "type": "minecraft:count", "count": 3 },
-    { "type": "minecraft:in_square" },
-    { "type": "minecraft:heightmap", "heightmap": "OCEAN_FLOOR_WG" },
-    { "type": "minecraft:biome" }
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 4
+    },
+    {
+      "type": "minecraft:count",
+      "count": 3
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "minecraft:surface_relative_threshold_filter",
+      "heightmap": "WORLD_SURFACE_WG",
+      "min_inclusive": -29,
+      "max_inclusive": -6
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:matching_blocks",
+        "blocks": "minecraft:water"
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
   ]
 }
