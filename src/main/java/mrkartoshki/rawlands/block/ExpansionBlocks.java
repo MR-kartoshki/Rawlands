@@ -242,17 +242,17 @@ public final class ExpansionBlocks {
             .strength(2).sound(SoundType.WOOD).ignitedByLava()));
     }
 
-    private static Block litter(String name) {
+    static Block litter(String name) {
         return register(name, new LeafLitterBlock(plantProperties(name).replaceable()), ContextIntProviders.COMPOSTABLE_LOW);
     }
 
-    private static Block leaves(String name) {
+    static Block leaves(String name) {
         return register(name, new TintedParticleLeavesBlock(0.0f, properties(name).mapColor(MapColor.PLANT)
             .strength(0.2f).randomTicks().sound(SoundType.GRASS).noOcclusion().ignitedByLava()),
             ContextIntProviders.COMPOSTABLE_LOW);
     }
 
-    private static Block sapling(String name, String... features) {
+    static Block sapling(String name, String... features) {
         List<ResourceKey<Feature>> keys = java.util.Arrays.stream(features)
             .map(feature -> ResourceKey.create(Registries.FEATURE, id(feature))).toList();
         var grow = new TreeGrower(name, WeightedList.of(keys.stream()
@@ -265,7 +265,7 @@ public final class ExpansionBlocks {
         }, ContextIntProviders.COMPOSTABLE_LOW);
     }
 
-    private static Block plant(String name) {
+    static Block plant(String name) {
         return register(name, new VegetationBlock(plantProperties(name)) {
             @Override
             protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
@@ -283,7 +283,7 @@ public final class ExpansionBlocks {
         }, ContextIntProviders.COMPOSTABLE_MEDIUM);
     }
 
-    private static BlockBehaviour.Properties plantProperties(String name) {
+    static BlockBehaviour.Properties plantProperties(String name) {
         return properties(name).mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.GRASS);
     }
 

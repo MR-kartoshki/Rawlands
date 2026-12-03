@@ -47,7 +47,10 @@ public final class WoodFamily {
     public static final WoodFamily DRAGONBLOOD = new WoodFamily("dragonblood", MapColor.TERRACOTTA_RED);
     public static final WoodFamily BOTTLE_TREE = new WoodFamily("bottle_tree", MapColor.TERRACOTTA_ORANGE);
 
-    private static final List<WoodFamily> ALL = List.of(OLIVE, DRAGONBLOOD, BOTTLE_TREE);
+    public static final WoodFamily TEAK = new WoodFamily("teak", MapColor.TERRACOTTA_BROWN);
+    public static final WoodFamily BANYAN = new WoodFamily("banyan", MapColor.TERRACOTTA_LIGHT_GRAY);
+
+    private static final List<WoodFamily> ALL = List.of(OLIVE, DRAGONBLOOD, BOTTLE_TREE, TEAK, BANYAN);
 
     final List<Block> buildingBlocks;
 

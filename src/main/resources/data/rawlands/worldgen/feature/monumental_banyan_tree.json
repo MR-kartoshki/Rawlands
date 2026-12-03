@@ -1,0 +1,209 @@
+{
+  "type": "minecraft:tree",
+  "trunk_placer": {
+    "type": "rawlands:sculpted_trunk",
+    "base_height": 20,
+    "height_rand_a": 5,
+    "height_rand_b": 0,
+    "form": "banyan",
+    "spread": 19
+  },
+  "foliage_placer": {
+    "type": "rawlands:cluster_foliage",
+    "radius": 5,
+    "offset": 0,
+    "height": 4,
+    "gaps": 0.14
+  },
+  "trunk_provider": {
+    "id": "rawlands:banyan_log",
+    "properties": {
+      "axis": "y"
+    }
+  },
+  "foliage_provider": {
+    "id": "rawlands:banyan_leaves"
+  },
+  "minimum_size": {
+    "type": "minecraft:two_layers_feature_size",
+    "limit": 0,
+    "lower_size": 0,
+    "upper_size": 0
+  },
+  "below_trunk_provider": {
+    "type": "minecraft:rule_based",
+    "rules": []
+  },
+  "decorators": [
+    {
+      "type": "minecraft:attached_to_logs",
+      "directions": [
+        "north"
+      ],
+      "probability": 0.023,
+      "block_provider": {
+        "type": "minecraft:weighted",
+        "entries": [
+          {
+            "data": {
+              "id": "rawlands:epiphytic_orchid",
+              "properties": {
+                "south": "true"
+              }
+            },
+            "weight": 2
+          },
+          {
+            "data": {
+              "id": "rawlands:epiphytic_orchid_white",
+              "properties": {
+                "south": "true"
+              }
+            },
+            "weight": 1
+          },
+          {
+            "data": {
+              "id": "rawlands:climbing_fig",
+              "properties": {
+                "south": "true"
+              }
+            },
+            "weight": 4
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:attached_to_logs",
+      "directions": [
+        "east"
+      ],
+      "probability": 0.023,
+      "block_provider": {
+        "type": "minecraft:weighted",
+        "entries": [
+          {
+            "data": {
+              "id": "rawlands:epiphytic_orchid",
+              "properties": {
+                "west": "true"
+              }
+            },
+            "weight": 2
+          },
+          {
+            "data": {
+              "id": "rawlands:epiphytic_orchid_white",
+              "properties": {
+                "west": "true"
+              }
+            },
+            "weight": 1
+          },
+          {
+            "data": {
+              "id": "rawlands:climbing_fig",
+              "properties": {
+                "west": "true"
+              }
+            },
+            "weight": 4
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:attached_to_logs",
+      "directions": [
+        "south"
+      ],
+      "probability": 0.023,
+      "block_provider": {
+        "type": "minecraft:weighted",
+        "entries": [
+          {
+            "data": {
+              "id": "rawlands:epiphytic_orchid",
+              "properties": {
+                "north": "true"
+              }
+            },
+            "weight": 2
+          },
+          {
+            "data": {
+              "id": "rawlands:epiphytic_orchid_white",
+              "properties": {
+                "north": "true"
+              }
+            },
+            "weight": 1
+          },
+          {
+            "data": {
+              "id": "rawlands:climbing_fig",
+              "properties": {
+                "north": "true"
+              }
+            },
+            "weight": 4
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:attached_to_logs",
+      "directions": [
+        "west"
+      ],
+      "probability": 0.023,
+      "block_provider": {
+        "type": "minecraft:weighted",
+        "entries": [
+          {
+            "data": {
+              "id": "rawlands:epiphytic_orchid",
+              "properties": {
+                "east": "true"
+              }
+            },
+            "weight": 2
+          },
+          {
+            "data": {
+              "id": "rawlands:epiphytic_orchid_white",
+              "properties": {
+                "east": "true"
+              }
+            },
+            "weight": 1
+          },
+          {
+            "data": {
+              "id": "rawlands:climbing_fig",
+              "properties": {
+                "east": "true"
+              }
+            },
+            "weight": 4
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:attached_to_logs",
+      "directions": [
+        "up"
+      ],
+      "probability": 0.028749999999999998,
+      "block_provider": {
+        "id": "rawlands:birds_nest_fern",
+        "properties": {
+          "down": "true"
+        }
+      }
+    }
+  ],
+  "ignore_vines": true
+}

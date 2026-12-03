@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_left",
+  "textures": {
+    "bottom": "rawlands:block/banyan_door_bottom",
+    "top": "rawlands:block/banyan_door_top"
+  }
+}

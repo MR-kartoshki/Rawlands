@@ -37,12 +37,12 @@ public final class ModCreativeTabs {
             output.insertAfter(Items.AMETHYST_CLUSTER, HALITE, SMALL_SALT_CLUSTER, MEDIUM_SALT_CLUSTER, LARGE_SALT_CLUSTER);
             output.insertAfter(Items.POPLAR_LOG, SEQUOIA_LOG, WoodFamily.OLIVE.log, WoodFamily.DRAGONBLOOD.log,
                 RESIN_COATED_DRAGONBLOOD_LOG, DRAGONBLOOD_ROOT, WoodFamily.BOTTLE_TREE.log, BOTTLE_TREE_ROOT,
-                BOTTLE_TREE_BRANCH);
+                BOTTLE_TREE_BRANCH, WoodFamily.TEAK.log, WoodFamily.BANYAN.log);
             output.insertAfter(Items.YELLOW_POPLAR_LEAVES, SEQUOIA_LEAVES, OLIVE_LEAVES, FLOWERING_OLIVE_LEAVES,
                 FRUITING_OLIVE_LEAVES, DRAGONBLOOD_LEAVES, FLOWERING_DRAGONBLOOD_LEAVES, BOTTLE_TREE_LEAVES,
-                FLOWERING_BOTTLE_TREE_LEAVES);
+                FLOWERING_BOTTLE_TREE_LEAVES, MonsoonBlocks.TEAK_LEAVES, MonsoonBlocks.BANYAN_LEAVES);
             output.insertAfter(Items.POPLAR_SAPLING, SEQUOIA_SAPLING, OLIVE_SAPLING, DRAGONBLOOD_SAPLING,
-                FLOWERING_DRAGONBLOOD_SAPLING, BOTTLE_TREE_SAPLING, FLOWERING_BOTTLE_TREE_SAPLING);
+                FLOWERING_DRAGONBLOOD_SAPLING, BOTTLE_TREE_SAPLING, FLOWERING_BOTTLE_TREE_SAPLING, MonsoonBlocks.TEAK_SAPLING, MonsoonBlocks.BANYAN_SAPLING);
             output.insertAfter(Items.DEAD_BUSH, DRY_SCRUB, KARST_SHRUB, THORN_SHRUB, SILVERLEAF_SHRUB,
                 DRY_GRASS, FEATHER_GRASS, CLIFF_FERN, STONECROP, NIGHTSHADE);
             output.insertAfter(Items.WITHER_ROSE, BROADLEAF_LUPINE, ROCK_ORCHID, DESERT_ROSE, BLOOMING_DESERT_ROSE,
@@ -59,10 +59,11 @@ public final class ModCreativeTabs {
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(output -> {
             output.insertAfter(Items.WARPED_SHELF, SEQUOIA_SHELF, WoodFamily.OLIVE.shelf, WoodFamily.DRAGONBLOOD.shelf,
-                WoodFamily.BOTTLE_TREE.shelf);
+                WoodFamily.BOTTLE_TREE.shelf, WoodFamily.TEAK.shelf, WoodFamily.BANYAN.shelf);
             output.insertAfter(Items.WARPED_HANGING_SIGN, SEQUOIA_SIGN, SEQUOIA_HANGING_SIGN,
                 WoodFamily.OLIVE.sign, WoodFamily.OLIVE.hangingSign, WoodFamily.DRAGONBLOOD.sign,
-                WoodFamily.DRAGONBLOOD.hangingSign, WoodFamily.BOTTLE_TREE.sign, WoodFamily.BOTTLE_TREE.hangingSign);
+                WoodFamily.DRAGONBLOOD.hangingSign, WoodFamily.BOTTLE_TREE.sign, WoodFamily.BOTTLE_TREE.hangingSign,
+                WoodFamily.TEAK.sign, WoodFamily.TEAK.hangingSign, WoodFamily.BANYAN.sign, WoodFamily.BANYAN.hangingSign);
         });
     }
 }

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "rawlands:block/teak_planks",
+    "side": "rawlands:block/teak_planks",
+    "top": "rawlands:block/teak_planks"
+  }
+}

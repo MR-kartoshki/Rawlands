@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "rawlands:block/teak_slab"
+    },
+    "type=double": {
+      "model": "rawlands:block/teak_planks"
+    },
+    "type=top": {
+      "model": "rawlands:block/teak_slab_top"
+    }
+  }
+}

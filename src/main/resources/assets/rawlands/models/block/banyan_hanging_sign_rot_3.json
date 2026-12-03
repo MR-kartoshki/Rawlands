@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_hanging_sign_rot_3",
+  "textures": {
+    "all": "rawlands:block/banyan_hanging_sign",
+    "particle": "rawlands:block/stripped_banyan_log"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    "rawlands:teak_planks"
+  ],
+  "result": {
+    "id": "rawlands:teak_button"
+  }
+}

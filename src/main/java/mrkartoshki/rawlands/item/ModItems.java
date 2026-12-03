@@ -32,7 +32,11 @@ public final class ModItems {
 	public static final Item DRAGONBLOOD_BOAT = boat("dragonblood_boat", ModEntityTypes.DRAGONBLOOD_BOAT);
 	public static final Item DRAGONBLOOD_CHEST_BOAT = boat("dragonblood_chest_boat", ModEntityTypes.DRAGONBLOOD_CHEST_BOAT);
 	public static final Item BOTTLE_TREE_BOAT = boat("bottle_tree_boat", ModEntityTypes.BOTTLE_TREE_BOAT);
+	public static final Item TEAK_BOAT = boat("teak_boat", ModEntityTypes.TEAK_BOAT);
+	public static final Item BANYAN_BOAT = boat("banyan_boat", ModEntityTypes.BANYAN_BOAT);
 	public static final Item BOTTLE_TREE_CHEST_BOAT = boat("bottle_tree_chest_boat", ModEntityTypes.BOTTLE_TREE_CHEST_BOAT);
+	public static final Item TEAK_CHEST_BOAT = boat("teak_chest_boat", ModEntityTypes.TEAK_CHEST_BOAT);
+	public static final Item BANYAN_CHEST_BOAT = boat("banyan_chest_boat", ModEntityTypes.BANYAN_CHEST_BOAT);
 
 	public static final Item OLIVE = register(
 			"olive",
@@ -64,7 +68,8 @@ public final class ModItems {
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output ->
 			output.insertAfter(Items.BAMBOO_CHEST_RAFT, SEQUOIA_BOAT, SEQUOIA_CHEST_BOAT,
 				OLIVE_BOAT, OLIVE_CHEST_BOAT, DRAGONBLOOD_BOAT,
-				DRAGONBLOOD_CHEST_BOAT, BOTTLE_TREE_BOAT, BOTTLE_TREE_CHEST_BOAT));
+				DRAGONBLOOD_CHEST_BOAT, BOTTLE_TREE_BOAT, BOTTLE_TREE_CHEST_BOAT,
+				TEAK_BOAT, TEAK_CHEST_BOAT, BANYAN_BOAT, BANYAN_CHEST_BOAT));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(output ->
 			output.insertAfter(Items.APPLE, OLIVE));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(output -> {

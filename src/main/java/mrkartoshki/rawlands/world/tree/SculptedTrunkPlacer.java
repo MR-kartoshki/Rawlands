@@ -4,6 +4,8 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import mrkartoshki.rawlands.Rawlands;
+import mrkartoshki.rawlands.block.MonsoonBlocks;
+import mrkartoshki.rawlands.world.feature.TreeBranchHelper;
 import mrkartoshki.rawlands.world.feature.FeatureBounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -15,6 +17,7 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer.FoliageAttachment;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
@@ -31,7 +34,7 @@ public final class SculptedTrunkPlacer extends TrunkPlacer {
             StringRepresentable.fromEnum(Form::values).fieldOf("form").forGetter(placer -> placer.form),
             BlockState.CODEC.optionalFieldOf("roots").forGetter(placer -> placer.roots),
             BlockState.CODEC.optionalFieldOf("branches").forGetter(placer -> placer.branches),
-            Codec.intRange(1, 7).fieldOf("spread").forGetter(placer -> placer.spread),
+            Codec.intRange(1, 20).fieldOf("spread").forGetter(placer -> placer.spread),
             BlockState.CODEC.optionalFieldOf("resin_log").forGetter(placer -> placer.resinLog)
         )).apply(instance, SculptedTrunkPlacer::new));
     private static final TrunkPlacerType<SculptedTrunkPlacer> TYPE = Registry.register(
@@ -65,6 +68,7 @@ public final class SculptedTrunkPlacer extends TrunkPlacer {
     public List<FoliageAttachment> placeTrunk(WorldGenLevel level, BiConsumer<BlockPos, BlockState> setter,
                                               RandomSource random, int height, BlockPos origin, TreeFeature tree) {
         placeBelowTrunkBlock(level, setter, random, origin.below(), tree);
+        if (form == Form.TEAK || form == Form.BANYAN) return tropical(level, setter, random, height, origin, tree);
         List<FoliageAttachment> foliage = new ArrayList<>();
         Direction lean = Direction.Plane.HORIZONTAL.getRandomDirection(random);
         BlockPos top = origin;
@@ -72,6 +76,7 @@ public final class SculptedTrunkPlacer extends TrunkPlacer {
             case OLIVE -> Math.max(2, height - 3);
             case BOTTLE -> Math.max(2, height - 2);
             case UMBRELLA -> height - 3;
+            default -> throw new IllegalStateException("Expected an existing sculpted tree form");
         };
 
         for (int y = 0; y <= bole; y++) {
@@ -147,6 +152,101 @@ public final class SculptedTrunkPlacer extends TrunkPlacer {
         return foliage;
     }
 
+    private List<FoliageAttachment> tropical(WorldGenLevel level, BiConsumer<BlockPos, BlockState> setter,
+                                             RandomSource random, int height, BlockPos origin, TreeFeature tree) {
+        boolean banyan = form == Form.BANYAN;
+        Direction lean = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+        List<FoliageAttachment> foliage = new ArrayList<>();
+        List<BlockPos> spine = new ArrayList<>(height);
+        int bole = banyan ? height - 3 : height - 4;
+        BlockPos center = origin;
+        for (int y = 0; y <= bole; y++) {
+            if (y != 0) center = center.above();
+            if (!put(level, setter, random, center, tree, Direction.Axis.Y, Optional.empty())) break;
+            if (y < (banyan ? bole - 2 : height / 3) && (banyan || height >= 24)) {
+                put(level, setter, random, center.relative(lean.getOpposite()), tree, Direction.Axis.Y, Optional.empty());
+                if (banyan && y < height * 2 / 3) {
+                    put(level, setter, random, center.relative(lean.getClockWise()), tree, Direction.Axis.Y, Optional.empty());
+                    put(level, setter, random, center.relative(lean.getOpposite()).relative(lean.getClockWise()),
+                        tree, Direction.Axis.Y, Optional.empty());
+                }
+            }
+            if ((y == bole / 3 || y == bole * 2 / 3 && banyan)
+                && put(level, setter, random, center.relative(lean), tree, lean.getAxis(), Optional.empty())) {
+                center = center.relative(lean);
+            }
+            spine.add(center);
+        }
+        if (spine.size() < 5) return foliage;
+        foliage.add(new FoliageAttachment(spine.getLast().above(), 0, false));
+        tropicalRoots(level, setter, random, tree, origin, banyan);
+
+        double phase = random.nextDouble() * Math.PI * 2;
+        int limbs = banyan ? (spread > 13 ? 9 : 7) : 6;
+        for (int i = 0; i < limbs; i++) {
+            double angle = phase + i * Math.PI * 2 / limbs + (random.nextDouble() - 0.5) * 0.30;
+            int levelIndex = Math.max(2, spine.size() - 3 - random.nextInt(banyan ? 4 : 6));
+            BlockPos start = spine.get(levelIndex);
+            int length = spread - random.nextInt(Math.max(2, spread / 3));
+            BlockPos tip = branch(level, setter, random, tree, start, angle, length,
+                banyan ? 1 + random.nextInt(3) : 3 + random.nextInt(4));
+            if (tip.equals(start)) continue;
+            foliage.add(new FoliageAttachment(tip.above(), 0, false));
+            BlockPos fork = branch(level, setter, random, tree, tip, angle + (i % 2 == 0 ? 1.4 : -1.4),
+                banyan ? 3 + random.nextInt(2) : 2 + random.nextInt(2), 1 + random.nextInt(2));
+            if (!fork.equals(tip)) foliage.add(new FoliageAttachment(fork.above(), 0, false));
+            if (banyan && tip.distManhattan(start) > 5) {
+                lowerRoots(level, setter, random, tree, tip, origin.getY(), i % 2 == 0);
+                if (!fork.equals(tip)) lowerRoots(level, setter, random, tree, fork, origin.getY(), i % 3 == 0);
+            }
+        }
+        return foliage;
+    }
+
+    private void tropicalRoots(WorldGenLevel level, BiConsumer<BlockPos, BlockState> setter, RandomSource random,
+                               TreeFeature tree, BlockPos origin, boolean banyan) {
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            BlockPos root = origin;
+            int length = 1 + random.nextInt(banyan ? 4 : 2);
+            for (int i = 1; i <= length; i++) {
+                BlockPos next = root.relative(side);
+                if (!FeatureBounds.canWrite(level, next.below()) || !level.getBlockState(next.below()).isSolid()) break;
+                boolean wet = level.getFluidState(next).isSource();
+                Optional<BlockState> bark = banyan ? Optional.of((wet ? MonsoonBlocks.MUDDY_BANYAN_ROOTS
+                    : MonsoonBlocks.BANYAN_ROOT_TANGLE).defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, wet))
+                    : Optional.empty();
+                if (!put(level, setter, random, next, tree, side.getAxis(), bark)) break;
+                root = next;
+            }
+        }
+    }
+
+    private void lowerRoots(WorldGenLevel level, BiConsumer<BlockPos, BlockState> setter, RandomSource random,
+                            TreeFeature tree, BlockPos branch, int groundY, boolean prop) {
+        BlockPos tip = branch.below();
+        if (!FeatureBounds.canWrite(level, tip)) return;
+        if (prop) {
+            BlockPos foot = tip;
+            while (foot.getY() >= groundY - 5 && FeatureBounds.canWrite(level, foot) && TreeBranchHelper.canReplace(level, foot)) {
+                foot = foot.below();
+            }
+            if (foot.getY() >= groundY - 5 && foot.getY() < tip.getY() - 2 && FeatureBounds.canWrite(level, foot)
+                && TreeBranchHelper.isDirtLike(level.getBlockState(foot))) {
+                for (BlockPos pos = tip; pos.getY() > foot.getY(); pos = pos.below()) {
+                    if (!put(level, setter, random, pos, tree, Direction.Axis.Y, Optional.empty())) break;
+                }
+                return;
+            }
+        }
+        int length = 2 + random.nextInt(5);
+        BlockState roots = (random.nextBoolean() ? MonsoonBlocks.BANYAN_AERIAL_ROOTS
+            : MonsoonBlocks.BANYAN_AERIAL_ROOTS_DENSE).defaultBlockState();
+        for (int i = 0; i < length && tip.getY() > groundY + 2; i++, tip = tip.below()) {
+            if (!FeatureBounds.canWrite(level, tip) || !level.getBlockState(tip).isAir()) break;
+            level.setBlock(tip, roots, TreeBranchHelper.TREE_UPDATE_FLAGS);
+        }
+    }
+
     private BlockPos branch(WorldGenLevel level, BiConsumer<BlockPos, BlockState> setter, RandomSource random,
                             TreeFeature tree, BlockPos start, double angle, int length, int rise) {
         BlockPos tip = start;
@@ -185,7 +285,7 @@ public final class SculptedTrunkPlacer extends TrunkPlacer {
     }
 
     private enum Form implements StringRepresentable {
-        OLIVE("olive"), UMBRELLA("umbrella"), BOTTLE("bottle");
+        OLIVE("olive"), UMBRELLA("umbrella"), BOTTLE("bottle"), TEAK("teak"), BANYAN("banyan");
 
         private final String name;
 

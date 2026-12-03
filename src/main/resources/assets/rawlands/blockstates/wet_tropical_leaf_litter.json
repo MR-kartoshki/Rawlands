@@ -1,0 +1,432 @@
+{
+  "multipart": [
+    {
+      "apply": [
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_1_1"
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_1_2"
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_1_3"
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_1_4"
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_1_5"
+        }
+      ],
+      "when": {
+        "facing": "north",
+        "segment_amount": "1"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_1_1",
+          "y": 90
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_1_2",
+          "y": 90
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_1_3",
+          "y": 90
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_1_4",
+          "y": 90
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_1_5",
+          "y": 90
+        }
+      ],
+      "when": {
+        "facing": "east",
+        "segment_amount": "1"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_1_1",
+          "y": 180
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_1_2",
+          "y": 180
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_1_3",
+          "y": 180
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_1_4",
+          "y": 180
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_1_5",
+          "y": 180
+        }
+      ],
+      "when": {
+        "facing": "south",
+        "segment_amount": "1"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_1_1",
+          "y": 270
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_1_2",
+          "y": 270
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_1_3",
+          "y": 270
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_1_4",
+          "y": 270
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_1_5",
+          "y": 270
+        }
+      ],
+      "when": {
+        "facing": "west",
+        "segment_amount": "1"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_2_1"
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_2_2"
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_2_3"
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_2_4"
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_2_5"
+        }
+      ],
+      "when": {
+        "facing": "north",
+        "segment_amount": "2|3"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_2_1",
+          "y": 90
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_2_2",
+          "y": 90
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_2_3",
+          "y": 90
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_2_4",
+          "y": 90
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_2_5",
+          "y": 90
+        }
+      ],
+      "when": {
+        "facing": "east",
+        "segment_amount": "2|3"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_2_1",
+          "y": 180
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_2_2",
+          "y": 180
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_2_3",
+          "y": 180
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_2_4",
+          "y": 180
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_2_5",
+          "y": 180
+        }
+      ],
+      "when": {
+        "facing": "south",
+        "segment_amount": "2|3"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_2_1",
+          "y": 270
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_2_2",
+          "y": 270
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_2_3",
+          "y": 270
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_2_4",
+          "y": 270
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_2_5",
+          "y": 270
+        }
+      ],
+      "when": {
+        "facing": "west",
+        "segment_amount": "2|3"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_3_1"
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_3_2"
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_3_3"
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_3_4"
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_3_5"
+        }
+      ],
+      "when": {
+        "facing": "north",
+        "segment_amount": "3"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_3_1",
+          "y": 90
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_3_2",
+          "y": 90
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_3_3",
+          "y": 90
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_3_4",
+          "y": 90
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_3_5",
+          "y": 90
+        }
+      ],
+      "when": {
+        "facing": "east",
+        "segment_amount": "3"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_3_1",
+          "y": 180
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_3_2",
+          "y": 180
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_3_3",
+          "y": 180
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_3_4",
+          "y": 180
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_3_5",
+          "y": 180
+        }
+      ],
+      "when": {
+        "facing": "south",
+        "segment_amount": "3"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_3_1",
+          "y": 270
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_3_2",
+          "y": 270
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_3_3",
+          "y": 270
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_3_4",
+          "y": 270
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_3_5",
+          "y": 270
+        }
+      ],
+      "when": {
+        "facing": "west",
+        "segment_amount": "3"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_4_1"
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_4_2"
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_4_3"
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_4_4"
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_4_5"
+        }
+      ],
+      "when": {
+        "facing": "north",
+        "segment_amount": "4"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_4_1",
+          "y": 90
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_4_2",
+          "y": 90
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_4_3",
+          "y": 90
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_4_4",
+          "y": 90
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_4_5",
+          "y": 90
+        }
+      ],
+      "when": {
+        "facing": "east",
+        "segment_amount": "4"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_4_1",
+          "y": 180
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_4_2",
+          "y": 180
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_4_3",
+          "y": 180
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_4_4",
+          "y": 180
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_4_5",
+          "y": 180
+        }
+      ],
+      "when": {
+        "facing": "south",
+        "segment_amount": "4"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_4_1",
+          "y": 270
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_4_2",
+          "y": 270
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_4_3",
+          "y": 270
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_4_4",
+          "y": 270
+        },
+        {
+          "model": "rawlands:block/wet_tropical_leaf_litter_4_5",
+          "y": 270
+        }
+      ],
+      "when": {
+        "facing": "west",
+        "segment_amount": "4"
+      }
+    }
+  ]
+}

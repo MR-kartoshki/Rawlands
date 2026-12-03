@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "rawlands:block/banyan_leaves",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -2365228
+      }
+    ]
+  }
+}

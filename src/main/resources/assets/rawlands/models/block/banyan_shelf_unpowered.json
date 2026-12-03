@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_shelf_unpowered",
+  "textures": {
+    "all": "rawlands:block/banyan_shelf",
+    "particle": "rawlands:block/stripped_banyan_log"
+  }
+}

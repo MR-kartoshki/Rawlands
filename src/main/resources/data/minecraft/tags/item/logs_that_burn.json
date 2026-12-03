@@ -23,6 +23,8 @@
     "rawlands:resin_coated_dragonblood_log",
     "rawlands:dragonblood_root",
     "rawlands:bottle_tree_root",
-    "rawlands:bottle_tree_branch"
+    "rawlands:bottle_tree_branch",
+    "#rawlands:teak_logs",
+    "#rawlands:banyan_logs"
   ]
 }

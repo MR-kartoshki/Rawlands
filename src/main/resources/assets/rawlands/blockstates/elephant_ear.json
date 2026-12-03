@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "rawlands:block/elephant_ear_bottom"
+    },
+    "half=upper": {
+      "model": "rawlands:block/elephant_ear_top"
+    }
+  }
+}

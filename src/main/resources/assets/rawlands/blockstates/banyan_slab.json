@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "rawlands:block/banyan_slab"
+    },
+    "type=double": {
+      "model": "rawlands:block/banyan_planks"
+    },
+    "type=top": {
+      "model": "rawlands:block/banyan_slab_top"
+    }
+  }
+}

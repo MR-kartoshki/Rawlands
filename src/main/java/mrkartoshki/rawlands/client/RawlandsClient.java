@@ -2,6 +2,7 @@ package mrkartoshki.rawlands.client;
 
 import mrkartoshki.rawlands.Rawlands;
 import mrkartoshki.rawlands.block.ModBlocks;
+import mrkartoshki.rawlands.block.MonsoonBlocks;
 import mrkartoshki.rawlands.client.particle.BioluminescentAlgaeParticle;
 import mrkartoshki.rawlands.entity.ModEntityTypes;
 import mrkartoshki.rawlands.particle.ModParticles;
@@ -30,6 +31,8 @@ public class RawlandsClient implements ClientModInitializer {
 			ModBlocks.OLIVE_LEAVES, ModBlocks.FLOWERING_OLIVE_LEAVES, ModBlocks.FRUITING_OLIVE_LEAVES
 		);
 		BlockColorRegistry.register(List.of(BlockTintSources.foliage()), ModBlocks.SEQUOIA_LEAVES);
+		BlockColorRegistry.register(List.of(BlockTintSources.constant(0xFFE9EBDD)), MonsoonBlocks.TEAK_LEAVES);
+		BlockColorRegistry.register(List.of(BlockTintSources.constant(0xFFDBE8D4)), MonsoonBlocks.BANYAN_LEAVES);
 		ParticleProviderRegistry.getInstance().register(
 			ModParticles.BIOLUMINESCENT_ALGAE,
 			BioluminescentAlgaeParticle.Factory::new
@@ -39,6 +42,8 @@ public class RawlandsClient implements ClientModInitializer {
 		registerBoat("olive", ModEntityTypes.OLIVE_BOAT, ModEntityTypes.OLIVE_CHEST_BOAT);
 		registerBoat("dragonblood", ModEntityTypes.DRAGONBLOOD_BOAT, ModEntityTypes.DRAGONBLOOD_CHEST_BOAT);
 		registerBoat("bottle_tree", ModEntityTypes.BOTTLE_TREE_BOAT, ModEntityTypes.BOTTLE_TREE_CHEST_BOAT);
+		registerBoat("teak", ModEntityTypes.TEAK_BOAT, ModEntityTypes.TEAK_CHEST_BOAT);
+		registerBoat("banyan", ModEntityTypes.BANYAN_BOAT, ModEntityTypes.BANYAN_CHEST_BOAT);
 	}
 
 	private static void registerBoat(String wood, EntityType<? extends AbstractBoat> boat,

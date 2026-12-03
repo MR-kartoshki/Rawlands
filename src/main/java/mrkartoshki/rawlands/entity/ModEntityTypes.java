@@ -24,7 +24,11 @@ public final class ModEntityTypes {
     public static final EntityType<Boat> DRAGONBLOOD_BOAT = registerBoat("dragonblood", () -> ModItems.DRAGONBLOOD_BOAT);
     public static final EntityType<ChestBoat> DRAGONBLOOD_CHEST_BOAT = registerChestBoat("dragonblood", () -> ModItems.DRAGONBLOOD_CHEST_BOAT);
     public static final EntityType<Boat> BOTTLE_TREE_BOAT = registerBoat("bottle_tree", () -> ModItems.BOTTLE_TREE_BOAT);
+    public static final EntityType<Boat> TEAK_BOAT = registerBoat("teak", () -> ModItems.TEAK_BOAT);
+    public static final EntityType<Boat> BANYAN_BOAT = registerBoat("banyan", () -> ModItems.BANYAN_BOAT);
     public static final EntityType<ChestBoat> BOTTLE_TREE_CHEST_BOAT = registerChestBoat("bottle_tree", () -> ModItems.BOTTLE_TREE_CHEST_BOAT);
+    public static final EntityType<ChestBoat> TEAK_CHEST_BOAT = registerChestBoat("teak", () -> ModItems.TEAK_CHEST_BOAT);
+    public static final EntityType<ChestBoat> BANYAN_CHEST_BOAT = registerChestBoat("banyan", () -> ModItems.BANYAN_CHEST_BOAT);
 
     private ModEntityTypes() {}
 

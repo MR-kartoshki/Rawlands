@@ -1,6 +1,7 @@
 package mrkartoshki.rawlands;
 
 import mrkartoshki.rawlands.block.ModBlocks;
+import mrkartoshki.rawlands.block.MonsoonBlocks;
 import mrkartoshki.rawlands.block.AbyssalBlocks;
 import mrkartoshki.rawlands.block.ExpansionBlocks;
 import mrkartoshki.rawlands.block.ModCreativeTabs;
@@ -36,6 +37,7 @@ public class Rawlands implements ModInitializer {
 		ModBlocks.initialize();
 		ExpansionBlocks.registerAll();
 		AbyssalBlocks.register();
+		MonsoonBlocks.register();
 		ModItems.initialize();
 		ModCreativeTabs.register();
 		ModSounds.init();

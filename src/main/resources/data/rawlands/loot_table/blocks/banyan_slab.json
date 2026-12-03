@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "rawlands:banyan_slab",
+                "state": {
+                  "type": "double"
+                }
+              },
+              "count": 2.0,
+              "type": "minecraft:set_count"
+            },
+            {
+              "type": "minecraft:explosion_decay"
+            }
+          ],
+          "name": "rawlands:banyan_slab"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "rawlands:blocks/banyan_slab"
+}
