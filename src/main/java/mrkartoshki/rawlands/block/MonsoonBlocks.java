@@ -1,5 +1,6 @@
 package mrkartoshki.rawlands.block;
 
+import mrkartoshki.rawlands.Rawlands;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.core.BlockPos;
@@ -7,9 +8,11 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
+import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.Item;
@@ -26,6 +29,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.TallFlowerBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
@@ -35,7 +39,11 @@ public final class MonsoonBlocks {
     public static final Block TEAK_LEAVES = ExpansionBlocks.leaves("teak_leaves");
     public static final Block BANYAN_LEAVES = ExpansionBlocks.leaves("banyan_leaves");
     public static final Block TEAK_SAPLING = ExpansionBlocks.sapling("teak_sapling", "teak_tree");
-    public static final Block BANYAN_SAPLING = ExpansionBlocks.sapling("banyan_sapling", "banyan_tree");
+    public static final Block BANYAN_SAPLING = ExpansionBlocks.sapling("banyan_sapling",
+        WeightedList.<ResourceKey<Feature>>builder()
+            .add(ResourceKey.create(Registries.FEATURE, Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "mature_banyan_tree")), 3)
+            .add(ResourceKey.create(Registries.FEATURE, Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "monumental_banyan_tree")), 1)
+            .build(), "banyan_tree");
 
     public static final Block BANYAN_AERIAL_ROOTS = aerialRoots("banyan_aerial_roots");
     public static final Block BANYAN_AERIAL_ROOTS_DENSE = aerialRoots("banyan_aerial_roots_dense");

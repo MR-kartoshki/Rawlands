@@ -57,6 +57,11 @@ public final class Geology {
             + 0.26 * noise(seed ^ (HABITAT >>> 1), x / 29.0, z / 29.0);
     }
 
+    public static double floodedForestBasin(long seed, int x, int z) {
+        return 0.62 * noise(seed ^ 98, x / 79.0, z / 79.0)
+            + 0.38 * noise(seed ^ 244, x / 28.0, z / 28.0);
+    }
+
     public static double reef(long seed, int x, int z) {
         double wx = x + 17 * noise(seed ^ 317L, x / 59.0, z / 59.0);
         double wz = z + 17 * noise(seed ^ 613L, x / 59.0, z / 59.0);

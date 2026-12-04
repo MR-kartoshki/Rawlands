@@ -177,18 +177,16 @@ public class RawlandsTerraBlender implements TerraBlenderApi {
                                                 MaterialRules.state(Blocks.STONE.defaultBlockState()))
                                 )
                         ),
-                        // MONSOON_FOREST: mud only where flooded (at/below water level); above water gets vanilla grass
                         new BiomeKeyRuleSource(ModBiomes.MONSOON_FOREST,
-                                MaterialRules.sequence(
-                                        MaterialRules.ifTrue(ON_FLOOR,
-                                                MaterialRules.ifTrue(MaterialRules.waterBlockCheck(0, 0),
-                                                        MaterialRules.state(Blocks.MUD.defaultBlockState()))),
-                                        MaterialRules.ifTrue(UNDER_FLOOR,
-                                                MaterialRules.state(Blocks.MUD.defaultBlockState())),
-                                        MaterialRules.ifTrue(DEEP_UNDER_FLOOR,
-                                                MaterialRules.state(Blocks.DIRT.defaultBlockState()))
-                                )
-                        ),
+                                new GeologySurfaceRule(GeologySurfaceRule.Kind.MONSOON_FOREST)),
+                        new BiomeKeyRuleSource(ModBiomes.TEAK_WOODLAND,
+                                new GeologySurfaceRule(GeologySurfaceRule.Kind.TEAK_WOODLAND)),
+                        new BiomeKeyRuleSource(ModBiomes.BANYAN_GROVE,
+                                new GeologySurfaceRule(GeologySurfaceRule.Kind.BANYAN_GROVE)),
+                        new BiomeKeyRuleSource(ModBiomes.FLOODED_FOREST,
+                                new GeologySurfaceRule(GeologySurfaceRule.Kind.FLOODED_FOREST)),
+                        new BiomeKeyRuleSource(ModBiomes.BAMBOO_THICKET,
+                                new GeologySurfaceRule(GeologySurfaceRule.Kind.BAMBOO_THICKET)),
                         // SEQUOIA_FOREST: podzol forest floor (needle litter under the redwood canopy), dirt
                         // beneath. Gated on abovePreliminarySurface() so this only paints the true generated
                         // surface, not every exposed cave floor/wall within the biome's underground extent.

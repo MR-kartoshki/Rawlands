@@ -12,6 +12,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.WorldGenLevel;
@@ -68,7 +69,7 @@ public final class SculptedTrunkPlacer extends TrunkPlacer {
     public List<FoliageAttachment> placeTrunk(WorldGenLevel level, BiConsumer<BlockPos, BlockState> setter,
                                               RandomSource random, int height, BlockPos origin, TreeFeature tree) {
         placeBelowTrunkBlock(level, setter, random, origin.below(), tree);
-        if (form == Form.TEAK || form == Form.BANYAN) return tropical(level, setter, random, height, origin, tree);
+        if (isTropical()) return tropical(level, setter, random, height, origin, tree);
         List<FoliageAttachment> foliage = new ArrayList<>();
         Direction lean = Direction.Plane.HORIZONTAL.getRandomDirection(random);
         BlockPos top = origin;
@@ -198,6 +199,12 @@ public final class SculptedTrunkPlacer extends TrunkPlacer {
             if (banyan && tip.distManhattan(start) > 5) {
                 lowerRoots(level, setter, random, tree, tip, origin.getY(), i % 2 == 0);
                 if (!fork.equals(tip)) lowerRoots(level, setter, random, tree, fork, origin.getY(), i % 3 == 0);
+                Direction inward = Direction.getApproximateNearest(-Math.cos(angle), 0, -Math.sin(angle));
+                BlockPos inside = tip.relative(inward);
+                if (spread >= 12 && FeatureBounds.canWriteWithMargin(level, inside, 3)
+                    && level.getBlockState(inside).is(BlockTags.LOGS)) {
+                    lowerRoots(level, setter, random, tree, inside, origin.getY(), false);
+                }
             }
         }
         return foliage;
@@ -215,7 +222,12 @@ public final class SculptedTrunkPlacer extends TrunkPlacer {
                 Optional<BlockState> bark = banyan ? Optional.of((wet ? MonsoonBlocks.MUDDY_BANYAN_ROOTS
                     : MonsoonBlocks.BANYAN_ROOT_TANGLE).defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, wet))
                     : Optional.empty();
-                if (!put(level, setter, random, next, tree, side.getAxis(), bark)) break;
+                if (bark.isPresent()) {
+                    if (!FeatureBounds.canWriteWithMargin(level, next, 3) || !TreeBranchHelper.canReplace(level, next)) break;
+                    level.setBlock(next, bark.get(), TreeBranchHelper.TREE_UPDATE_FLAGS);
+                } else if (!put(level, setter, random, next, tree, side.getAxis(), Optional.empty())) {
+                    break;
+                }
                 root = next;
             }
         }
@@ -242,7 +254,9 @@ public final class SculptedTrunkPlacer extends TrunkPlacer {
         BlockState roots = (random.nextBoolean() ? MonsoonBlocks.BANYAN_AERIAL_ROOTS
             : MonsoonBlocks.BANYAN_AERIAL_ROOTS_DENSE).defaultBlockState();
         for (int i = 0; i < length && tip.getY() > groundY + 2; i++, tip = tip.below()) {
-            if (!FeatureBounds.canWrite(level, tip) || !level.getBlockState(tip).isAir()) break;
+            if (!FeatureBounds.canWriteWithMargin(level, tip, 2)) break;
+            BlockState current = level.getBlockState(tip);
+            if (!current.isAir() && !current.is(BlockTags.LEAVES)) break;
             level.setBlock(tip, roots, TreeBranchHelper.TREE_UPDATE_FLAGS);
         }
     }
@@ -270,7 +284,8 @@ public final class SculptedTrunkPlacer extends TrunkPlacer {
 
     private boolean put(WorldGenLevel level, BiConsumer<BlockPos, BlockState> setter, RandomSource random,
                         BlockPos pos, TreeFeature tree, Direction.Axis axis, Optional<BlockState> override) {
-        if (!FeatureBounds.canWrite(level, pos)) return false;
+        // The decorator and edge-update passes can read beyond a placed log.
+        if (isTropical() ? !FeatureBounds.canWriteWithMargin(level, pos, 3) : !FeatureBounds.canWrite(level, pos)) return false;
         BlockState current = level.getBlockState(pos);
         if (current.is(logBlock(tree, level, random, pos)) || override.filter(state -> current.is(state.getBlock())).isPresent()) {
             return true;
@@ -282,6 +297,10 @@ public final class SculptedTrunkPlacer extends TrunkPlacer {
     private static net.minecraft.world.level.block.Block logBlock(TreeFeature tree, WorldGenLevel level,
                                                                  RandomSource random, BlockPos pos) {
         return tree.trunkProvider().value().getState(level, random, pos).getBlock();
+    }
+
+    boolean isTropical() {
+        return form == Form.TEAK || form == Form.BANYAN;
     }
 
     private enum Form implements StringRepresentable {

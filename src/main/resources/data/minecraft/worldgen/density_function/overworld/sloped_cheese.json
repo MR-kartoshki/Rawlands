@@ -46,20 +46,28 @@
             "left": {
               "type": "minecraft:max",
               "left": {
-                "type": "minecraft:mul",
-                "left": "rawlands:dragonblood/mask",
-                "right": 0.48
+                "type": "minecraft:max",
+                "left": {
+                  "type": "minecraft:mul",
+                  "left": "rawlands:dragonblood/mask",
+                  "right": 0.48
+                },
+                "right": {
+                  "type": "minecraft:mul",
+                  "left": "rawlands:karst/mask",
+                  "right": 0.51
+                }
               },
               "right": {
                 "type": "minecraft:mul",
-                "left": "rawlands:karst/mask",
-                "right": 0.51
+                "left": "rawlands:salt_basin/mask",
+                "right": 0.98
               }
             },
             "right": {
               "type": "minecraft:mul",
-              "left": "rawlands:salt_basin/mask",
-              "right": 0.98
+              "left": "rawlands:landscapes/flooded_forest_mask",
+              "right": 0.97
             }
           }
         }

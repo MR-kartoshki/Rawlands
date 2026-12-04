@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "rawlands:biome_gate",
+    "biomes": [
+      "rawlands:flooded_forest"
+    ],
+    "blur_radius": 5,
+    "input": 1
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "feature": "rawlands:fallen_teak",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 4
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:surface_water_depth_filter",
+      "max_water_depth": 0
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "rawlands:habitat",
+      "min": -0.65,
+      "max": 0.88,
+      "edge": 0.14
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

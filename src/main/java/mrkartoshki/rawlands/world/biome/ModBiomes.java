@@ -29,6 +29,10 @@ public final class ModBiomes {
     public static final ResourceKey<Biome> GLACIAL_FLATS           = key("glacial_flats");
     public static final ResourceKey<Biome> AMBER_STEPPE            = key("amber_steppe");
     public static final ResourceKey<Biome> MONSOON_FOREST          = key("monsoon_forest");
+    public static final ResourceKey<Biome> TEAK_WOODLAND = key("teak_woodland");
+    public static final ResourceKey<Biome> BANYAN_GROVE = key("banyan_grove");
+    public static final ResourceKey<Biome> FLOODED_FOREST = key("flooded_forest");
+    public static final ResourceKey<Biome> BAMBOO_THICKET = key("bamboo_thicket");
     public static final ResourceKey<Biome> PRAIRIE                 = key("prairie");
     public static final ResourceKey<Biome> ALPS                    = key("alps");
     public static final ResourceKey<Biome> FUNGI_FOREST            = key("fungi_forest");
@@ -61,6 +65,10 @@ public final class ModBiomes {
         GLACIAL_FLATS,
         AMBER_STEPPE,
         MONSOON_FOREST,
+        TEAK_WOODLAND,
+        BANYAN_GROVE,
+        FLOODED_FOREST,
+        BAMBOO_THICKET,
         PRAIRIE,
         ALPS,
         FUNGI_FOREST,

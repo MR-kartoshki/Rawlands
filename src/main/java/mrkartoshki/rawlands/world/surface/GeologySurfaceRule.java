@@ -40,6 +40,8 @@ public record GeologySurfaceRule(Kind kind) implements MaterialRule {
             case DRAGONBLOOD -> (x, y, z) -> dragonblood(context, seed, x, y, z);
             case KARST -> (x, y, z) -> karst(context, seed, x, y, z);
             case SALT_FLAT -> (x, y, z) -> saltFlat(context, seed, x, y, z);
+            case MONSOON_FOREST, TEAK_WOODLAND, BANYAN_GROVE, FLOODED_FOREST, BAMBOO_THICKET ->
+                (x, y, z) -> tropicalSurface(kind, context, seed, x, y, z);
             case CORAL_FOREST -> (x, y, z) -> coral(context, seed, x, y, z);
             case ABYSSAL_TRENCHES -> (x, y, z) -> abyssal(context, seed, x, y, z);
             case SALT_CAVERNS -> (x, y, z) -> saltCaverns(context, seed, x, y, z);
@@ -143,6 +145,27 @@ public record GeologySurfaceRule(Kind kind) implements MaterialRule {
         return ModBlocks.FINE_SALT.defaultBlockState();
     }
 
+    private static BlockState tropicalSurface(Kind kind, MaterialRuleContext context, long seed, int x, int y, int z) {
+        int depth = context.stoneDepthAbove();
+        if (depth > 4 || y < context.getMinSurfaceLevel() - 7) return null;
+        double habitat = Geology.habitat(seed, x, z);
+        boolean submerged = context.waterHeight() > y && context.waterHeight() <= context.getSeaLevel() + 1;
+        var block = switch (kind) {
+            case FLOODED_FOREST -> submerged
+                || y <= context.getSeaLevel() + 2 && Geology.floodedForestBasin(seed, x, z) < 0.25
+                ? Blocks.MUD : depth <= 2 && habitat > 0.27 ? Blocks.ROOTED_DIRT : null;
+            case MONSOON_FOREST -> submerged ? Blocks.MUD
+                : depth == 1 && habitat > 0.50 ? Blocks.PODZOL : null;
+            case BANYAN_GROVE -> habitat > -0.18
+                ? (depth == 1 ? Blocks.PODZOL : Blocks.ROOTED_DIRT) : null;
+            case TEAK_WOODLAND -> steep(context) && habitat > 0.18 ? Blocks.STONE
+                : depth == 1 && habitat < -0.11 ? Blocks.COARSE_DIRT : null;
+            case BAMBOO_THICKET -> depth == 1 && habitat > 0.32 ? Blocks.PODZOL : null;
+            default -> null;
+        };
+        return block == null ? null : block.defaultBlockState();
+    }
+
     private static BlockState coral(MaterialRuleContext context, long seed, int x, int y, int z) {
         int depth = context.stoneDepthAbove();
         if (depth > 4 || y < 14 || y >= context.getSeaLevel() - 3 || y >= context.waterHeight()) return null;
@@ -211,7 +234,9 @@ public record GeologySurfaceRule(Kind kind) implements MaterialRule {
     public enum Kind implements StringRepresentable {
         FJORDS("fjords"), GLACIAL_FLATS("glacial_flats"), FLOODED_DELTA("flooded_delta"), MIST_COAST("mist_coast"), DUNE_SEA("dune_sea"), GRAVEL_FLATS("gravel_flats"), PRAIRIE("prairie"), AMBER_STEPPE("amber_steppe"),
         DRAGONBLOOD("dragonblood"), KARST("karst"), SALT_FLAT("salt_flat"), SALT_CAVERNS("salt_caverns"),
-        ABYSSAL_TRENCHES("abyssal_trenches"), CORAL_FOREST("coral_forest");
+        ABYSSAL_TRENCHES("abyssal_trenches"), CORAL_FOREST("coral_forest"),
+        MONSOON_FOREST("monsoon_forest"), TEAK_WOODLAND("teak_woodland"), BANYAN_GROVE("banyan_grove"),
+        FLOODED_FOREST("flooded_forest"), BAMBOO_THICKET("bamboo_thicket");
 
         private final String name;
 

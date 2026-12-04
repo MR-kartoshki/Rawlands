@@ -20,10 +20,11 @@ public record RegionalHeightFunction(Form form) implements DensityFunction {
             double offset = switch (form) {
                 case KARST -> karstHeight(seed, x, z) - 128;
                 case DRAGONBLOOD -> dragonbloodHeight(seed, x, z) - 128;
+                case FLOODED_FOREST -> floodedForestHeight(seed, x, z) - 128;
                 case SALT_BASIN -> saltHeight(seed, x, z) - 128;
                 case MEDITERRANEAN_GULLY -> gully(seed, x, z);
                 case MIST_COAST -> 62 + 5 * Geology.habitat(seed, x, z) - 8 * channel(seed, x, z, 28, 72) - 128;
-                case FLOODED_DELTA, GLACIAL_FLATS, GRAVEL_FLATS, PRAIRIE, AMBER_STEPPE -> regionalRelief(form, seed, x, z);
+                case FLOODED_DELTA, GLACIAL_FLATS, GRAVEL_FLATS, PRAIRIE, AMBER_STEPPE, MONSOON, TEAK_WOODLAND -> regionalRelief(form, seed, x, z);
             };
             return (float) (offset / 128.0);
         };
@@ -32,6 +33,9 @@ public record RegionalHeightFunction(Form form) implements DensityFunction {
     private static double regionalRelief(Form form, long seed, int x, int z) {
         double bench = Geology.noise(seed ^ 3983L, x / 62.0, z / 62.0);
         return switch (form) {
+            case MONSOON -> -12 * Geology.smooth((-Geology.habitat(seed, x, z) - 0.22) / 0.68)
+                * channel(seed, x, z, 45, 98) + 2.5 * bench;
+            case TEAK_WOODLAND -> 4.5 * bench + 5.5 * Geology.smooth((bench - 0.28) / 0.50);
             case FLOODED_DELTA -> -12 * channel(seed, x, z, 41, 98) + 3 * bench;
             case GLACIAL_FLATS -> 9 * Geology.smooth((bench - 0.05) / 0.48) - 7 * channel(seed, z, x, 32, 113);
             case GRAVEL_FLATS -> 5 * (1 - channel(seed, x, z, 24, 84)) - 3;
@@ -39,6 +43,13 @@ public record RegionalHeightFunction(Form form) implements DensityFunction {
             case AMBER_STEPPE -> 10 * Geology.smooth((bench + 0.15) / 0.35) - 5 - 8 * channel(seed, z, x, 41, 78);
             default -> throw new IllegalArgumentException("Expected a regional relief form: " + form);
         };
+    }
+
+    private static double floodedForestHeight(long seed, int x, int z) {
+        double basin = Geology.floodedForestBasin(seed, x, z);
+        double island = Geology.smooth((basin - 0.02) / 0.44);
+        double pond = Geology.smooth((-basin - 0.28) / 0.55);
+        return 62.4 + 7.5 * island - 2 * pond - 4.1 * channel(seed, x, z, 39, 93);
     }
 
     private static double channel(long seed, int x, int z, double width, double length) {
@@ -146,6 +157,7 @@ public record RegionalHeightFunction(Form form) implements DensityFunction {
 
     public enum Form implements StringRepresentable {
         KARST("karst"), DRAGONBLOOD("dragonblood"), SALT_BASIN("salt_basin"), MEDITERRANEAN_GULLY("mediterranean_gully"),
+        FLOODED_FOREST("flooded_forest"), MONSOON("monsoon"), TEAK_WOODLAND("teak_woodland"),
         FLOODED_DELTA("flooded_delta"), GLACIAL_FLATS("glacial_flats"), MIST_COAST("mist_coast"), GRAVEL_FLATS("gravel_flats"), PRAIRIE("prairie"), AMBER_STEPPE("amber_steppe");
 
         private final String name;

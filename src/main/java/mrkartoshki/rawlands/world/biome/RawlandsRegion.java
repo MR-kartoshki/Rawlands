@@ -113,7 +113,27 @@ public class RawlandsRegion extends Region {
             Pair.of(Climate.parameters(
                 Climate.Parameter.span(-1.0f, -0.45f), Climate.Parameter.span(-0.80f, 0.85f),
                 Climate.Parameter.span(0.25f, 1.0f), Climate.Parameter.span(-1.0f, -0.56f),
-                surfaceDepth, anyRidge, 0.0f), ModBiomes.ALPS)
+                surfaceDepth, anyRidge, 0.0f), ModBiomes.ALPS),
+            Pair.of(Climate.parameters(
+                Climate.Parameter.span(0.40f, 1.0f), Climate.Parameter.span(0.30f, 1.0f),
+                Climate.Parameter.span(0.13f, 0.43f), Climate.Parameter.span(-0.06f, 1.0f),
+                surfaceDepth, anyRidge, 0.0f), ModBiomes.FLOODED_FOREST),
+            Pair.of(Climate.parameters(
+                Climate.Parameter.span(0.43f, 0.90f), Climate.Parameter.span(0.36f, 0.88f),
+                Climate.Parameter.span(0.15f, 0.86f), Climate.Parameter.span(-0.52f, 0.09f),
+                surfaceDepth, Climate.Parameter.span(-0.62f, 0.62f), 0.0f), ModBiomes.BANYAN_GROVE),
+            Pair.of(Climate.parameters(
+                Climate.Parameter.span(0.46f, 1.0f), Climate.Parameter.span(0.26f, 0.74f),
+                Climate.Parameter.span(0.09f, 0.58f), Climate.Parameter.span(0.08f, 0.47f),
+                surfaceDepth, anyRidge, 0.0f), ModBiomes.BAMBOO_THICKET),
+            Pair.of(Climate.parameters(
+                Climate.Parameter.span(0.50f, 1.0f), Climate.Parameter.span(0.11f, 0.43f),
+                Climate.Parameter.span(0.10f, 0.76f), Climate.Parameter.span(-0.29f, 0.61f),
+                surfaceDepth, anyRidge, 0.0f), ModBiomes.TEAK_WOODLAND),
+            Pair.of(Climate.parameters(
+                Climate.Parameter.span(0.43f, 1.0f), Climate.Parameter.span(0.40f, 1.0f),
+                Climate.Parameter.span(0.03f, 0.79f), Climate.Parameter.span(-0.47f, 0.74f),
+                surfaceDepth, anyRidge, 0.0f), ModBiomes.MONSOON_FOREST)
         );
     }
 
@@ -365,15 +385,6 @@ public class RawlandsRegion extends Region {
             Climate.Parameter.span(-0.15f, 0.7f), Climate.Parameter.span(0.1f, 0.65f),
             surface, fullWeird, 0.0f
         ), ModBiomes.AMBER_STEPPE);
-
-        // MONSOON_FOREST: hot+very humid, now reaches inland lowlands, hilly to gentle slopes
-        addBiome(mapper, Climate.parameters(
-            Climate.Parameter.span( 0.4f,  1.0f),   // warm-hot-scorching (was hotTemp 0.55-0.8 only)
-            Climate.Parameter.span( 0.45f,  1.0f),  // wet-to-soaking (was soakingHumid 0.6-1.0 only)
-            Climate.Parameter.span(-0.1f,  0.4f),   // lowland to temperate (avoid ocean/coastal zones)
-            Climate.Parameter.span(-0.5f,  0.35f),  // hills to rolling (was hillErosion -0.5 to -0.15 only)
-            surface, fullWeird, 0.0f
-        ), ModBiomes.MONSOON_FOREST);
 
         // PRAIRIE
         addBiome(mapper, Climate.parameters(

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "rawlands:biome_gate",
+    "biomes": [
+      "rawlands:monsoon_forest"
+    ],
+    "blur_radius": 4,
+    "input": {
+      "type": "rawlands:regional_height",
+      "form": "monsoon"
+    }
+  }
+}

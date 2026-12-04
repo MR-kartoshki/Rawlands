@@ -253,10 +253,14 @@ public final class ExpansionBlocks {
     }
 
     static Block sapling(String name, String... features) {
-        List<ResourceKey<Feature>> keys = java.util.Arrays.stream(features)
-            .map(feature -> ResourceKey.create(Registries.FEATURE, id(feature))).toList();
-        var grow = new TreeGrower(name, WeightedList.of(keys.stream()
-            .map(key -> new net.minecraft.util.random.Weighted<>(key, 1)).toList()), WeightedList.of(), WeightedList.of(), null);
+        return sapling(name, WeightedList.of(), features);
+    }
+
+    static Block sapling(String name, WeightedList<ResourceKey<Feature>> megaTrees, String... features) {
+        var trees = WeightedList.of(java.util.Arrays.stream(features)
+            .map(feature -> ResourceKey.create(Registries.FEATURE, id(feature)))
+            .map(key -> new net.minecraft.util.random.Weighted<>(key, 1)).toList());
+        var grow = new TreeGrower(name, trees, megaTrees, WeightedList.of(), null);
         return register(name, new SaplingBlock(grow, plantProperties(name).randomTicks()) {
             @Override
             protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {

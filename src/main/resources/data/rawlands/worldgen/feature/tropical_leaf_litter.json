@@ -1,0 +1,128 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "type": "minecraft:weighted",
+    "entries": [
+      {
+        "data": {
+          "id": "rawlands:tropical_leaf_litter",
+          "properties": {
+            "facing": "north",
+            "segment_amount": "2"
+          }
+        },
+        "weight": 3
+      },
+      {
+        "data": {
+          "id": "rawlands:tropical_leaf_litter",
+          "properties": {
+            "facing": "north",
+            "segment_amount": "3"
+          }
+        },
+        "weight": 4
+      },
+      {
+        "data": {
+          "id": "rawlands:tropical_leaf_litter",
+          "properties": {
+            "facing": "north",
+            "segment_amount": "4"
+          }
+        },
+        "weight": 5
+      },
+      {
+        "data": {
+          "id": "rawlands:tropical_leaf_litter",
+          "properties": {
+            "facing": "east",
+            "segment_amount": "2"
+          }
+        },
+        "weight": 3
+      },
+      {
+        "data": {
+          "id": "rawlands:tropical_leaf_litter",
+          "properties": {
+            "facing": "east",
+            "segment_amount": "3"
+          }
+        },
+        "weight": 4
+      },
+      {
+        "data": {
+          "id": "rawlands:tropical_leaf_litter",
+          "properties": {
+            "facing": "east",
+            "segment_amount": "4"
+          }
+        },
+        "weight": 5
+      },
+      {
+        "data": {
+          "id": "rawlands:tropical_leaf_litter",
+          "properties": {
+            "facing": "south",
+            "segment_amount": "2"
+          }
+        },
+        "weight": 3
+      },
+      {
+        "data": {
+          "id": "rawlands:tropical_leaf_litter",
+          "properties": {
+            "facing": "south",
+            "segment_amount": "3"
+          }
+        },
+        "weight": 4
+      },
+      {
+        "data": {
+          "id": "rawlands:tropical_leaf_litter",
+          "properties": {
+            "facing": "south",
+            "segment_amount": "4"
+          }
+        },
+        "weight": 5
+      },
+      {
+        "data": {
+          "id": "rawlands:tropical_leaf_litter",
+          "properties": {
+            "facing": "west",
+            "segment_amount": "2"
+          }
+        },
+        "weight": 3
+      },
+      {
+        "data": {
+          "id": "rawlands:tropical_leaf_litter",
+          "properties": {
+            "facing": "west",
+            "segment_amount": "3"
+          }
+        },
+        "weight": 4
+      },
+      {
+        "data": {
+          "id": "rawlands:tropical_leaf_litter",
+          "properties": {
+            "facing": "west",
+            "segment_amount": "4"
+          }
+        },
+        "weight": 5
+      }
+    ]
+  }
+}

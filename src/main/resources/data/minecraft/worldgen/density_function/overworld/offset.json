@@ -15,7 +15,11 @@
         "type": "minecraft:add",
         "left": {
           "type": "minecraft:lerp",
-          "alpha": "rawlands:salt_basin/mask",
+          "alpha": {
+            "type": "minecraft:max",
+            "left": "rawlands:salt_basin/mask",
+            "right": "rawlands:landscapes/flooded_forest_mask"
+          },
           "first": {
             "type": "minecraft:lerp",
             "alpha": "rawlands:karst/mask",
@@ -1528,11 +1532,26 @@
             },
             "second": "rawlands:karst/height"
           },
-          "second": "rawlands:salt_basin/height"
+          "second": {
+            "type": "minecraft:range_choice",
+            "input": "rawlands:landscapes/flooded_forest_mask",
+            "min_inclusive": 0.0001,
+            "max_exclusive": 2.0,
+            "when_in_range": "rawlands:landscapes/flooded_forest_height",
+            "when_out_of_range": "rawlands:salt_basin/height"
+          }
         },
         "right": {
           "type": "minecraft:add",
-          "left": "rawlands:mediterranean/gullies",
+          "left": {
+            "type": "minecraft:add",
+            "left": "rawlands:mediterranean/gullies",
+            "right": {
+              "type": "minecraft:add",
+              "left": "rawlands:landscapes/monsoon_forest",
+              "right": "rawlands:landscapes/teak_woodland"
+            }
+          },
           "right": {
             "type": "minecraft:add",
             "left": "rawlands:landscapes/flooded_delta",

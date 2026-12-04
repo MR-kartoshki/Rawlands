@@ -28,6 +28,10 @@
     "rawlands:temperate_rainforest",
     "rawlands:dragonblood_woodland",
     "rawlands:salt_caverns",
-    "rawlands:karst_highlands"
+    "rawlands:karst_highlands",
+    "rawlands:teak_woodland",
+    "rawlands:banyan_grove",
+    "rawlands:flooded_forest",
+    "rawlands:bamboo_thicket"
   ]
 }

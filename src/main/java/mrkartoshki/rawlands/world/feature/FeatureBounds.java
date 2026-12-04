@@ -14,4 +14,11 @@ public final class FeatureBounds {
         }
         return level.hasChunkAt(pos) && level.ensureCanWrite(pos);
     }
+
+    public static boolean canWriteWithMargin(WorldGenLevel level, BlockPos pos, int margin) {
+        if (!canWrite(level, pos)) return false;
+        return !(level instanceof WorldGenRegion region)
+            || region.isWithinWriteZone(pos.offset(-margin, 0, -margin))
+                && region.isWithinWriteZone(pos.offset(margin, 0, margin));
+    }
 }

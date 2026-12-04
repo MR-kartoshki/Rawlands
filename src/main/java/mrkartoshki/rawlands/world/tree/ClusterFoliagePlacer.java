@@ -59,6 +59,7 @@ public final class ClusterFoliagePlacer extends FoliagePlacer {
         BlockPos center = attachment.pos().above(offset);
         BlockState flowersForCluster = random.nextFloat() < flowerChance ? flowers.orElse(null) : null;
         var pos = new BlockPos.MutableBlockPos();
+        boolean tropical = tree.trunkPlacer() instanceof SculptedTrunkPlacer trunk && trunk.isTropical();
         double edge = radius + 0.55;
         for (int dy = 0; dy < foliageHeight; dy++) {
             for (int dx = -radius; dx <= radius; dx++) {
@@ -69,7 +70,9 @@ public final class ClusterFoliagePlacer extends FoliagePlacer {
                         continue;
                     }
                     pos.setWithOffset(center, dx, dy, dz);
-                    if (!FeatureBounds.canWrite(level, pos) || setter.isSet(pos)) continue;
+                    boolean writable = tropical ? FeatureBounds.canWriteWithMargin(level, pos, 2)
+                        : FeatureBounds.canWrite(level, pos);
+                    if (!writable || setter.isSet(pos)) continue;
                     if (flowersForCluster == null) {
                         tryPlaceLeaf(level, setter, random, tree, pos);
                     } else if (TreeFeature.validTreePos(level, pos)
