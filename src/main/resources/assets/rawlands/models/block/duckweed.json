@@ -1,7 +1,8 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "particle": "rawlands:block/duckweed"
+    "particle": "rawlands:block/duckweed",
+    "texture": "rawlands:block/duckweed"
   },
   "elements": [
     {
@@ -17,7 +18,7 @@
       ],
       "faces": {
         "up": {
-          "texture": "rawlands:block/duckweed",
+          "texture": "#texture",
           "uv": [
             0,
             0,
@@ -26,7 +27,7 @@
           ]
         },
         "down": {
-          "texture": "rawlands:block/duckweed",
+          "texture": "#texture",
           "uv": [
             0,
             0,
