@@ -68,8 +68,8 @@ public final class SculptedTrunkPlacer extends TrunkPlacer {
     @Override
     public List<FoliageAttachment> placeTrunk(WorldGenLevel level, BiConsumer<BlockPos, BlockState> setter,
                                               RandomSource random, int height, BlockPos origin, TreeFeature tree) {
-        placeBelowTrunkBlock(level, setter, random, origin.below(), tree);
         if (isTropical()) return tropical(level, setter, random, height, origin, tree);
+        placeBelowTrunkBlock(level, setter, random, origin.below(), tree);
         List<FoliageAttachment> foliage = new ArrayList<>();
         Direction lean = Direction.Plane.HORIZONTAL.getRandomDirection(random);
         BlockPos top = origin;
@@ -163,7 +163,18 @@ public final class SculptedTrunkPlacer extends TrunkPlacer {
         BlockPos center = origin;
         for (int y = 0; y <= bole; y++) {
             if (y != 0) center = center.above();
-            if (!put(level, setter, random, center, tree, Direction.Axis.Y, Optional.empty())) break;
+            if (!canGrowTrunkAt(level, center)) return foliage;
+            if (trunkLeansAt(y, bole, banyan)) {
+                center = center.relative(lean);
+                if (!canGrowTrunkAt(level, center)) return foliage;
+            }
+        }
+
+        placeBelowTrunkBlock(level, setter, random, origin.below(), tree);
+        center = origin;
+        for (int y = 0; y <= bole; y++) {
+            if (y != 0) center = center.above();
+            put(level, setter, random, center, tree, Direction.Axis.Y, Optional.empty());
             if (y < (banyan ? bole - 2 : height / 3) && (banyan || height >= 24)) {
                 put(level, setter, random, center.relative(lean.getOpposite()), tree, Direction.Axis.Y, Optional.empty());
                 if (banyan && y < height * 2 / 3) {
@@ -172,9 +183,9 @@ public final class SculptedTrunkPlacer extends TrunkPlacer {
                         tree, Direction.Axis.Y, Optional.empty());
                 }
             }
-            if ((y == bole / 3 || y == bole * 2 / 3 && banyan)
-                && put(level, setter, random, center.relative(lean), tree, lean.getAxis(), Optional.empty())) {
+            if (trunkLeansAt(y, bole, banyan)) {
                 center = center.relative(lean);
+                put(level, setter, random, center, tree, lean.getAxis(), Optional.empty());
             }
             spine.add(center);
         }
@@ -208,6 +219,14 @@ public final class SculptedTrunkPlacer extends TrunkPlacer {
             }
         }
         return foliage;
+    }
+
+    private static boolean canGrowTrunkAt(WorldGenLevel level, BlockPos pos) {
+        return FeatureBounds.canWriteWithMargin(level, pos, 3) && TreeFeature.validTreePos(level, pos);
+    }
+
+    private static boolean trunkLeansAt(int y, int bole, boolean banyan) {
+        return y == bole / 3 || banyan && y == bole * 2 / 3;
     }
 
     private void tropicalRoots(WorldGenLevel level, BiConsumer<BlockPos, BlockState> setter, RandomSource random,

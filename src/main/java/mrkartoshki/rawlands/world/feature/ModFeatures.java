@@ -4,6 +4,7 @@ import mrkartoshki.rawlands.Rawlands;
 import mrkartoshki.rawlands.world.tree.SculptedTrunkPlacer;
 import mrkartoshki.rawlands.world.tree.ClusterFoliagePlacer;
 import mrkartoshki.rawlands.world.placement.HabitatFilter;
+import mrkartoshki.rawlands.world.placement.TropicalTreeGround;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -58,6 +59,7 @@ public class ModFeatures {
         SculptedTrunkPlacer.register();
         ClusterFoliagePlacer.register();
         HabitatFilter.register();
+        TropicalTreeGround.register();
         Registry.register(BuiltInRegistries.FEATURE_TYPE, Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "abyssal_ecosystem"), AbyssalEcosystemFeature.CODEC);
         Registry.register(BuiltInRegistries.FEATURE_TYPE, Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "coral_reef"), CoralReefFeature.CODEC);
         Registry.register(BuiltInRegistries.FEATURE_TYPE, Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "limestone_arch"), LimestoneArchFeature.CODEC);

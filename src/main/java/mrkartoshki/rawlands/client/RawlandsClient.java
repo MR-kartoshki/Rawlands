@@ -31,8 +31,8 @@ public class RawlandsClient implements ClientModInitializer {
 			ModBlocks.OLIVE_LEAVES, ModBlocks.FLOWERING_OLIVE_LEAVES, ModBlocks.FRUITING_OLIVE_LEAVES
 		);
 		BlockColorRegistry.register(List.of(BlockTintSources.foliage()), ModBlocks.SEQUOIA_LEAVES);
-		BlockColorRegistry.register(List.of(BlockTintSources.constant(0xFFE9EBDD)), MonsoonBlocks.TEAK_LEAVES);
-		BlockColorRegistry.register(List.of(BlockTintSources.constant(0xFFDBE8D4)), MonsoonBlocks.BANYAN_LEAVES);
+		BlockColorRegistry.register(List.of(BlockTintSources.constant(0xFFA4C665)), MonsoonBlocks.TEAK_LEAVES);
+		BlockColorRegistry.register(List.of(BlockTintSources.constant(0xFF78B460)), MonsoonBlocks.BANYAN_LEAVES);
 		ParticleProviderRegistry.getInstance().register(
 			ModParticles.BIOLUMINESCENT_ALGAE,
 			BioluminescentAlgaeParticle.Factory::new
