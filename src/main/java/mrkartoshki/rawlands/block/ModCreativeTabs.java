@@ -37,7 +37,7 @@ public final class ModCreativeTabs {
             output.insertAfter(Items.AMETHYST_CLUSTER, HALITE, SMALL_SALT_CLUSTER, MEDIUM_SALT_CLUSTER, LARGE_SALT_CLUSTER);
             output.insertAfter(Items.POPLAR_LOG, SEQUOIA_LOG, WoodFamily.OLIVE.log, WoodFamily.DRAGONBLOOD.log,
                 RESIN_COATED_DRAGONBLOOD_LOG, DRAGONBLOOD_ROOT, WoodFamily.BOTTLE_TREE.log, BOTTLE_TREE_ROOT,
-                BOTTLE_TREE_BRANCH, WoodFamily.TEAK.log, WoodFamily.BANYAN.log);
+                WoodFamily.TEAK.log, WoodFamily.BANYAN.log);
             output.insertAfter(Items.YELLOW_POPLAR_LEAVES, SEQUOIA_LEAVES, OLIVE_LEAVES, FLOWERING_OLIVE_LEAVES,
                 FRUITING_OLIVE_LEAVES, DRAGONBLOOD_LEAVES, FLOWERING_DRAGONBLOOD_LEAVES, BOTTLE_TREE_LEAVES,
                 FLOWERING_BOTTLE_TREE_LEAVES, MonsoonBlocks.TEAK_LEAVES, MonsoonBlocks.BANYAN_LEAVES);

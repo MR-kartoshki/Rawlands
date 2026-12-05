@@ -95,7 +95,6 @@ public final class ExpansionBlocks {
     public static final Block LIMESTONE_SCATTER = soil("limestone_scatter", MapColor.TERRACOTTA_RED);
     public static final Block DRAGONBLOOD_ROOT = root("dragonblood_root");
     public static final Block BOTTLE_TREE_ROOT = root("bottle_tree_root");
-    public static final Block BOTTLE_TREE_BRANCH = root("bottle_tree_branch");
     public static final Block DRAGONBLOOD_LEAVES = leaves("dragonblood_leaves");
     public static final Block FLOWERING_DRAGONBLOOD_LEAVES = leaves("flowering_dragonblood_leaves");
     public static final Block BOTTLE_TREE_LEAVES = leaves("bottle_tree_leaves");
@@ -197,7 +196,7 @@ public final class ExpansionBlocks {
         var flammables = FlammableBlockRegistry.getDefaultInstance();
         List.of(DRAGONBLOOD_LEAVES, FLOWERING_DRAGONBLOOD_LEAVES, BOTTLE_TREE_LEAVES, FLOWERING_BOTTLE_TREE_LEAVES)
             .forEach(block -> flammables.add(block, 30, 60));
-        List.of(DRAGONBLOOD_ROOT, BOTTLE_TREE_ROOT, BOTTLE_TREE_BRANCH, RESIN_COATED_DRAGONBLOOD_LOG)
+        List.of(DRAGONBLOOD_ROOT, BOTTLE_TREE_ROOT, RESIN_COATED_DRAGONBLOOD_LOG)
             .forEach(block -> flammables.add(block, 5, 5));
     }
 
