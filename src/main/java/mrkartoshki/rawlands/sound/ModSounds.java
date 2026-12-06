@@ -15,6 +15,11 @@ public class ModSounds {
     public static final SoundEvent RAVEN_DISTANT = registerSound(namespace, "entity.raven.distant");
     public static final SoundEvent RAVEN_FLIGHT_CALL = registerSound(namespace, "entity.raven.flight_call");
     public static final SoundEvent RAVEN_WING_BURST = registerSound(namespace, "entity.raven.wing_burst");
+    public static final SoundEvent RAVEN_FLAP = registerSound(namespace, "entity.raven.flap");
+    public static final SoundEvent RAVEN_TAKEOFF = registerSound(namespace, "entity.raven.takeoff");
+    public static final SoundEvent RAVEN_PERCH_TAKEOFF = registerSound(namespace, "entity.raven.perch_takeoff");
+    public static final SoundEvent RAVEN_LANDING = registerSound(namespace, "entity.raven.landing");
+    public static final SoundEvent RAVEN_PERCH_LANDING = registerSound(namespace, "entity.raven.perch_landing");
 
     public static void init () {
     }

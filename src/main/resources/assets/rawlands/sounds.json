@@ -82,5 +82,39 @@
       "rawlands:entity/raven/wing_burst_01",
       "rawlands:entity/raven/wing_burst_02"
     ]
+  },
+  "entity.raven.flap": {
+    "sounds": [
+      "rawlands:entity/raven/flap_1",
+      "rawlands:entity/raven/flap_2",
+      "rawlands:entity/raven/flap_3",
+      "rawlands:entity/raven/flap_4",
+      "rawlands:entity/raven/flap_5",
+      "rawlands:entity/raven/flap_6"
+    ]
+  },
+  "entity.raven.takeoff": {
+    "sounds": [
+      "rawlands:entity/raven/takeoff_1",
+      "rawlands:entity/raven/takeoff_2"
+    ]
+  },
+  "entity.raven.perch_takeoff": {
+    "sounds": [
+      "rawlands:entity/raven/perch_takeoff_1",
+      "rawlands:entity/raven/perch_takeoff_2"
+    ]
+  },
+  "entity.raven.landing": {
+    "sounds": [
+      "rawlands:entity/raven/landing_1",
+      "rawlands:entity/raven/landing_2"
+    ]
+  },
+  "entity.raven.perch_landing": {
+    "sounds": [
+      "rawlands:entity/raven/perch_landing_1",
+      "rawlands:entity/raven/perch_landing_2"
+    ]
   }
 }

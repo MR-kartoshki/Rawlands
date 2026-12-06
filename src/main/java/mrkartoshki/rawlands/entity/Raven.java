@@ -286,7 +286,6 @@ public final class Raven extends PathfinderMob implements GeoEntity {
                 return;
             }
             perch = null;
-            playSound(ModSounds.RAVEN_WING_BURST, 0.65F, 1);
         }
         if (age >= lift) steer(forward(age > lift + 5 ? 0.13 : 0.07).add(0, 0.18, 0));
         if (finished()) play(Clip.FLIGHT);
@@ -314,6 +313,10 @@ public final class Raven extends PathfinderMob implements GeoEntity {
             Clip next = delta.y > 1.8 || alarm > 0 ? Clip.FLIGHT
                 : delta.y < -1.2 ? Clip.GLIDE : Clip.SOAR;
             if (clip != next) play(next);
+        }
+        // Cross the 0.42 s marker in each 0.64 s loop without rounding the loop to ticks.
+        if (clip == Clip.FLIGHT && Math.floorMod(age * 5 - 42, 64) < 5) {
+            playSound(ModSounds.RAVEN_FLAP, 0.45F, 1);
         }
         face(getYRot() + Mth.clamp(turn, -10, 10));
         double speed = getAttributeValue(Attributes.FLYING_SPEED) * (alarm > 0 ? 1.35 : 1);
@@ -391,7 +394,6 @@ public final class Raven extends PathfinderMob implements GeoEntity {
             double eased = 1 - (1 - u) * (1 - u);
             Vec3 next = approachStart.lerp(landing.feet, eased);
             steer(next.subtract(position()).add(0, age == contact ? -0.025 : 0, 0));
-            if (age == contact - 5) playSound(ModSounds.RAVEN_WING_BURST, 0.38F, 1);
         } else if (position().distanceToSqr(landing.feet) > 0.06) {
             abortLanding();
         } else if (finished()) {
@@ -497,6 +499,13 @@ public final class Raven extends PathfinderMob implements GeoEntity {
         age = 0;
         entityData.set(MOTION, next.ordinal());
         entityData.set(START, level().getGameTime());
+        switch (next) {
+            case TAKEOFF -> playSound(ModSounds.RAVEN_TAKEOFF, 0.65F, 1);
+            case PERCH_TAKEOFF -> playSound(ModSounds.RAVEN_PERCH_TAKEOFF, 0.65F, 1);
+            case LANDING -> playSound(ModSounds.RAVEN_LANDING, 0.38F, 1);
+            case PERCH_LANDING -> playSound(ModSounds.RAVEN_PERCH_LANDING, 0.38F, 1);
+            default -> {}
+        }
     }
 
     private boolean finished() {
