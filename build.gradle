@@ -9,6 +9,12 @@ group = project.maven_group
 
 repositories {
 	maven {
+		name = 'Modrinth'
+		url = 'https://api.modrinth.com/maven'
+		content { includeModule 'maven.modrinth', 'geckolib' }
+	}
+
+	maven {
 		name = 'Forge Maven'
 		url = 'https://maven.minecraftforge.net/'
 	}
@@ -45,6 +51,7 @@ fabricApi {
 sourceSets.main.resources.setSrcDirs(["src/main/resources"])
 
 dependencies {
+	implementation "maven.modrinth:geckolib:${project.geckolib_modrinth_version}"
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
@@ -94,6 +101,7 @@ modrinth {
 	dependencies {
 		required.project "fabric-api"
 		required.project "terrablender"
+		required.project "geckolib"
 	}
 }
 

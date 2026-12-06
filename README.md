@@ -1,4 +1,3 @@
-
 [![Rawlands](banner.png)](https://modrinth.com/mod/rawlands)
 
 ---
@@ -51,14 +50,24 @@ Rawlands adds overworld biomes shaped by distinctive terrain, geology, and veget
 | Set | Blocks and variants |
 |-----|---------------------|
 | Olive, Dragonblood, Bottle Tree, Sequoia, Teak, and Banyan wood | Logs, wood, stripped variants, planks, stairs, slabs, fences, gates, doors, trapdoors, buttons, pressure plates, shelves, signs, and hanging signs |
-| Limestone | Layered, weathered, mossy, cut, polished, and chiseled limestone, plus rubble, pillars, tiles, and brick variants. Stairs, slabs, and walls come in limestone and limestone brick. |
+| Limestone | Layered, weathered, mossy, cut, polished, and chiseled limestone, plus rubble, pillars, tiles, brick variants, limestone dripstone blocks, and pointed limestone dripstone. Stairs, slabs, and walls come in limestone and limestone brick. |
 | Travertine | Cut, polished, and chiseled travertine, plus pillars, tiles, bricks, and cracked bricks. Stairs, slabs, and walls come in travertine and travertine brick. |
-| Salt | Coarse, fine, layered, and pink salt, plus polished and chiseled salt, pillars, tiles, bricks, and cracked bricks. Salt bricks also have stairs, slabs, and walls. |
+| Salt | Coarse, fine, layered, and pink salt, plus polished and chiseled salt, pillars, tiles, bricks, and cracked bricks. Salt bricks also have stairs, slabs, and walls. The set includes halite blocks, salt dripstone blocks, pointed salt dripstone, and small, medium, and large salt crystal clusters. |
 | Gneiss | Banded, weathered, frost-cracked, and polished gneiss, plus gneiss bricks and cracked gneiss bricks. |
-| Limestone dripstone | Limestone dripstone blocks and pointed limestone dripstone. |
-| Salt formations | Halite blocks, salt dripstone blocks, pointed salt dripstone, and small, medium, and large salt crystal clusters. |
 | Hydrothermal chimneys | Sulfide and carbonate chimneys, porous and layered variants, oxidized and inactive sulfide chimneys, and active vents. |
 | Dragonblood resin | Resin blocks, polished and chiseled resin, and resin bricks with stairs, slabs, and walls. |
+
+</details>
+
+
+<details>
+<summary><b>Mobs</b></summary>
+
+### Passive mobs
+
+| Mob | Spawns in | Behavior |
+|-----|-----------|----------|
+| Forest Snail | Shaded areas in Fungi Forest, Temperate Rainforest, and Monsoon Forest | Crawls slowly and retracts into its shell when threatened or attacked. It emerges when safe. |
 
 </details>
 
@@ -88,6 +97,7 @@ Please attach latest.log, a crash report and full mod list when reporting issues
 | Fabric Loader | 0.20.1 |
 | Fabric API    | 0.169.0+26.3 |
 | TerraBlender  | 26.3-26.3.0.0.9 |
+| GeckoLib      | 5.5.7 |
 </details>
 
 <details>

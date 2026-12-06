@@ -34,6 +34,11 @@
           ],
           "creature": [
             {
+              "type": "rawlands:forest_snail",
+              "count": 1,
+              "weight": 12
+            },
+            {
               "type": "minecraft:parrot",
               "count": {
                 "type": "minecraft:uniform",

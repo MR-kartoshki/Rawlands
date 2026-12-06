@@ -19,6 +19,7 @@ import net.minecraft.world.item.BoatItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.Consumable;
 
@@ -61,10 +62,17 @@ public final class ModItems {
 			.setId(ResourceKey.create(Registries.ITEM, id("dragonblood_resin")))
 			.trimMaterial(ResourceKey.create(Registries.TRIM_MATERIAL, id("dragonblood_resin")))));
 
+	public static final Item FOREST_SNAIL_SPAWN_EGG = register("forest_snail_spawn_egg",
+        new SpawnEggItem(new Item.Properties()
+            .setId(ResourceKey.create(Registries.ITEM, id("forest_snail_spawn_egg")))
+            .spawnEgg(ModEntityTypes.FOREST_SNAIL)));
+
 	private ModItems() {
 	}
 
 	public static void initialize() {
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(output ->
+            output.accept(FOREST_SNAIL_SPAWN_EGG));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output ->
 			output.insertAfter(Items.BAMBOO_CHEST_RAFT, SEQUOIA_BOAT, SEQUOIA_CHEST_BOAT,
 				OLIVE_BOAT, OLIVE_CHEST_BOAT, DRAGONBLOOD_BOAT,

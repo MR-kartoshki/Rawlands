@@ -447,5 +447,7 @@
   "biome.rawlands.teak_woodland": "Teak Woodland",
   "biome.rawlands.banyan_grove": "Banyan Grove",
   "biome.rawlands.flooded_forest": "Flooded Forest",
-  "biome.rawlands.bamboo_thicket": "Bamboo Thicket"
+  "biome.rawlands.bamboo_thicket": "Bamboo Thicket",
+  "entity.rawlands.forest_snail": "Forest Snail",
+  "item.rawlands.forest_snail_spawn_egg": "Forest Snail Spawn Egg"
 }

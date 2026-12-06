@@ -2,6 +2,7 @@ package mrkartoshki.rawlands.entity;
 
 import mrkartoshki.rawlands.Rawlands;
 import mrkartoshki.rawlands.item.ModItems;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -12,6 +13,9 @@ import net.minecraft.world.item.Item;
 
 import java.util.function.Supplier;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.entity.vehicle.boat.ChestBoat;
 
@@ -30,6 +34,10 @@ public final class ModEntityTypes {
     public static final EntityType<ChestBoat> TEAK_CHEST_BOAT = registerChestBoat("teak", () -> ModItems.TEAK_CHEST_BOAT);
     public static final EntityType<ChestBoat> BANYAN_CHEST_BOAT = registerChestBoat("banyan", () -> ModItems.BANYAN_CHEST_BOAT);
 
+    public static final EntityType<ForestSnail> FOREST_SNAIL = register("forest_snail",
+        EntityType.Builder.of(ForestSnail::new, MobCategory.CREATURE)
+            .noLootTable().sized(0.72F, 0.55F).eyeHeight(0.34F).clientTrackingRange(6));
+
     private ModEntityTypes() {}
 
     private static EntityType<Boat> registerBoat(String wood, Supplier<Item> item) {
@@ -46,7 +54,9 @@ public final class ModEntityTypes {
     }
 
     public static void register() {
-        // No-op: referencing this class triggers the static field initializers above.
+        FabricDefaultAttributeRegistry.register(FOREST_SNAIL, ForestSnail.attributes());
+        SpawnPlacements.register(FOREST_SNAIL, SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ForestSnail::canSpawn);
     }
 
     private static <T extends net.minecraft.world.entity.Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
