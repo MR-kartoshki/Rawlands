@@ -108,8 +108,15 @@ public record GeologySurfaceRule(Kind kind) implements MaterialRule {
         boolean rockFace = cliff || habitat < -0.26 || y < context.getMinSurfaceLevel();
         if (!rockFace && depth <= 3) {
             if (depth > 1) return ExpansionBlocks.ROCKY_SOIL.defaultBlockState();
-            if (habitat > 0.02) return ExpansionBlocks.KARST_GRASS.defaultBlockState();
-            return ExpansionBlocks.LIMESTONE_RUBBLE.defaultBlockState();
+            double patch = Geology.noise(seed ^ 0x7A29L, x / 19.0, z / 19.0)
+                + 0.22 * Geology.noise(seed ^ 0x4C17L, x / 7.0, z / 7.0);
+            if (habitat > 0.02) {
+                if (patch > 0.28) return Blocks.GRASS_BLOCK.defaultBlockState();
+                if (patch < -0.30) return ExpansionBlocks.ROCKY_SOIL.defaultBlockState();
+                if (patch < -0.20) return Blocks.COARSE_DIRT.defaultBlockState();
+                return ExpansionBlocks.KARST_GRASS.defaultBlockState();
+            }
+            return (patch > 0.16 ? Blocks.GRAVEL : ExpansionBlocks.LIMESTONE_RUBBLE).defaultBlockState();
         }
         if (depth > 4 && !rockFace) return null;
         double warp = 7 * Geology.noise(seed ^ Geology.STRATA, x / 43.0, z / 43.0);
