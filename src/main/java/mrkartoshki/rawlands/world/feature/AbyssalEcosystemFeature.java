@@ -224,10 +224,11 @@ public final class AbyssalEcosystemFeature implements Feature {
         boolean ventCommunity = active && (nearest < 17 * 17 || colony > -0.08);
         double threshold = ventCommunity ? 0.33 : colony > 0.08 ? 0.17 : 0.018;
         if (chance > threshold) return false;
-        int top = Math.min(sea - 7, level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z));
-        if (top < -51) return false;
+        int floor = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z);
+        if (floor < -51) return false;
+        int top = Math.min(sea - 4, floor + 30);
 
-        for (int y = top; y >= Math.max(-51, top - 48); y--) {
+        for (int y = top; y >= Math.max(-51, floor - 48); y--) {
             pos.set(x, y, z);
             if (!level.getBlockState(pos).is(Blocks.WATER)) continue;
             BlockState ground = level.getBlockState(pos.below());
@@ -249,7 +250,8 @@ public final class AbyssalEcosystemFeature implements Feature {
                 organism = habitat > 0.3 ? GLASS_SPONGE : DEEP_SEA_FAN;
             }
 
-            if (organism == TALL_TUBE_WORM_COLONY && level.getBlockState(pos.above()).is(Blocks.WATER)) {
+            if (organism == TALL_TUBE_WORM_COLONY && level.getBlockState(pos.above()).is(Blocks.WATER)
+                && organism.defaultBlockState().canSurvive(level, pos)) {
                 DoublePlantBlock.placeAt(level, organism.defaultBlockState(), pos, Block.UPDATE_CLIENTS);
                 return true;
             }
