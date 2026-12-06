@@ -1,5 +1,39 @@
 # Changelog
 
+## [2.0.0]
+
+Rawlands 2.0.0 moves to Minecraft 26.3 on Fabric and adds seven biomes, two passive mobs, and major overhauls to forests, coastlines, and the deep ocean. Fabric API, TerraBlender, and GeckoLib are required.
+
+### New biomes
+
+- **Karst Highlands** features limestone cliffs, pinnacles, natural arches, sinkholes, and stepped travertine springs.
+- **Dragonblood Woodland** has groves of umbrella-shaped Dragonblood trees and flowering Bottle Trees, with succulents and patches of red soil.
+- **Salt Caverns** adds subterranean salt galleries, crystal halls, brine pools, and large mineral columns.
+- **Teak Woodland, Banyan Grove, Flooded Forest, and Bamboo Thicket** expand the tropical biome roster with open hardwood woodland, spreading canopies and aerial roots, shallow flooded channels, and dense bamboo stands.
+
+### Biome overhauls
+
+- **Mediterranean Scrubland** now has twisted olive groves, dry meadows, and limestone outcrops.
+- **Monsoon Forest** has mixed hardwood stands, bamboo, flooded depressions, and tropical understory. Orchids, bird’s nest ferns, and climbing figs grow on trees.
+- **Salt Flat** now forms broad, gently stepped basins with polygonal salt crust and pink mineral deposits.
+- **Abyssal Trenches** has deep tectonic cuts, submerged caverns and arches, and active, extinct, and carbonate chimney fields. Tube worms, mussels, and other deep-sea life gather around suitable habitats.
+- **Coral Forest** has reef walls, shelves, and sandy channels, with branching and table corals, individual corals, and occasional dead patches.
+- **Fjords** has narrow inlets, rocky headlands, and skerries, with exposed gneiss replacing much of the sandy shoreline.
+- **Mist Coast** generates near water and has new blocks.
+- **Flooded Delta, Gravel Flats, Glacial Flats, Prairie, Amber Steppe, and Dune Sea** also received terrain, surface, or vegetation changes.
+
+### Mobs, blocks, and items
+
+- **Forest Snails** crawl through shaded forests and retract into their shells when threatened. **Jerboas** hop through dry biomes, rest during the day, and can be bred with seeds. Both have custom spawn eggs.
+- Added Olive, Dragonblood, Bottle Tree, Teak, and Banyan wood families, including signs, shelves, boats, and chest boats.
+- Added limestone, travertine, gneiss, and hydrothermal building materials, expanded the salt block set, and added tropical plants, leaf litter, crystals, and deep-sea organisms.
+- Olive leaves can flower and bear harvestable olives. Dragonblood trees produce renewable resin for decorative blocks and an armor trim.
+
+### World generation and creative inventory
+
+- Adjusted biome placement and relative sizes within TerraBlender regions. Surface biome IDs now stay consistent vertically where underground biomes do not apply.
+- Grouped custom blocks alongside corresponding vanilla blocks in creative tabs.
+
 ## [1.5.0] - 09-11-2026
 
 ### Added
