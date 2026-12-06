@@ -5,17 +5,10 @@
 
 ## Features
 Rawlands adds overworld biomes shaped by distinctive terrain, geology, and vegetation. It uses TerraBlender to place its biomes alongside vanilla biomes.
-
-- **Karst Highlands** has limestone cliffs, pinnacles, arches, sinkholes, and travertine springs.
-- **Dragonblood Woodland** has rocky plateaus, umbrella-shaped Dragonblood trees, flowering Bottle Trees, and renewable resin.
-- **Salt Caverns** has underground galleries, crystalline chambers, halite clusters, salt columns, and brine lakes.
-- **Salt Flat** has broad polygonal crust, pink salt deposits, shallow brine pools, and sparse limestone islands.
-- **Mediterranean Scrubland** has limestone hills, dry meadows, and olive groves. Fruiting leaves can be harvested for olives.
-- Olive, Dragonblood, and Bottle Tree have full wood sets, including signs, hanging signs, boats, and chest boats.
 <details>
 <summary><b>Biomes</b></summary>
 
-- Salt Flat
+- Salt Flat 
 - Shrubland
 - Subalpine Meadow
 - Mediterranean Scrubland
@@ -36,6 +29,10 @@ Rawlands adds overworld biomes shaped by distinctive terrain, geology, and veget
 - Azalea Forest
 - Prairie
 - Monsoon Forest
+- Teak Woodland
+- Banyan Grove
+- Flooded Forest
+- Bamboo Thicket
 - Amber Steppe
 - Glacial Flats
 - The Alps
@@ -47,32 +44,21 @@ Rawlands adds overworld biomes shaped by distinctive terrain, geology, and veget
 </details>
 
 <details>
-<summary><b>Selected blocks</b></summary>
+<summary><b>Blocks</b></summary>
 
-| Block | Generates in |
-|-------|--------------|
-| Salt Block, Coarse Salt, Fine Salt, and Pink Salt | Salt Flat, Salt Caverns |
-| Halite and Salt Crystal Clusters | Salt Caverns |
-| Limestone | Karst Highlands, Mediterranean Scrubland, Salt Flat |
-| Travertine | Karst Highlands |
-| Dragonblood Resin Clump | Resin-coated Dragonblood logs |
-| Dry Scrub | Dead Forest, Shrubland, Mediterranean Scrubland, Gravel Flats, Amber Steppe |
-| Olive Leaves | Mediterranean Scrubland |
-| Olive Sapling | Mediterranean Scrubland |
-| Broadleaf Lupine | Subalpine Meadow |
-| Nightshade | Alpine Forest, Temperate Rainforest |
-| Short Cattail | Flooded Delta |
-| Tall Cattail | Flooded Delta |
-| Delta Lily | Flooded Delta, Mosswood Forest |
+### Block sets
 
-</details>
-
-<details>
-<summary><b>Misc</b></summary>
-
-- **Coarse salt** falls faster than sand or gravel
-- **Abyssal Trenches** has custom ambient sounds and particles
-- **Azalea Trees** have a 10% chance to get replaced by the mod's new **Large Azalea Tree**
+| Set | Blocks and variants |
+|-----|---------------------|
+| Olive, Dragonblood, Bottle Tree, Sequoia, Teak, and Banyan wood | Logs, wood, stripped variants, planks, stairs, slabs, fences, gates, doors, trapdoors, buttons, pressure plates, shelves, signs, and hanging signs |
+| Limestone | Layered, weathered, mossy, cut, polished, and chiseled limestone, plus rubble, pillars, tiles, and brick variants. Stairs, slabs, and walls come in limestone and limestone brick. |
+| Travertine | Cut, polished, and chiseled travertine, plus pillars, tiles, bricks, and cracked bricks. Stairs, slabs, and walls come in travertine and travertine brick. |
+| Salt | Coarse, fine, layered, and pink salt, plus polished and chiseled salt, pillars, tiles, bricks, and cracked bricks. Salt bricks also have stairs, slabs, and walls. |
+| Gneiss | Banded, weathered, frost-cracked, and polished gneiss, plus gneiss bricks and cracked gneiss bricks. |
+| Limestone dripstone | Limestone dripstone blocks and pointed limestone dripstone. |
+| Salt formations | Halite blocks, salt dripstone blocks, pointed salt dripstone, and small, medium, and large salt crystal clusters. |
+| Hydrothermal chimneys | Sulfide and carbonate chimneys, porous and layered variants, oxidized and inactive sulfide chimneys, and active vents. |
+| Dragonblood resin | Resin blocks, polished and chiseled resin, and resin bricks with stairs, slabs, and walls. |
 
 </details>
 
@@ -90,13 +76,6 @@ This mod strictly follows vanilla Minecraft feature ordering rules.
 
 Please attach latest.log, a crash report and full mod list when reporting issues.
 
----
-
-Known issues:
-
-[**CliffTree**](https://modrinth.com/datapack/clifftree) (as of version 3.2.1)  
-Feature order cycle errors have been seen when used together with this version of CliffTree. 
-
 </details>
 
 <details>
@@ -109,7 +88,6 @@ Feature order cycle errors have been seen when used together with this version o
 | Fabric Loader | 0.20.1 |
 | Fabric API    | 0.169.0+26.3 |
 | TerraBlender  | 26.3-26.3.0.0.9 |
-
 </details>
 
 <details>
@@ -138,7 +116,7 @@ On Windows, use `gradlew.bat` in place of `./gradlew`. Generated data is written
 <details>
 <summary><b>Credits</b></summary>
 
-- MR-Kartoshki (Lead Developer, Biome Designer)
+- MR-Kartoshki (Lead Developer, Biome Designer, Artist)
 - thecreeper3326 (Artist, Insignificant Developer)
 - RadicalRadiation (Artist)
 
