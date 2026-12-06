@@ -1,40 +1,6 @@
 {
-  "ambientocclusion": false,
+  "parent": "minecraft:block/cross",
   "textures": {
-    "particle": "rawlands:block/birds_nest_fern"
-  },
-  "elements": [
-    {
-      "from": [
-        0,
-        0,
-        0.12
-      ],
-      "to": [
-        16,
-        16,
-        0.12
-      ],
-      "faces": {
-        "north": {
-          "texture": "#particle",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        },
-        "south": {
-          "texture": "#particle",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        }
-      }
-    }
-  ]
+    "cross": "rawlands:block/birds_nest_fern"
+  }
 }

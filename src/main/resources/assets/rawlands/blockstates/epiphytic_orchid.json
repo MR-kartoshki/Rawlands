@@ -40,8 +40,7 @@
         "up": "true"
       },
       "apply": {
-        "model": "rawlands:block/epiphytic_orchid",
-        "x": 270
+        "model": "rawlands:block/epiphytic_orchid"
       }
     },
     {
@@ -49,8 +48,7 @@
         "down": "true"
       },
       "apply": {
-        "model": "rawlands:block/epiphytic_orchid",
-        "x": 90
+        "model": "rawlands:block/epiphytic_orchid"
       }
     },
     {

@@ -40,38 +40,12 @@
       "directions": [
         "north"
       ],
-      "probability": 0.023,
+      "probability": 0.057499999999999996,
       "block_provider": {
-        "type": "minecraft:weighted",
-        "entries": [
-          {
-            "data": {
-              "id": "rawlands:epiphytic_orchid",
-              "properties": {
-                "south": "true"
-              }
-            },
-            "weight": 2
-          },
-          {
-            "data": {
-              "id": "rawlands:epiphytic_orchid_white",
-              "properties": {
-                "south": "true"
-              }
-            },
-            "weight": 1
-          },
-          {
-            "data": {
-              "id": "rawlands:climbing_fig",
-              "properties": {
-                "south": "true"
-              }
-            },
-            "weight": 4
-          }
-        ]
+        "id": "rawlands:climbing_fig",
+        "properties": {
+          "south": "true"
+        }
       }
     },
     {
@@ -79,38 +53,12 @@
       "directions": [
         "east"
       ],
-      "probability": 0.023,
+      "probability": 0.057499999999999996,
       "block_provider": {
-        "type": "minecraft:weighted",
-        "entries": [
-          {
-            "data": {
-              "id": "rawlands:epiphytic_orchid",
-              "properties": {
-                "west": "true"
-              }
-            },
-            "weight": 2
-          },
-          {
-            "data": {
-              "id": "rawlands:epiphytic_orchid_white",
-              "properties": {
-                "west": "true"
-              }
-            },
-            "weight": 1
-          },
-          {
-            "data": {
-              "id": "rawlands:climbing_fig",
-              "properties": {
-                "west": "true"
-              }
-            },
-            "weight": 4
-          }
-        ]
+        "id": "rawlands:climbing_fig",
+        "properties": {
+          "west": "true"
+        }
       }
     },
     {
@@ -118,38 +66,12 @@
       "directions": [
         "south"
       ],
-      "probability": 0.023,
+      "probability": 0.057499999999999996,
       "block_provider": {
-        "type": "minecraft:weighted",
-        "entries": [
-          {
-            "data": {
-              "id": "rawlands:epiphytic_orchid",
-              "properties": {
-                "north": "true"
-              }
-            },
-            "weight": 2
-          },
-          {
-            "data": {
-              "id": "rawlands:epiphytic_orchid_white",
-              "properties": {
-                "north": "true"
-              }
-            },
-            "weight": 1
-          },
-          {
-            "data": {
-              "id": "rawlands:climbing_fig",
-              "properties": {
-                "north": "true"
-              }
-            },
-            "weight": 4
-          }
-        ]
+        "id": "rawlands:climbing_fig",
+        "properties": {
+          "north": "true"
+        }
       }
     },
     {
@@ -157,38 +79,12 @@
       "directions": [
         "west"
       ],
-      "probability": 0.023,
+      "probability": 0.057499999999999996,
       "block_provider": {
-        "type": "minecraft:weighted",
-        "entries": [
-          {
-            "data": {
-              "id": "rawlands:epiphytic_orchid",
-              "properties": {
-                "east": "true"
-              }
-            },
-            "weight": 2
-          },
-          {
-            "data": {
-              "id": "rawlands:epiphytic_orchid_white",
-              "properties": {
-                "east": "true"
-              }
-            },
-            "weight": 1
-          },
-          {
-            "data": {
-              "id": "rawlands:climbing_fig",
-              "properties": {
-                "east": "true"
-              }
-            },
-            "weight": 4
-          }
-        ]
+        "id": "rawlands:climbing_fig",
+        "properties": {
+          "east": "true"
+        }
       }
     },
     {
@@ -196,12 +92,38 @@
       "directions": [
         "up"
       ],
-      "probability": 0.028749999999999998,
+      "probability": 0.057499999999999996,
       "block_provider": {
-        "id": "rawlands:birds_nest_fern",
-        "properties": {
-          "down": "true"
-        }
+        "type": "minecraft:weighted",
+        "entries": [
+          {
+            "data": {
+              "id": "rawlands:epiphytic_orchid",
+              "properties": {
+                "down": "true"
+              }
+            },
+            "weight": 3
+          },
+          {
+            "data": {
+              "id": "rawlands:epiphytic_orchid_white",
+              "properties": {
+                "down": "true"
+              }
+            },
+            "weight": 2
+          },
+          {
+            "data": {
+              "id": "rawlands:birds_nest_fern",
+              "properties": {
+                "down": "true"
+              }
+            },
+            "weight": 3
+          }
+        ]
       }
     }
   ],
