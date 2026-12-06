@@ -451,5 +451,7 @@
   "entity.rawlands.forest_snail": "Forest Snail",
   "item.rawlands.forest_snail_spawn_egg": "Forest Snail Spawn Egg",
   "entity.rawlands.jerboa": "Jerboa",
-  "item.rawlands.jerboa_spawn_egg": "Jerboa Spawn Egg"
+  "item.rawlands.jerboa_spawn_egg": "Jerboa Spawn Egg",
+  "entity.rawlands.raven": "Raven",
+  "item.rawlands.raven_spawn_egg": "Raven Spawn Egg"
 }

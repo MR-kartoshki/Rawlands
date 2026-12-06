@@ -2,6 +2,7 @@ package mrkartoshki.rawlands.entity;
 
 import mrkartoshki.rawlands.Rawlands;
 import mrkartoshki.rawlands.item.ModItems;
+import mrkartoshki.rawlands.world.biome.ModBiomes;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
@@ -45,6 +46,10 @@ public final class ModEntityTypes {
         EntityType.Builder.of(Jerboa::new, MobCategory.CREATURE)
             .noLootTable().sized(0.30F, 0.43F).eyeHeight(0.31F).clientTrackingRange(6));
 
+    public static final EntityType<Raven> RAVEN = register("raven",
+        EntityType.Builder.of(Raven::new, MobCategory.CREATURE)
+            .noLootTable().sized(0.48F, 0.68F).eyeHeight(0.53F).clientTrackingRange(10));
+
     private ModEntityTypes() {}
 
     private static EntityType<Boat> registerBoat(String wood, Supplier<Item> item) {
@@ -67,6 +72,13 @@ public final class ModEntityTypes {
         FabricDefaultAttributeRegistry.register(JERBOA, Jerboa.attributes());
         SpawnPlacements.register(JERBOA, SpawnPlacementTypes.ON_GROUND,
             Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Jerboa::canSpawn);
+        FabricDefaultAttributeRegistry.register(RAVEN, Raven.attributes());
+        SpawnPlacements.register(RAVEN, SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Raven::canSpawn);
+        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(ModBiomes.DEAD_FOREST),
+            MobCategory.CREATURE, RAVEN, 8, 1, 3);
+        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(ModBiomes.ALPINE_FOREST, ModBiomes.FJORDS,
+            Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA), MobCategory.CREATURE, RAVEN, 3, 1, 2);
         BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.DESERT), MobCategory.CREATURE, JERBOA, 4, 1, 2);
     }
 

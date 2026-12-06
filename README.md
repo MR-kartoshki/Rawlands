@@ -70,6 +70,7 @@ Rawlands adds overworld biomes shaped by distinctive terrain, geology, and veget
 |-----|-----------|----------|
 | Forest Snail | Shaded areas in Fungi Forest, Temperate Rainforest, and Monsoon Forest | Crawls slowly and retracts into its shell when threatened or attacked. It emerges when safe. |
 | Jerboa | Dune Sea, Salt Flat, Amber Steppe, and Desert | Hops around at night, rests during the day, and bounds away from threats. Seeds attract and breed it. |
+| Raven | Dead Forest, Alpine Forest, Fjords, Taiga, and Old Growth Pine Taiga | Forages for seeds and berries, calls in flight, and roosts on logs and fences at night. |
 
 </details>
 

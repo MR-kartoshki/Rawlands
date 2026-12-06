@@ -52,5 +52,35 @@
         "weight": 1
       }
     ]
+  },
+  "entity.raven.ambient": {
+    "sounds": [
+      "rawlands:entity/raven/croak_01",
+      "rawlands:entity/raven/croak_02",
+      "rawlands:entity/raven/croak_03",
+      "rawlands:entity/raven/croak_04",
+      "rawlands:entity/raven/croak_05",
+      "rawlands:entity/raven/croak_06",
+      "rawlands:entity/raven/croak_07"
+    ]
+  },
+  "entity.raven.distant": {
+    "sounds": [
+      "rawlands:entity/raven/ambient_01",
+      "rawlands:entity/raven/ambient_02"
+    ]
+  },
+  "entity.raven.flight_call": {
+    "sounds": [
+      "rawlands:entity/raven/flight_call_01",
+      "rawlands:entity/raven/flight_call_02",
+      "rawlands:entity/raven/flight_call_03"
+    ]
+  },
+  "entity.raven.wing_burst": {
+    "sounds": [
+      "rawlands:entity/raven/wing_burst_01",
+      "rawlands:entity/raven/wing_burst_02"
+    ]
   }
 }

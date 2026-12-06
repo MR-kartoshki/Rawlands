@@ -11,6 +11,11 @@ public class ModSounds {
     public static final SoundEvent MUSIC_DEAD_FOREST = registerSound(namespace, "music.dead_forest");
     public static final SoundEvent AMBIENT_ABYSSAL_TRENCHES = registerSound(namespace, "ambient.abyssal_trenches");
 
+    public static final SoundEvent RAVEN_AMBIENT = registerSound(namespace, "entity.raven.ambient");
+    public static final SoundEvent RAVEN_DISTANT = registerSound(namespace, "entity.raven.distant");
+    public static final SoundEvent RAVEN_FLIGHT_CALL = registerSound(namespace, "entity.raven.flight_call");
+    public static final SoundEvent RAVEN_WING_BURST = registerSound(namespace, "entity.raven.wing_burst");
+
     public static void init () {
     }
     public static SoundEvent registerSound (String ns, String path) {

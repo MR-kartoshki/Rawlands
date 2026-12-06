@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "rawlands:item/raven_spawn_egg"
+  }
+}
