@@ -43,7 +43,8 @@
 		"minecraft": "~26.3",
 		"java": ">=25",
 		"fabric-api": "*",
-		"terrablender": ">=26.3.0.0.9"
+		"terrablender": ">=26.3.0.0.9",
+		"geckolib": ">=5.5.7"
 	},
 	"custom": {
 		"modmenu": {
