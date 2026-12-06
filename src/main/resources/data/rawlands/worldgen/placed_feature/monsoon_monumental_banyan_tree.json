@@ -27,6 +27,13 @@
       "type": "rawlands:tropical_tree_ground"
     },
     {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:matching_fluids",
+        "fluids": "minecraft:empty"
+      }
+    },
+    {
       "type": "rawlands:habitat",
       "min": -0.2,
       "max": 1.3,

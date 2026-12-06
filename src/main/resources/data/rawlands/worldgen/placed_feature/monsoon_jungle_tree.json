@@ -17,6 +17,13 @@
       "heightmap": "OCEAN_FLOOR_WG"
     },
     {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:matching_fluids",
+        "fluids": "minecraft:empty"
+      }
+    },
+    {
       "type": "rawlands:habitat",
       "min": -0.43,
       "max": 0.6,

@@ -208,8 +208,8 @@ public final class SculptedTrunkPlacer extends TrunkPlacer {
                 banyan ? 3 + random.nextInt(2) : 2 + random.nextInt(2), 1 + random.nextInt(2));
             if (!fork.equals(tip)) foliage.add(new FoliageAttachment(fork.above(), 0, false));
             if (banyan && tip.distManhattan(start) > 5) {
-                lowerRoots(level, setter, random, tree, tip, origin.getY(), i % 2 == 0);
-                if (!fork.equals(tip)) lowerRoots(level, setter, random, tree, fork, origin.getY(), i % 3 == 0);
+                lowerRoots(level, setter, random, tree, tip, origin.getY(), spread >= 12 && i % 2 == 0);
+                if (!fork.equals(tip)) lowerRoots(level, setter, random, tree, fork, origin.getY(), spread >= 12 && i % 3 == 0);
                 Direction inward = Direction.getApproximateNearest(-Math.cos(angle), 0, -Math.sin(angle));
                 BlockPos inside = tip.relative(inward);
                 if (spread >= 12 && FeatureBounds.canWriteWithMargin(level, inside, 3)
@@ -270,13 +270,16 @@ public final class SculptedTrunkPlacer extends TrunkPlacer {
             }
         }
         int length = 2 + random.nextInt(5);
-        BlockState roots = (random.nextBoolean() ? MonsoonBlocks.BANYAN_AERIAL_ROOTS
-            : MonsoonBlocks.BANYAN_AERIAL_ROOTS_DENSE).defaultBlockState();
+        BlockPos end = null;
         for (int i = 0; i < length && tip.getY() > groundY + 2; i++, tip = tip.below()) {
             if (!FeatureBounds.canWriteWithMargin(level, tip, 2)) break;
             BlockState current = level.getBlockState(tip);
             if (!current.isAir() && !current.is(BlockTags.LEAVES)) break;
-            level.setBlock(tip, roots, TreeBranchHelper.TREE_UPDATE_FLAGS);
+            level.setBlock(tip, MonsoonBlocks.BANYAN_AERIAL_ROOTS_DENSE.defaultBlockState(), TreeBranchHelper.TREE_UPDATE_FLAGS);
+            end = tip;
+        }
+        if (end != null) {
+            level.setBlock(end, MonsoonBlocks.BANYAN_AERIAL_ROOTS.defaultBlockState(), TreeBranchHelper.TREE_UPDATE_FLAGS);
         }
     }
 
