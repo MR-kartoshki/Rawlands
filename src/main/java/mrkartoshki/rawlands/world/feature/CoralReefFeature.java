@@ -25,14 +25,14 @@ public final class CoralReefFeature implements Feature {
     private static final int COLONY_RADIUS = 6;
     private static final Direction[] BRANCH_DIRECTIONS = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
     private static final Species[] SPECIES = {
-        new Species(Blocks.TUBE_CORAL_BLOCK, Blocks.DEAD_TUBE_CORAL_BLOCK, Blocks.TUBE_CORAL_FAN),
-        new Species(Blocks.BRAIN_CORAL_BLOCK, Blocks.DEAD_BRAIN_CORAL_BLOCK, Blocks.BRAIN_CORAL_FAN),
-        new Species(Blocks.BUBBLE_CORAL_BLOCK, Blocks.DEAD_BUBBLE_CORAL_BLOCK, Blocks.BUBBLE_CORAL_FAN),
-        new Species(Blocks.FIRE_CORAL_BLOCK, Blocks.DEAD_FIRE_CORAL_BLOCK, Blocks.FIRE_CORAL_FAN),
-        new Species(Blocks.HORN_CORAL_BLOCK, Blocks.DEAD_HORN_CORAL_BLOCK, Blocks.HORN_CORAL_FAN)
+        new Species(Blocks.TUBE_CORAL_BLOCK, Blocks.DEAD_TUBE_CORAL_BLOCK, Blocks.TUBE_CORAL_FAN, Blocks.TUBE_CORAL),
+        new Species(Blocks.BRAIN_CORAL_BLOCK, Blocks.DEAD_BRAIN_CORAL_BLOCK, Blocks.BRAIN_CORAL_FAN, Blocks.BRAIN_CORAL),
+        new Species(Blocks.BUBBLE_CORAL_BLOCK, Blocks.DEAD_BUBBLE_CORAL_BLOCK, Blocks.BUBBLE_CORAL_FAN, Blocks.BUBBLE_CORAL),
+        new Species(Blocks.FIRE_CORAL_BLOCK, Blocks.DEAD_FIRE_CORAL_BLOCK, Blocks.FIRE_CORAL_FAN, Blocks.FIRE_CORAL),
+        new Species(Blocks.HORN_CORAL_BLOCK, Blocks.DEAD_HORN_CORAL_BLOCK, Blocks.HORN_CORAL_FAN, Blocks.HORN_CORAL)
     };
 
-    private record Species(Block living, Block dead, Block fan) {}
+    private record Species(Block living, Block dead, Block fan, Block plant) {}
 
     @Override
     public MapCodec<CoralReefFeature> codec() {
@@ -76,19 +76,20 @@ public final class CoralReefFeature implements Feature {
 
                 int y = generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, randomState);
                 if (y < 18 || y > sea - 8) continue;
-                int speciesIndex = Mth.clamp(Mth.floor((Geology.noise(seed ^ 339, x / 50.0, z / 50.0) + 1) * 2.5), 0, 4);
                 double stress = Geology.noise(seed ^ 819, x / 37.0, z / 37.0);
                 boolean recovering = stress >= -0.48 && stress < -0.28;
                 boolean dead = stress < -0.48 || recovering && (colonySeed & 3) == 0;
                 RandomSource shape = RandomSource.create(colonySeed);
                 int height = Math.min(sea - 4 - y, 3 + shape.nextInt(recovering ? 2 : 5));
-                grow(chunk, new BlockPos(x, y, z), height, SPECIES[speciesIndex], dead, recovering, shape);
+                grow(chunk, new BlockPos(x, y, z), height, speciesAt(seed, x, z), dead, recovering, shape);
             }
         }
 
         for (int z = 0; z < 16; z++) {
             for (int x = 0; x < 16; x++) {
-                if (reef[z * 16 + x]) populateLedge(chunk, pos, seed, chunkX + x, chunkZ + z);
+                if (!reef[z * 16 + x]) continue;
+                populateLedge(chunk, pos, seed, chunkX + x, chunkZ + z);
+                scatterCoral(chunk, pos, seed, chunkX + x, chunkZ + z);
             }
         }
         return chunk.placed;
@@ -135,6 +136,27 @@ public final class CoralReefFeature implements Feature {
                 chunk.put(fork.above(), coral);
             }
         }
+    }
+
+    private static Species speciesAt(long seed, int x, int z) {
+        double field = Geology.noise(seed ^ 339, x / 50.0, z / 50.0);
+        return SPECIES[Mth.clamp(Mth.floor((field + 1) * 2.5), 0, SPECIES.length - 1)];
+    }
+
+    private static void scatterCoral(ReefChunk chunk, BlockPos.MutableBlockPos pos, long seed, int x, int z) {
+        double chance = Geology.unit(seed ^ 0xC047L, x, z);
+        if (chance >= 0.19) return;
+        double ridge = Geology.reef(seed, x, z);
+        if (ridge < -0.46 || chance >= 0.09 && ridge < -0.06) return;
+        int y = chunk.level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z);
+        if (y < 18 || y >= chunk.sea - 3) return;
+        pos.set(x, y, z);
+        if (!chunk.level.getBlockState(pos).is(Blocks.WATER)) return;
+
+        Species species = speciesAt(seed, x, z);
+        BlockState coral = (chance < 0.06 ? species.fan() : species.plant()).defaultBlockState()
+            .setValue(BlockStateProperties.WATERLOGGED, true);
+        if (coral.canSurvive(chunk.level, pos)) chunk.put(pos, coral);
     }
 
     private static void populateLedge(ReefChunk chunk, BlockPos.MutableBlockPos pos, long seed, int x, int z) {
