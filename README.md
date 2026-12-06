@@ -1,3 +1,4 @@
+
 [![Rawlands](banner.png)](https://modrinth.com/mod/rawlands)
 
 ---
@@ -68,6 +69,7 @@ Rawlands adds overworld biomes shaped by distinctive terrain, geology, and veget
 | Mob | Spawns in | Behavior |
 |-----|-----------|----------|
 | Forest Snail | Shaded areas in Fungi Forest, Temperate Rainforest, and Monsoon Forest | Crawls slowly and retracts into its shell when threatened or attacked. It emerges when safe. |
+| Jerboa | Dune Sea, Salt Flat, Amber Steppe, and Desert | Hops around at night, rests during the day, and bounds away from threats. Seeds attract and breed it. |
 
 </details>
 

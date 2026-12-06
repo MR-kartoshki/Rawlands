@@ -449,5 +449,7 @@
   "biome.rawlands.flooded_forest": "Flooded Forest",
   "biome.rawlands.bamboo_thicket": "Bamboo Thicket",
   "entity.rawlands.forest_snail": "Forest Snail",
-  "item.rawlands.forest_snail_spawn_egg": "Forest Snail Spawn Egg"
+  "item.rawlands.forest_snail_spawn_egg": "Forest Snail Spawn Egg",
+  "entity.rawlands.jerboa": "Jerboa",
+  "item.rawlands.jerboa_spawn_egg": "Jerboa Spawn Egg"
 }

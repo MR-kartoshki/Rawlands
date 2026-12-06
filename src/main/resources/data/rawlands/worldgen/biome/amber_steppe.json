@@ -34,6 +34,15 @@
           ],
           "creature": [
             {
+              "type": "rawlands:jerboa",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 2
+              },
+              "weight": 6
+            },
+            {
               "type": "minecraft:horse",
               "count": {
                 "type": "minecraft:uniform",

@@ -2,6 +2,8 @@ package mrkartoshki.rawlands.entity;
 
 import mrkartoshki.rawlands.Rawlands;
 import mrkartoshki.rawlands.item.ModItems;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -15,6 +17,7 @@ import java.util.function.Supplier;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.entity.vehicle.boat.ChestBoat;
@@ -38,6 +41,10 @@ public final class ModEntityTypes {
         EntityType.Builder.of(ForestSnail::new, MobCategory.CREATURE)
             .noLootTable().sized(0.72F, 0.55F).eyeHeight(0.34F).clientTrackingRange(6));
 
+    public static final EntityType<Jerboa> JERBOA = register("jerboa",
+        EntityType.Builder.of(Jerboa::new, MobCategory.CREATURE)
+            .noLootTable().sized(0.30F, 0.43F).eyeHeight(0.31F).clientTrackingRange(6));
+
     private ModEntityTypes() {}
 
     private static EntityType<Boat> registerBoat(String wood, Supplier<Item> item) {
@@ -57,6 +64,10 @@ public final class ModEntityTypes {
         FabricDefaultAttributeRegistry.register(FOREST_SNAIL, ForestSnail.attributes());
         SpawnPlacements.register(FOREST_SNAIL, SpawnPlacementTypes.ON_GROUND,
             Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ForestSnail::canSpawn);
+        FabricDefaultAttributeRegistry.register(JERBOA, Jerboa.attributes());
+        SpawnPlacements.register(JERBOA, SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Jerboa::canSpawn);
+        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.DESERT), MobCategory.CREATURE, JERBOA, 4, 1, 2);
     }
 
     private static <T extends net.minecraft.world.entity.Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {

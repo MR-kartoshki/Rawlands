@@ -67,12 +67,19 @@ public final class ModItems {
             .setId(ResourceKey.create(Registries.ITEM, id("forest_snail_spawn_egg")))
             .spawnEgg(ModEntityTypes.FOREST_SNAIL)));
 
+    public static final Item JERBOA_SPAWN_EGG = register("jerboa_spawn_egg",
+        new SpawnEggItem(new Item.Properties()
+            .setId(ResourceKey.create(Registries.ITEM, id("jerboa_spawn_egg")))
+            .spawnEgg(ModEntityTypes.JERBOA)));
+
 	private ModItems() {
 	}
 
 	public static void initialize() {
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(output ->
-            output.accept(FOREST_SNAIL_SPAWN_EGG));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(output -> {
+            output.accept(FOREST_SNAIL_SPAWN_EGG);
+            output.accept(JERBOA_SPAWN_EGG);
+        });
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output ->
 			output.insertAfter(Items.BAMBOO_CHEST_RAFT, SEQUOIA_BOAT, SEQUOIA_CHEST_BOAT,
 				OLIVE_BOAT, OLIVE_CHEST_BOAT, DRAGONBLOOD_BOAT,
