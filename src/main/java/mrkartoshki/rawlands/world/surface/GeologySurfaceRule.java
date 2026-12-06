@@ -55,7 +55,8 @@ public record GeologySurfaceRule(Kind kind) implements MaterialRule {
         boolean cliff = steep(context);
         boolean coastal = y <= context.getSeaLevel() + 1;
         var block = switch (kind) {
-            case FJORDS -> !cliff && !coastal ? null : switch (Math.floorMod(y + (int)(habitat * 5), 17)) {
+            case FJORDS -> !cliff && y > context.getSeaLevel() + 16 ? null
+                : switch (Math.floorMod(y + (int) (habitat * 9), 17)) {
                 case 0, 1, 2, 3, 4, 5 -> ExpansionBlocks.BANDED_GNEISS;
                 case 6, 7, 8, 9 -> ExpansionBlocks.WEATHERED_GNEISS;
                 default -> ExpansionBlocks.GNEISS;

@@ -19,6 +19,7 @@ public record RegionalHeightFunction(Form form) implements DensityFunction {
         return (PointDensitySampler) (samplerContext, x, y, z) -> {
             double offset = switch (form) {
                 case KARST -> karstHeight(seed, x, z) - 128;
+                case FJORDS -> fjordHeight(seed, x, z) - 128;
                 case DRAGONBLOOD -> dragonbloodHeight(seed, x, z) - 128;
                 case FLOODED_FOREST -> floodedForestHeight(seed, x, z) - 128;
                 case SALT_BASIN -> saltHeight(seed, x, z) - 128;
@@ -56,6 +57,24 @@ public record RegionalHeightFunction(Form form) implements DensityFunction {
         double warp = 18 * Geology.noise(seed ^ 4381L, x / 61.0, z / 61.0);
         double line = Math.abs(Geology.noise(seed ^ 4297L, (x + warp) / width, z / length));
         return Geology.smooth((0.23 - line) / 0.23);
+    }
+
+    private static double fjordHeight(long seed, int x, int z) {
+        double along = 0.6 * x + 0.8 * z;
+        double across = 0.8 * x - 0.6 * z;
+        across += 48 * Geology.noise(seed ^ 381L, along / 184, across / 415)
+            + 13 * Geology.noise(seed ^ 431L, along / 61, across / 92);
+
+        double channel = Math.abs(across - 208 * Math.floor(across / 208 + 0.5));
+        double headlands = Geology.noise(seed ^ 461L, along / 69, across / 83);
+        double width = 25 + 13 * Geology.noise(seed ^ 503L, along / 145, across / 208) - 8 * headlands;
+        double shoulder = Geology.smooth((channel - width + 8) / 22);
+        double mountain = Geology.smooth((channel - width - 8) / 46);
+        double ridge = Geology.noise(seed ^ 541L, along / 94, across / 49);
+        double floor = 27 + 8 * headlands;
+        double skerries = Geology.smooth((Geology.noise(seed ^ 577L, along / 39, across / 16) - 0.46) / 0.42);
+        double shelf = Geology.smooth((channel - 7) / 15) * (1 - shoulder);
+        return floor + 74 * shelf * skerries + 34 * shoulder + (43 + 22 * ridge) * mountain;
     }
 
     private static double karstHeight(long seed, int x, int z) {
@@ -142,6 +161,7 @@ public record RegionalHeightFunction(Form form) implements DensityFunction {
 
     @Override
     public Interval range() {
+        if (form == Form.FJORDS) return Interval.of(-0.86f, 0.06f);
         return form == Form.KARST ? Interval.of(-0.89f, 0.85f) : Interval.of(-0.75f, 0.61f);
     }
 
@@ -156,7 +176,7 @@ public record RegionalHeightFunction(Form form) implements DensityFunction {
     }
 
     public enum Form implements StringRepresentable {
-        KARST("karst"), DRAGONBLOOD("dragonblood"), SALT_BASIN("salt_basin"), MEDITERRANEAN_GULLY("mediterranean_gully"),
+        FJORDS("fjords"), KARST("karst"), DRAGONBLOOD("dragonblood"), SALT_BASIN("salt_basin"), MEDITERRANEAN_GULLY("mediterranean_gully"),
         FLOODED_FOREST("flooded_forest"), MONSOON("monsoon"), TEAK_WOODLAND("teak_woodland"),
         FLOODED_DELTA("flooded_delta"), GLACIAL_FLATS("glacial_flats"), MIST_COAST("mist_coast"), GRAVEL_FLATS("gravel_flats"), PRAIRIE("prairie"), AMBER_STEPPE("amber_steppe");
 

@@ -10,7 +10,11 @@
     },
     "second": {
       "type": "minecraft:lerp",
-      "alpha": "rawlands:landscapes/mist_coast_mask",
+      "alpha": {
+        "type": "minecraft:max",
+        "left": "rawlands:landscapes/mist_coast_mask",
+        "right": "rawlands:fjords/gated_shape"
+      },
       "first": {
         "type": "minecraft:add",
         "left": {
@@ -34,12 +38,8 @@
                   "type": "minecraft:add",
                   "left": {
                     "type": "minecraft:add",
-                    "left": {
-                      "type": "minecraft:add",
-                      "left": "rawlands:alps/gated_shape",
-                      "right": "rawlands:dune_sea/gated_shape"
-                    },
-                    "right": "rawlands:fjords/gated_shape"
+                    "left": "rawlands:alps/gated_shape",
+                    "right": "rawlands:dune_sea/gated_shape"
                   },
                   "right": {
                     "type": "minecraft:add",
@@ -1571,7 +1571,14 @@
           }
         }
       },
-      "second": "rawlands:landscapes/mist_coast"
+      "second": {
+        "type": "minecraft:range_choice",
+        "input": "rawlands:landscapes/mist_coast_mask",
+        "min_inclusive": 0.0001,
+        "max_exclusive": 2.0,
+        "when_in_range": "rawlands:landscapes/mist_coast",
+        "when_out_of_range": "rawlands:fjords/height"
+      }
     }
   }
 }

@@ -1,12 +1,8 @@
 {
   "type": "rawlands:biome_gate",
-  "input": {
-    "type": "minecraft:add",
-    "left": -0.15,
-    "right": "rawlands:fjords/asymmetric_ridge"
-  },
+  "input": 1,
   "biomes": [
     "rawlands:fjords"
   ],
-  "blur_radius": 3
+  "blur_radius": 4
 }

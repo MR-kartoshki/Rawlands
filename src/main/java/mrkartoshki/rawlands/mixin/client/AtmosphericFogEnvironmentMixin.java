@@ -45,7 +45,7 @@ public abstract class AtmosphericFogEnvironmentMixin {
         rawlands$applyBiomeFog(ModBiomes.DEAD_FOREST, camera, fogData, level, 20, 30, 60, 100, sample);
         rawlands$applyBiomeFog(ModBiomes.MIST_COAST, camera, fogData, level, 10, 20, 60, 90, sample);
         rawlands$applyBiomeFog(ModBiomes.ALPS, camera, fogData, level, 15, 50, 140, 200, sample);
-        rawlands$applyBiomeFog(ModBiomes.FJORDS, camera, fogData, level, 12, 30, 55, 95, sample);
+        rawlands$applyBiomeFog(ModBiomes.FJORDS, camera, fogData, level, 12, 30, 190, 350, sample);
         rawlands$applyBiomeFog(ModBiomes.SEQUOIA_FOREST, camera, fogData, level, 12, 25, 40, 100, sample);
     }
 

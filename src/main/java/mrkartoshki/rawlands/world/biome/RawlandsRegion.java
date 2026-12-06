@@ -418,11 +418,7 @@ public class RawlandsRegion extends Region {
             surfaceOnlyDepth, fullWeird, 0.0f
         ), ModBiomes.DUNE_SEA);
 
-        // FJORDS: cold rainy coast. The drowned-channel + steep-wall terrain is applied by
-        // rawlands:fjords/gated_shape via biome_gate (a -0.15 base offset carves navigable
-        // channels below sea level; the asymmetric ridge raises the walls through it).
-        // Disjoint from GLACIAL_FLATS by erosion (it starts at 0.35) and from FLOODED_DELTA /
-        // CORAL_FOREST by temperature.
+        // Fjord relief is blended through the coastal biome mask.
         addBiome(mapper, Climate.parameters(
             Climate.Parameter.span(-1.0f, -0.4f),   // cold
             Climate.Parameter.span( 0.0f,  1.0f),   // moderate-to-soaking (rainy coast)
