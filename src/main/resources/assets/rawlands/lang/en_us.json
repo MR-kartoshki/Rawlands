@@ -473,5 +473,14 @@
   "block.rawlands.hollow_sequoia_log": "Hollow Sequoia Log",
   "block.rawlands.hollow_spruce_log": "Hollow Spruce Log",
   "block.rawlands.hollow_teak_log": "Hollow Teak Log",
-  "block.rawlands.hollow_warped_stem": "Hollow Warped Stem"
+  "block.rawlands.hollow_warped_stem": "Hollow Warped Stem",
+  "subtitles.rawlands.ambient.abyssal_trenches": "Deep sea rumbles",
+  "subtitles.rawlands.raven.call": "Raven calls",
+  "subtitles.rawlands.raven.wings": "Raven flaps",
+  "block.rawlands.small_sulfide_chimney": "Small Sulfide Chimney",
+  "block.rawlands.tall_sulfide_chimney": "Tall Sulfide Chimney",
+  "block.rawlands.branched_sulfide_chimney_cluster": "Branched Sulfide Chimney Cluster",
+  "block.rawlands.small_carbonate_chimney": "Small Carbonate Chimney",
+  "block.rawlands.tall_porous_carbonate_spire": "Tall Porous Carbonate Spire",
+  "block.rawlands.branched_carbonate_chimney_cluster": "Branched Carbonate Chimney Cluster"
 }

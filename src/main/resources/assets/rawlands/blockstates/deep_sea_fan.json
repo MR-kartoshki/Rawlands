@@ -1,13 +1,7 @@
 {
   "variants": {
-    "": [
-      {
-        "model": "rawlands:block/deep_sea_fan"
-      },
-      {
-        "model": "rawlands:block/deep_sea_fan",
-        "y": 90
-      }
-    ]
+    "": {
+      "model": "rawlands:block/deep_sea_fan_empty"
+    }
   }
 }

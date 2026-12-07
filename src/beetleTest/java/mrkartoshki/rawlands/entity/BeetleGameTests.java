@@ -166,6 +166,23 @@ public final class BeetleGameTests {
         });
     }
 
+    @GameTest
+    public void deepSeaFanRendererAndWater(GameTestHelper test) {
+        var world = test.getLevel();
+        var pos = new BlockPos(3, 2, 3);
+        test.setBlock(pos.below(), Blocks.STONE);
+        test.setBlock(pos, mrkartoshki.rawlands.block.AbyssalBlocks.DEEP_SEA_FAN);
+        var absolute = test.absolutePos(pos);
+        require(world.getBlockEntity(absolute) instanceof mrkartoshki.rawlands.block.DeepSeaFanBlockEntity,
+            "fan has no renderer");
+        require(world.getFluidState(absolute).isSource(), "fan does not contain source water");
+        test.setBlock(pos.below(), Blocks.AIR);
+        test.succeedWhen(() -> {
+            require(world.getBlockState(absolute).is(Blocks.WATER), "fan did not restore water");
+            require(world.getBlockEntity(absolute) == null, "removed fan retained renderer");
+        });
+    }
+
     private static BeetleSurface at(GameTestHelper test, BlockPos block, Vec3 offset) {
         var world = test.getLevel();
         var beetle = ModEntityTypes.STAG_BEETLE.create(world, EntitySpawnReason.COMMAND);

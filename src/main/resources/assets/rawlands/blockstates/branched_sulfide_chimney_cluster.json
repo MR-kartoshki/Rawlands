@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "rawlands:block/branched_sulfide_chimney_cluster"
+    },
+    "waterlogged=true": {
+      "model": "rawlands:block/branched_sulfide_chimney_cluster"
+    }
+  }
+}

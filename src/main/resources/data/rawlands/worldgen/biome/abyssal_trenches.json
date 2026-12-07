@@ -23,7 +23,7 @@
       "additions": [
         {
           "sound": "rawlands:ambient.abyssal_trenches",
-          "tick_chance": 0.003
+          "tick_chance": 0.001
         },
         {
           "sound": "minecraft:ambient.underwater.loop.additions",

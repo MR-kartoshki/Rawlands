@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "rawlands:block/tall_porous_carbonate_spire"
+    },
+    "waterlogged=true": {
+      "model": "rawlands:block/tall_porous_carbonate_spire"
+    }
+  }
+}

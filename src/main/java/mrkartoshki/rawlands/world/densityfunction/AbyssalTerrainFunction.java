@@ -149,7 +149,10 @@ public record AbyssalTerrainFunction(DensityFunction base, DensityFunction mask,
             double major = Geology.smooth((1.13 - distance + 0.16 * edge) / 0.8);
             double fork = Math.abs(fault + 0.17 * Geology.noise(seed ^ 88, wx / 76, wz / 76));
             double minor = Geology.smooth((0.045 - fork) / 0.037);
-            double depth = Math.max(major * (59 + 18 * activity), minor * 22);
+            double secondaryFault = Math.abs(Geology.noise(seed ^ 81245, wx / 80, wz / 96));
+            double secondaryZone = Geology.smooth((Geology.noise(seed ^ 81513, x / 140.0, z / 140.0) + 0.28) / 0.55);
+            double secondary = Geology.smooth((0.075 - secondaryFault) / 0.055) * secondaryZone;
+            double depth = Math.max(Math.max(major * (59 + 18 * activity), minor * 22), secondary * 17);
             double strength = Geology.smooth(weight) * Geology.smooth((activity + 0.75) / 0.52);
             double floor = Math.max(-50, seabed - depth * strength);
             if (strength < 0.18 || distance > 1.68 && depth < 1) return null;

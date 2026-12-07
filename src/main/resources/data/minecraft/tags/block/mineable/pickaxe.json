@@ -92,6 +92,12 @@
     "rawlands:layered_carbonate_chimney",
     "rawlands:hydrothermal_vent",
     "rawlands:carbonate_vent",
-    "rawlands:sulfur_crust"
+    "rawlands:sulfur_crust",
+    "rawlands:small_sulfide_chimney",
+    "rawlands:tall_sulfide_chimney",
+    "rawlands:branched_sulfide_chimney_cluster",
+    "rawlands:small_carbonate_chimney",
+    "rawlands:tall_porous_carbonate_spire",
+    "rawlands:branched_carbonate_chimney_cluster"
   ]
 }

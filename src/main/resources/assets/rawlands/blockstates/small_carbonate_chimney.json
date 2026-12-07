@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "rawlands:block/small_carbonate_chimney"
+    },
+    "waterlogged=true": {
+      "model": "rawlands:block/small_carbonate_chimney"
+    }
+  }
+}

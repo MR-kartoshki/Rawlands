@@ -171,7 +171,7 @@ public final class CoralReefFeature implements Feature {
             var ground = chunk.level.getBlockState(pos.below());
             if (!sheltered && y > 29 && ground.is(Blocks.SAND)) continue;
             BlockState organism = (chance < 0.009 && (sheltered || y < 28) ? AbyssalBlocks.LUMINOUS_ANEMONE
-                : chance < 0.041 ? AbyssalBlocks.GLASS_SPONGE : AbyssalBlocks.DEEP_SEA_FAN).defaultBlockState();
+                : Geology.unit(seed ^ 0xD33F, x, z) < 0.5 ? AbyssalBlocks.GLASS_SPONGE : AbyssalBlocks.DEEP_SEA_FAN).defaultBlockState();
             if (organism.canSurvive(chunk.level, pos) && chunk.put(pos, organism)) return;
         }
     }

@@ -56,17 +56,21 @@ public final class TubeWormBlockEntity extends BlockEntity implements GeoBlockEn
         ServerChunkEvents.CHUNK_LOAD.register((world, chunk, generated) -> { if (!generated) addMissingColonies(chunk); });
     }
 
+    private static boolean needsRenderer(BlockState state) {
+        return state.is(AbyssalBlocks.DEEP_SEA_FAN) || ownsModel(state);
+    }
+
     private static void addMissingColonies(LevelChunk chunk) {
         var sections = chunk.getSections();
         var pos = new BlockPos.MutableBlockPos();
         for (int i = 0; i < sections.length; i++) {
             var section = sections[i];
-            if (section.hasOnlyAir() || !section.maybeHas(TubeWormBlockEntity::ownsModel)) continue;
+            if (section.hasOnlyAir() || !section.maybeHas(TubeWormBlockEntity::needsRenderer)) continue;
             int baseY = chunk.getSectionYFromSectionIndex(i) << 4;
             int baseX = chunk.getPos().getMinBlockX();
             int baseZ = chunk.getPos().getMinBlockZ();
             for (int y = 0; y < 16; y++) for (int z = 0; z < 16; z++) for (int x = 0; x < 16; x++) {
-                if (ownsModel(section.getBlockState(x, y, z))) {
+                if (needsRenderer(section.getBlockState(x, y, z))) {
                     chunk.getBlockEntity(pos.set(baseX + x, baseY + y, baseZ + z).immutable(), LevelChunk.EntityCreationType.IMMEDIATE);
                 }
             }

@@ -1,7 +1,86 @@
 {
   "variants": {
-    "": {
-      "model": "rawlands:block/vent_mussels"
-    }
+    "": [
+      {
+        "model": "rawlands:block/vent_mussels_colony_1",
+        "weight": 1,
+        "y": 0
+      },
+      {
+        "model": "rawlands:block/vent_mussels_colony_1",
+        "weight": 1,
+        "y": 90
+      },
+      {
+        "model": "rawlands:block/vent_mussels_colony_1",
+        "weight": 1,
+        "y": 180
+      },
+      {
+        "model": "rawlands:block/vent_mussels_colony_1",
+        "weight": 1,
+        "y": 270
+      },
+      {
+        "model": "rawlands:block/vent_mussels_colony_2",
+        "weight": 1,
+        "y": 0
+      },
+      {
+        "model": "rawlands:block/vent_mussels_colony_2",
+        "weight": 1,
+        "y": 90
+      },
+      {
+        "model": "rawlands:block/vent_mussels_colony_2",
+        "weight": 1,
+        "y": 180
+      },
+      {
+        "model": "rawlands:block/vent_mussels_colony_2",
+        "weight": 1,
+        "y": 270
+      },
+      {
+        "model": "rawlands:block/vent_mussels_colony_3",
+        "weight": 1,
+        "y": 0
+      },
+      {
+        "model": "rawlands:block/vent_mussels_colony_3",
+        "weight": 1,
+        "y": 90
+      },
+      {
+        "model": "rawlands:block/vent_mussels_colony_3",
+        "weight": 1,
+        "y": 180
+      },
+      {
+        "model": "rawlands:block/vent_mussels_colony_3",
+        "weight": 1,
+        "y": 270
+      },
+      {
+        "model": "rawlands:block/vent_mussels_colony_4",
+        "weight": 1,
+        "y": 0
+      },
+      {
+        "model": "rawlands:block/vent_mussels_colony_4",
+        "weight": 1,
+        "y": 90
+      },
+      {
+        "model": "rawlands:block/vent_mussels_colony_4",
+        "weight": 1,
+        "y": 180
+      },
+      {
+        "model": "rawlands:block/vent_mussels_colony_4",
+        "weight": 1,
+        "y": 270
+      }
+    ]
   }
 }

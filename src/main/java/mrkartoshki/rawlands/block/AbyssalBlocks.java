@@ -83,7 +83,8 @@ public final class AbyssalBlocks {
         new TallTubeWormColonyBlock(organismProperties("tall_tube_worm_colony")));
     public static final Block VENT_MUSSELS = organism("vent_mussels", 12, 3, 0);
     public static final Block GLASS_SPONGE = organism("glass_sponge", 8, 13, 0);
-    public static final Block DEEP_SEA_FAN = organism("deep_sea_fan", 10, 14, 0);
+    public static final Block DEEP_SEA_FAN = ModBlocks.register("deep_sea_fan",
+        new DeepSeaFanBlock(organismProperties("deep_sea_fan")));
     public static final Block LUMINOUS_ANEMONE = organism("luminous_anemone", 8, 7, 5);
     public static final Block BACTERIAL_MAT = organism("bacterial_mat", 16, 1, 0);
 
@@ -178,6 +179,17 @@ public final class AbyssalBlocks {
             return updated.isAir() ? Blocks.WATER.defaultBlockState() : updated;
         }
 
+    }
+
+    private static final class DeepSeaFanBlock extends AbyssalOrganismBlock implements EntityBlock {
+        DeepSeaFanBlock(Properties properties) {
+            super(properties, Block.column(10, 0, 14));
+        }
+
+        @Override
+        public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+            return new DeepSeaFanBlockEntity(pos, state);
+        }
     }
 
     private static final class TubeWormColonyBlock extends AbyssalOrganismBlock implements EntityBlock {

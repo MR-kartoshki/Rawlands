@@ -3,6 +3,7 @@ package mrkartoshki.rawlands.world.feature;
 import com.mojang.serialization.MapCodec;
 import mrkartoshki.rawlands.world.Geology;
 import mrkartoshki.rawlands.world.biome.ModBiomes;
+import mrkartoshki.rawlands.block.VentFormations;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
@@ -25,7 +26,7 @@ import static mrkartoshki.rawlands.block.AbyssalBlocks.*;
 public final class AbyssalEcosystemFeature implements Feature {
     public static final MapCodec<AbyssalEcosystemFeature> CODEC = MapCodec.unit(AbyssalEcosystemFeature::new);
 
-    private static final int FIELD_SPACING = 78;
+    private static final int FIELD_SPACING = 64;
     private static final int FIELD_RADIUS = 34;
     private static final Direction[] CRUST_FACES = {
         Direction.DOWN, Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST
@@ -222,7 +223,7 @@ public final class AbyssalEcosystemFeature implements Feature {
         boolean active = type == FieldType.ACTIVE || type == FieldType.CARBONATE;
         double colony = Geology.noise(seed ^ 0x9EF541, x / 11.0, z / 11.0) + habitat * 0.35;
         boolean ventCommunity = active && (nearest < 17 * 17 || colony > -0.08);
-        double threshold = ventCommunity ? 0.33 : colony > 0.08 ? 0.17 : 0.018;
+        double threshold = ventCommunity ? 0.42 : colony > 0.08 ? 0.22 : 0.025;
         if (chance > threshold) return false;
         int floor = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z);
         if (floor < -51) return false;
@@ -232,9 +233,20 @@ public final class AbyssalEcosystemFeature implements Feature {
             pos.set(x, y, z);
             if (!level.getBlockState(pos).is(Blocks.WATER)) continue;
             BlockState ground = level.getBlockState(pos.below());
-            if (ventCommunity && chance < 0.045 && crust(level, pos, x, z)) return true;
+            if (ventCommunity && chance < 0.02 && crust(level, pos, x, z)) return true;
             if (!ground.isFaceSturdy(level, pos.below(), Direction.UP) || ground.is(HYDROTHERMAL_VENT)
                 || ground.is(CARBONATE_VENT) || ground.is(INACTIVE_SULFIDE_CHIMNEY)) continue;
+
+            if (active && nearest < 22 * 22 && chance < 0.12
+                && (ground.is(SULFIDE_CHIMNEY) || ground.is(POROUS_SULFIDE_CHIMNEY)
+                    || ground.is(LAYERED_SULFIDE_CHIMNEY) || ground.is(CARBONATE_CHIMNEY)
+                    || ground.is(POROUS_CARBONATE_CHIMNEY) || ground.is(LAYERED_CARBONATE_CHIMNEY))) {
+                Block formation = VentFormations.choose(type == FieldType.CARBONATE,
+                    Geology.unit(seed ^ 0x17AB9, x, z));
+                return level.setBlock(pos, formation.defaultBlockState()
+                    .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED, true),
+                    Block.UPDATE_CLIENTS);
+            }
 
             boolean sediment = ground.is(ABYSSAL_SEDIMENT) || ground.is(MANGANESE_NODULE_BED)
                 || ground.is(Blocks.SAND) || ground.is(Blocks.GRAVEL) || ground.is(Blocks.CLAY);
@@ -244,10 +256,11 @@ public final class AbyssalEcosystemFeature implements Feature {
                     : chance < 0.224 ? VENT_MUSSELS : BACTERIAL_MAT;
             } else if (sediment) {
                 if (chance > threshold * 0.68) continue;
-                organism = y < 28 && chance < threshold * 0.19 ? LUMINOUS_ANEMONE : GLASS_SPONGE;
+                organism = y < 28 && chance < threshold * 0.19 ? LUMINOUS_ANEMONE
+                    : Geology.unit(seed ^ 0xD33F, x, z) < 0.5 ? GLASS_SPONGE : DEEP_SEA_FAN;
             } else {
                 if (type == FieldType.EXTINCT && chance > threshold * 0.36) continue;
-                organism = habitat > 0.3 ? GLASS_SPONGE : DEEP_SEA_FAN;
+                organism = Geology.unit(seed ^ 0xD33F, x, z) < 0.5 ? GLASS_SPONGE : DEEP_SEA_FAN;
             }
 
             if (organism == TALL_TUBE_WORM_COLONY && level.getBlockState(pos.above()).is(Blocks.WATER)

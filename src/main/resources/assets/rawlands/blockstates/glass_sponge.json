@@ -1,7 +1,22 @@
 {
   "variants": {
-    "": {
-      "model": "rawlands:block/glass_sponge"
-    }
+    "": [
+      {
+        "model": "rawlands:block/glass_sponge",
+        "y": 0
+      },
+      {
+        "model": "rawlands:block/glass_sponge",
+        "y": 90
+      },
+      {
+        "model": "rawlands:block/glass_sponge",
+        "y": 180
+      },
+      {
+        "model": "rawlands:block/glass_sponge",
+        "y": 270
+      }
+    ]
   }
 }

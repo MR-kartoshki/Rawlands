@@ -23,7 +23,7 @@
 
   "ambient.abyssal_trenches": {
     "replace": true,
-    "subtitle": "subtitles.ambient.cave",
+    "subtitle": "subtitles.rawlands.ambient.abyssal_trenches",
     "category": "ambient",
     "sounds": [
       {
@@ -54,6 +54,7 @@
     ]
   },
   "entity.raven.ambient": {
+    "subtitle": "subtitles.rawlands.raven.call",
     "sounds": [
       "rawlands:entity/raven/croak_01",
       "rawlands:entity/raven/croak_02",
@@ -65,12 +66,14 @@
     ]
   },
   "entity.raven.distant": {
+    "subtitle": "subtitles.rawlands.raven.call",
     "sounds": [
       "rawlands:entity/raven/ambient_01",
       "rawlands:entity/raven/ambient_02"
     ]
   },
   "entity.raven.flight_call": {
+    "subtitle": "subtitles.rawlands.raven.call",
     "sounds": [
       "rawlands:entity/raven/flight_call_01",
       "rawlands:entity/raven/flight_call_02",
@@ -78,12 +81,14 @@
     ]
   },
   "entity.raven.wing_burst": {
+    "subtitle": "subtitles.rawlands.raven.wings",
     "sounds": [
       "rawlands:entity/raven/wing_burst_01",
       "rawlands:entity/raven/wing_burst_02"
     ]
   },
   "entity.raven.flap": {
+    "subtitle": "subtitles.rawlands.raven.wings",
     "sounds": [
       "rawlands:entity/raven/flap_1",
       "rawlands:entity/raven/flap_2",
@@ -94,24 +99,28 @@
     ]
   },
   "entity.raven.takeoff": {
+    "subtitle": "subtitles.rawlands.raven.wings",
     "sounds": [
       "rawlands:entity/raven/takeoff_1",
       "rawlands:entity/raven/takeoff_2"
     ]
   },
   "entity.raven.perch_takeoff": {
+    "subtitle": "subtitles.rawlands.raven.wings",
     "sounds": [
       "rawlands:entity/raven/perch_takeoff_1",
       "rawlands:entity/raven/perch_takeoff_2"
     ]
   },
   "entity.raven.landing": {
+    "subtitle": "subtitles.rawlands.raven.wings",
     "sounds": [
       "rawlands:entity/raven/landing_1",
       "rawlands:entity/raven/landing_2"
     ]
   },
   "entity.raven.perch_landing": {
+    "subtitle": "subtitles.rawlands.raven.wings",
     "sounds": [
       "rawlands:entity/raven/perch_landing_1",
       "rawlands:entity/raven/perch_landing_2"

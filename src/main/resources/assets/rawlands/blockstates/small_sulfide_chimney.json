@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "rawlands:block/small_sulfide_chimney"
+    },
+    "waterlogged=true": {
+      "model": "rawlands:block/small_sulfide_chimney"
+    }
+  }
+}
