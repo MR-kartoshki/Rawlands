@@ -1,6 +1,5 @@
 {
-  "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "rawlands:block/tall_tube_worm_colony_bottom"
+    "particle": "rawlands:block/tall_tube_worm_colony"
   }
 }

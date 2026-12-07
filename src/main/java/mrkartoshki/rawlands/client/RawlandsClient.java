@@ -2,6 +2,8 @@ package mrkartoshki.rawlands.client;
 
 import mrkartoshki.rawlands.Rawlands;
 import mrkartoshki.rawlands.block.ModBlocks;
+import mrkartoshki.rawlands.block.TubeWormBlockEntity;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import mrkartoshki.rawlands.block.MonsoonBlocks;
 import mrkartoshki.rawlands.client.entity.AnimalGeoRenderer;
 import mrkartoshki.rawlands.client.entity.JerboaRenderer;
@@ -30,6 +32,7 @@ public class RawlandsClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		DragonbloodTrimModels.register();
+        BlockEntityRenderers.register(TubeWormBlockEntity.TYPE, TubeWormRenderer::new);
         EntityRendererRegistry.register(ModEntityTypes.FOREST_SNAIL, context ->
             new AnimalGeoRenderer<>(context, ModEntityTypes.FOREST_SNAIL, 0.19F, 0.75F));
         EntityRendererRegistry.register(ModEntityTypes.JERBOA, JerboaRenderer::new);

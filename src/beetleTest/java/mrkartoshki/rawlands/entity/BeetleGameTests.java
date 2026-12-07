@@ -140,6 +140,32 @@ public final class BeetleGameTests {
     }
 
 
+    @GameTest
+    public void tubeWormRenderOwners(GameTestHelper test) {
+        var world = test.getLevel();
+        var pos = new BlockPos(3, 2, 3);
+        test.setBlock(pos.below(), Blocks.STONE);
+        test.setBlock(pos.east().below(), Blocks.STONE);
+        var tall = mrkartoshki.rawlands.block.AbyssalBlocks.TALL_TUBE_WORM_COLONY.defaultBlockState();
+        test.setBlock(pos, tall);
+        test.setBlock(pos.above(), tall.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF,
+            net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER));
+        test.setBlock(pos.east(), mrkartoshki.rawlands.block.AbyssalBlocks.TUBE_WORM_COLONY);
+        require(world.getBlockEntity(test.absolutePos(pos)) instanceof mrkartoshki.rawlands.block.TubeWormBlockEntity colony
+            && colony.tall(), "lower half should own the tall renderer");
+        require(world.getBlockEntity(test.absolutePos(pos.above())) == null, "upper half produced a duplicate renderer");
+        require(world.getBlockEntity(test.absolutePos(pos.east())) instanceof mrkartoshki.rawlands.block.TubeWormBlockEntity shortColony
+            && !shortColony.tall(), "short colony renderer missing");
+        require(world.getFluidState(test.absolutePos(pos)).isSource() && world.getFluidState(test.absolutePos(pos.above())).isSource()
+            && world.getFluidState(test.absolutePos(pos.east())).isSource(), "colony displaced source water");
+        test.setBlock(pos.below(), Blocks.AIR);
+        test.succeedWhen(() -> {
+            require(world.getBlockState(test.absolutePos(pos)).is(Blocks.WATER), "unsupported lower colony did not restore water");
+            require(world.getBlockState(test.absolutePos(pos.above())).is(Blocks.WATER), "unsupported upper colony did not restore water");
+            require(world.getBlockEntity(test.absolutePos(pos)) == null, "removed colony retained its renderer");
+        });
+    }
+
     private static BeetleSurface at(GameTestHelper test, BlockPos block, Vec3 offset) {
         var world = test.getLevel();
         var beetle = ModEntityTypes.STAG_BEETLE.create(world, EntitySpawnReason.COMMAND);

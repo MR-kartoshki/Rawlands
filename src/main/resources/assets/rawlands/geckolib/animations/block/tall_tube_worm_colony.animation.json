@@ -1,0 +1,1835 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "ambient": {
+      "loop": true,
+      "animation_length": 3.6,
+      "bones": {
+        "foreground_band_00": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                -1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                -1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "foreground_band_01": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                -1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                -1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "foreground_band_02": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "foreground_band_03": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "foreground_band_04": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "foreground_band_05": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "left_band_00": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                -1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                -1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "left_band_01": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                -1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                -1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "middle_left_band_00": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "middle_left_band_01": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "middle_left_band_02": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "middle_left_band_03": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "middle_left_band_04": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "middle_left_band_05": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "middle_left_band_06": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "middle_right_band_00": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                2,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "middle_right_band_01": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                2,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "middle_right_band_02": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "middle_right_band_03": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "middle_right_band_04": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "middle_right_band_05": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "middle_right_band_06": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "middle_right_band_07": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "middle_right_band_08": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "middle_right_band_09": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "right_band_00": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "right_band_01": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "right_band_02": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "right_band_03": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "right_band_04": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "right_band_05": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        },
+        "right_band_06": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.2": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "1.8": {
+              "vector": [
+                1,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "2.4": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.0": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            },
+            "3.6": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "easing": "rawlands_exact_hold"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -10,7 +10,8 @@
     "FastFallingBlockEntityMixin",
     "FallenTreeFeatureMixin",
     "OreFeatureAxisMixin",
-    "RootSystemAzaleaTreeMixin"
+    "RootSystemAzaleaTreeMixin",
+    "TallTubeWormStateMixin"
   ],
   "client": [
     "client.AtmosphericFogEnvironmentMixin"

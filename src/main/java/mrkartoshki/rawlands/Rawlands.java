@@ -4,6 +4,7 @@ import mrkartoshki.rawlands.block.ModBlocks;
 import mrkartoshki.rawlands.block.HollowLogs;
 import mrkartoshki.rawlands.block.MonsoonBlocks;
 import mrkartoshki.rawlands.block.AbyssalBlocks;
+import mrkartoshki.rawlands.block.TubeWormBlockEntity;
 import mrkartoshki.rawlands.block.ExpansionBlocks;
 import mrkartoshki.rawlands.block.ModCreativeTabs;
 import mrkartoshki.rawlands.entity.ModEntityTypes;
@@ -39,6 +40,7 @@ public class Rawlands implements ModInitializer {
 		ModBlocks.initialize();
 		ExpansionBlocks.registerAll();
 		AbyssalBlocks.register();
+		TubeWormBlockEntity.register();
 		MonsoonBlocks.register();
 		HollowLogs.register();
 		ModItems.initialize();

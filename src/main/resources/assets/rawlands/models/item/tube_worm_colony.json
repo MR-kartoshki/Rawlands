@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "rawlands:block/tube_worm_colony"
+    "layer0": "rawlands:block/tube_worm_colony_inventory"
   }
 }
