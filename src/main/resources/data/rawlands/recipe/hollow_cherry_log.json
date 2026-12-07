@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "hollow_log",
+  "pattern": [
+    "###",
+    "# #",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:cherry_log"
+  },
+  "result": {
+    "id": "rawlands:hollow_cherry_log",
+    "count": 8
+  }
+}

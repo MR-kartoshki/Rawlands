@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:fallen_tree",
+  "log_length": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 4,
+    "max_inclusive": 8
+  },
+  "trunk_provider": {
+    "id": "minecraft:pale_oak_log",
+    "properties": {
+      "axis": "y"
+    }
+  },
+  "log_decorators": [],
+  "stump_decorators": []
+}

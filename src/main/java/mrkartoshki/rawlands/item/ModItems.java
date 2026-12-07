@@ -77,6 +77,11 @@ public final class ModItems {
             .setId(ResourceKey.create(Registries.ITEM, id("raven_spawn_egg")))
             .spawnEgg(ModEntityTypes.RAVEN)));
 
+    public static final Item STAG_BEETLE_SPAWN_EGG = register("stag_beetle_spawn_egg",
+        new SpawnEggItem(new Item.Properties()
+            .setId(ResourceKey.create(Registries.ITEM, id("stag_beetle_spawn_egg")))
+            .spawnEgg(ModEntityTypes.STAG_BEETLE)));
+
 	private ModItems() {
 	}
 
@@ -85,6 +90,7 @@ public final class ModItems {
             output.accept(FOREST_SNAIL_SPAWN_EGG);
             output.accept(JERBOA_SPAWN_EGG);
             output.accept(RAVEN_SPAWN_EGG);
+            output.accept(STAG_BEETLE_SPAWN_EGG);
         });
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output ->
 			output.insertAfter(Items.BAMBOO_CHEST_RAFT, SEQUOIA_BOAT, SEQUOIA_CHEST_BOAT,

@@ -114,3 +114,31 @@ publishing {
 	}
 
 }
+
+sourceSets {
+	beetleTest {
+		compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+		runtimeClasspath += sourceSets.main.runtimeClasspath
+	}
+}
+
+configurations {
+	beetleTestImplementation.extendsFrom implementation
+	beetleTestRuntimeOnly.extendsFrom runtimeOnly
+}
+
+loom {
+	mods {
+		rawlands_beetle_tests {
+			sourceSet sourceSets.beetleTest
+		}
+	}
+	runs {
+		beetleTest {
+			server()
+			source sourceSets.beetleTest
+			runDir = "build/beetle-test"
+			vmArg "-Dfabric-api.gametest"
+		}
+	}
+}

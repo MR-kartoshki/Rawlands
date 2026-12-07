@@ -1,6 +1,7 @@
 package mrkartoshki.rawlands;
 
 import mrkartoshki.rawlands.block.ModBlocks;
+import mrkartoshki.rawlands.block.HollowLogs;
 import mrkartoshki.rawlands.block.MonsoonBlocks;
 import mrkartoshki.rawlands.block.AbyssalBlocks;
 import mrkartoshki.rawlands.block.ExpansionBlocks;
@@ -13,6 +14,7 @@ import mrkartoshki.rawlands.world.biome.RawlandsRegion;
 import mrkartoshki.rawlands.world.densityfunction.BiomeGateDensityFunction;
 import mrkartoshki.rawlands.world.densityfunction.RawlandsDensityFunctionTypes;
 import mrkartoshki.rawlands.world.feature.ModFeatures;
+import mrkartoshki.rawlands.world.feature.HollowFallenLogs;
 import mrkartoshki.rawlands.world.surface.BiomeKeyRuleSource;
 import mrkartoshki.rawlands.world.surface.GeologySurfaceRule;
 import net.fabricmc.api.ModInitializer;
@@ -38,11 +40,13 @@ public class Rawlands implements ModInitializer {
 		ExpansionBlocks.registerAll();
 		AbyssalBlocks.register();
 		MonsoonBlocks.register();
+		HollowLogs.register();
 		ModItems.initialize();
 		ModCreativeTabs.register();
 		ModSounds.init();
 		ModParticles.register();
 		ModFeatures.register();
+		HollowFallenLogs.registerFeatures();
 		BiomeKeyRuleSource.register();
 		GeologySurfaceRule.register();
 		RawlandsDensityFunctionTypes.register();

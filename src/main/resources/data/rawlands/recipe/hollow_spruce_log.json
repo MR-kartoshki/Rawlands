@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "hollow_log",
+  "pattern": [
+    "###",
+    "# #",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:spruce_log"
+  },
+  "result": {
+    "id": "rawlands:hollow_spruce_log",
+    "count": 8
+  }
+}

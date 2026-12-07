@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "rawlands_beetle_tests",
+  "version": "1.0",
+  "entrypoints": {
+    "fabric-gametest": ["mrkartoshki.rawlands.entity.BeetleGameTests"]
+  }
+}

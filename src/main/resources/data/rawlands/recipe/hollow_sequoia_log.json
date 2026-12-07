@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "hollow_log",
+  "pattern": [
+    "###",
+    "# #",
+    "###"
+  ],
+  "key": {
+    "#": "rawlands:sequoia_log"
+  },
+  "result": {
+    "id": "rawlands:hollow_sequoia_log",
+    "count": 8
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "rawlands:block/hollow_oak_log_x",
+  "textures": {
+    "t0": "rawlands:block/hollow_teak_log_bark",
+    "t1": "rawlands:block/hollow_teak_log_inner",
+    "t2": "rawlands:block/hollow_teak_log_rim",
+    "particle": "rawlands:block/hollow_teak_log_bark"
+  }
+}

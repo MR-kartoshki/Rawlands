@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "rawlands:block/hollow_warped_stem_x"
+    },
+    "axis=y": {
+      "model": "rawlands:block/hollow_warped_stem_y"
+    },
+    "axis=z": {
+      "model": "rawlands:block/hollow_warped_stem_z"
+    }
+  }
+}

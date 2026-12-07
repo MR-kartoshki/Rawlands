@@ -1,6 +1,9 @@
 package mrkartoshki.rawlands.world.feature;
 
 import com.mojang.serialization.MapCodec;
+import mrkartoshki.rawlands.block.ModBlocks;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -66,8 +69,15 @@ public class FallenDeadLogFeature implements Feature {
         }
         if (validLength < 3) return false;
 
+        BlockState hollow = (useDarkOak ? ModBlocks.HOLLOW_DARK_OAK_LOG : ModBlocks.HOLLOW_OAK_LOG).defaultBlockState();
+        boolean decayed = random.nextFloat() < 0.7F;
+        List<BlockPos> hollowSegments = new ArrayList<>();
         for (int i = 0; i < validLength; i++) {
-            TreeBranchHelper.placeLog(level, placements[i], log, axis);
+            BlockState segment = decayed && placements[i].getY() == placements[validLength - 1].getY() ? hollow : log;
+            TreeBranchHelper.placeLog(level, placements[i], segment, axis);
+            if (decayed && segment == hollow && level.getBlockState(placements[i]).is(hollow.getBlock())) {
+                hollowSegments.add(placements[i]);
+            }
 
             if (placements[i].getY() == groundY && random.nextFloat() < 0.06) {
                 BlockPos mushroom = placements[i].above();
@@ -77,6 +87,7 @@ public class FallenDeadLogFeature implements Feature {
             }
         }
 
+        HollowFallenLogs.spawnBeetles(level, random, hollowSegments, dir);
         return true;
     }
 }

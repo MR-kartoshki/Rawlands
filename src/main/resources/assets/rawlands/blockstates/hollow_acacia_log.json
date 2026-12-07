@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "rawlands:block/hollow_acacia_log_x"
+    },
+    "axis=y": {
+      "model": "rawlands:block/hollow_acacia_log_y"
+    },
+    "axis=z": {
+      "model": "rawlands:block/hollow_acacia_log_z"
+    }
+  }
+}

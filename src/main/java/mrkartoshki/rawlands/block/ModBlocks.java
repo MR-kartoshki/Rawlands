@@ -145,6 +145,14 @@ public final class ModBlocks {
 			properties("olive_sapling").mapColor(MapColor.PLANT).randomTicks().instabreak().noCollision().sound(SoundType.GRASS)), ContextIntProviders.COMPOSTABLE_LOW);
 
 
+    public static final Block HOLLOW_OAK_LOG = hollowLog("hollow_oak_log", MapColor.WOOD);
+    public static final Block HOLLOW_DARK_OAK_LOG = hollowLog("hollow_dark_oak_log", MapColor.COLOR_BROWN);
+
+    private static Block hollowLog(String name, MapColor color) {
+        return register(name, new HollowLogBlock(properties(name).mapColor(color).instrument(NoteBlockInstrument.BASS)
+            .strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()));
+    }
+
 	public static final Block SEQUOIA_LOG = register(
 			"sequoia_log",
 			new RotatedPillarBlock(

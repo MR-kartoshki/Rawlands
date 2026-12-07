@@ -50,6 +50,10 @@ public final class ModEntityTypes {
         EntityType.Builder.of(Raven::new, MobCategory.CREATURE)
             .noLootTable().sized(0.48F, 0.68F).eyeHeight(0.53F).clientTrackingRange(10));
 
+    public static final EntityType<StagBeetle> STAG_BEETLE = register("stag_beetle",
+        EntityType.Builder.of(StagBeetle::new, MobCategory.CREATURE)
+            .noLootTable().sized(0.158F, 0.158F).eyeHeight(0.085F).clientTrackingRange(5).updateInterval(1));
+
     private ModEntityTypes() {}
 
     private static EntityType<Boat> registerBoat(String wood, Supplier<Item> item) {
@@ -72,6 +76,11 @@ public final class ModEntityTypes {
         FabricDefaultAttributeRegistry.register(JERBOA, Jerboa.attributes());
         SpawnPlacements.register(JERBOA, SpawnPlacementTypes.ON_GROUND,
             Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Jerboa::canSpawn);
+        FabricDefaultAttributeRegistry.register(STAG_BEETLE, StagBeetle.attributes());
+        SpawnPlacements.register(STAG_BEETLE, SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, StagBeetle::canSpawn);
+        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(ModBiomes.DEAD_FOREST),
+            MobCategory.CREATURE, STAG_BEETLE, 8, 1, 2);
         FabricDefaultAttributeRegistry.register(RAVEN, Raven.attributes());
         SpawnPlacements.register(RAVEN, SpawnPlacementTypes.ON_GROUND,
             Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Raven::canSpawn);

@@ -55,6 +55,7 @@ Rawlands adds overworld biomes shaped by distinctive terrain, geology, and veget
 | Travertine | Cut, polished, and chiseled travertine, plus pillars, tiles, bricks, and cracked bricks. Stairs, slabs, and walls come in travertine and travertine brick. |
 | Salt | Coarse, fine, layered, and pink salt, plus polished and chiseled salt, pillars, tiles, bricks, and cracked bricks. Salt bricks also have stairs, slabs, and walls. The set includes halite blocks, salt dripstone blocks, pointed salt dripstone, and small, medium, and large salt crystal clusters. |
 | Gneiss | Banded, weathered, frost-cracked, and polished gneiss, plus gneiss bricks and cracked gneiss bricks. |
+| Hollow logs | Eighteen hollow logs and stems with open interiors. Place them end to end to form tunnels. |
 | Hydrothermal chimneys | Sulfide and carbonate chimneys, porous and layered variants, oxidized and inactive sulfide chimneys, and active vents. |
 | Dragonblood resin | Resin blocks, polished and chiseled resin, and resin bricks with stairs, slabs, and walls. |
 
@@ -71,6 +72,7 @@ Rawlands adds overworld biomes shaped by distinctive terrain, geology, and veget
 | Forest Snail | Shaded areas in Fungi Forest, Temperate Rainforest, and Monsoon Forest | Crawls slowly and retracts into its shell when threatened or attacked. It emerges when safe. |
 | Jerboa | Dune Sea, Salt Flat, Amber Steppe, and Desert | Hops around at night, rests during the day, and bounds away from threats. Seeds attract and breed it. |
 | Raven | Dead Forest, Alpine Forest, Fjords, Taiga, and Old Growth Pine Taiga | Forages for seeds and berries, calls in flight, and roosts on logs and fences at night. |
+| Stag Beetle | Dead Forest near wood and hollow fallen trees across the Overworld | Crawls around logs and through hollow tunnels, where it rests and shelters. Males may wrestle. |
 
 </details>
 

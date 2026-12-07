@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "hollow_log",
+  "pattern": [
+    "###",
+    "# #",
+    "###"
+  ],
+  "key": {
+    "#": "rawlands:bottle_tree_log"
+  },
+  "result": {
+    "id": "rawlands:hollow_bottle_tree_log",
+    "count": 8
+  }
+}

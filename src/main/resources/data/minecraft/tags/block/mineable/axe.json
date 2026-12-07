@@ -95,6 +95,24 @@
     "rawlands:banyan_wall_hanging_sign",
     "rawlands:banyan_shelf",
     "rawlands:stripped_banyan_log",
-    "rawlands:stripped_banyan_wood"
+    "rawlands:stripped_banyan_wood",
+    "rawlands:hollow_oak_log",
+    "rawlands:hollow_dark_oak_log",
+    "rawlands:hollow_acacia_log",
+    "rawlands:hollow_banyan_log",
+    "rawlands:hollow_birch_log",
+    "rawlands:hollow_bottle_tree_log",
+    "rawlands:hollow_cherry_log",
+    "rawlands:hollow_crimson_stem",
+    "rawlands:hollow_dragonblood_log",
+    "rawlands:hollow_jungle_log",
+    "rawlands:hollow_mangrove_log",
+    "rawlands:hollow_olive_log",
+    "rawlands:hollow_pale_oak_log",
+    "rawlands:hollow_poplar_log",
+    "rawlands:hollow_sequoia_log",
+    "rawlands:hollow_spruce_log",
+    "rawlands:hollow_teak_log",
+    "rawlands:hollow_warped_stem"
   ]
 }

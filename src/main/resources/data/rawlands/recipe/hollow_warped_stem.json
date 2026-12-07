@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "hollow_log",
+  "pattern": [
+    "###",
+    "# #",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:warped_stem"
+  },
+  "result": {
+    "id": "rawlands:hollow_warped_stem",
+    "count": 8
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "rawlands:block/hollow_banyan_log_x"
+    },
+    "axis=y": {
+      "model": "rawlands:block/hollow_banyan_log_y"
+    },
+    "axis=z": {
+      "model": "rawlands:block/hollow_banyan_log_z"
+    }
+  }
+}

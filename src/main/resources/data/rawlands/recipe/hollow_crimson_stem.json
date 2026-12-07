@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "hollow_log",
+  "pattern": [
+    "###",
+    "# #",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:crimson_stem"
+  },
+  "result": {
+    "id": "rawlands:hollow_crimson_stem",
+    "count": 8
+  }
+}

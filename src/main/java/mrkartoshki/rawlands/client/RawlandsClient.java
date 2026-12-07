@@ -6,6 +6,7 @@ import mrkartoshki.rawlands.block.MonsoonBlocks;
 import mrkartoshki.rawlands.client.entity.AnimalGeoRenderer;
 import mrkartoshki.rawlands.client.entity.JerboaRenderer;
 import mrkartoshki.rawlands.client.entity.RavenRenderer;
+import mrkartoshki.rawlands.client.entity.StagBeetleRenderer;
 import mrkartoshki.rawlands.client.particle.BioluminescentAlgaeParticle;
 import mrkartoshki.rawlands.entity.ModEntityTypes;
 import mrkartoshki.rawlands.particle.ModParticles;
@@ -33,6 +34,7 @@ public class RawlandsClient implements ClientModInitializer {
             new AnimalGeoRenderer<>(context, ModEntityTypes.FOREST_SNAIL, 0.19F, 0.75F));
         EntityRendererRegistry.register(ModEntityTypes.JERBOA, JerboaRenderer::new);
         EntityRendererRegistry.register(ModEntityTypes.RAVEN, RavenRenderer::new);
+        EntityRendererRegistry.register(ModEntityTypes.STAG_BEETLE, StagBeetleRenderer::new);
 		BlockColorRegistry.register(
 			List.of(BlockTintSources.constant(0xFFA8B49B)),
 			ModBlocks.OLIVE_LEAVES, ModBlocks.FLOWERING_OLIVE_LEAVES, ModBlocks.FRUITING_OLIVE_LEAVES

@@ -16,6 +16,9 @@ public final class ModCreativeTabs {
 
     public static void register() {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(output -> {
+            output.insertAfter(Items.OAK_LOG, HOLLOW_OAK_LOG);
+            output.insertAfter(Items.DARK_OAK_LOG, HOLLOW_DARK_OAK_LOG);
+            output.insertAfter(HOLLOW_DARK_OAK_LOG, HollowLogs.additionalVariants());
             List<ItemLike> wood = new ArrayList<>(List.of(SEQUOIA_LOG, SEQUOIA_WOOD, STRIPPED_SEQUOIA_LOG,
                 STRIPPED_SEQUOIA_WOOD, SEQUOIA_PLANKS, SEQUOIA_STAIRS, SEQUOIA_SLAB, SEQUOIA_FENCE,
                 SEQUOIA_FENCE_GATE, SEQUOIA_DOOR, SEQUOIA_TRAPDOOR, SEQUOIA_PRESSURE_PLATE, SEQUOIA_BUTTON));
@@ -24,6 +27,9 @@ public final class ModCreativeTabs {
         });
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(output -> {
+            output.insertAfter(Items.OAK_LOG, HOLLOW_OAK_LOG);
+            output.insertAfter(Items.DARK_OAK_LOG, HOLLOW_DARK_OAK_LOG);
+            output.insertAfter(HOLLOW_DARK_OAK_LOG, HollowLogs.additionalVariants());
             output.insertAfter(Items.ROOTED_DIRT, KARST_GRASS, ROCKY_SOIL, RED_SOIL, ROOTED_RED_SOIL, ROCKY_RED_SOIL);
             output.insertAfter(Items.CLAY, SILT, WET_SILT);
             output.insertAfter(Items.GRAVEL, ROUNDED_RIVER_GRAVEL, GLACIAL_TILL, LIMESTONE_RUBBLE);
