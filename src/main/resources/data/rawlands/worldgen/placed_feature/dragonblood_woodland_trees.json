@@ -2,11 +2,9 @@
   "feature": "rawlands:dragonblood_grove",
   "placement": [
     {
-      "type": "minecraft:count",
-      "count": 7
-    },
-    {
-      "type": "minecraft:in_square"
+      "type": "rawlands:dragonblood_sites",
+      "start": 0,
+      "end": 69
     },
     {
       "type": "minecraft:heightmap",

@@ -3,6 +3,7 @@ package mrkartoshki.rawlands.world.feature;
 import mrkartoshki.rawlands.Rawlands;
 import mrkartoshki.rawlands.world.tree.SculptedTrunkPlacer;
 import mrkartoshki.rawlands.world.tree.ClusterFoliagePlacer;
+import mrkartoshki.rawlands.world.placement.DragonbloodSites;
 import mrkartoshki.rawlands.world.placement.HabitatFilter;
 import mrkartoshki.rawlands.world.placement.TropicalTreeGround;
 import net.minecraft.core.Registry;
@@ -58,6 +59,7 @@ public class ModFeatures {
     public static void register() {
         SculptedTrunkPlacer.register();
         ClusterFoliagePlacer.register();
+        DragonbloodSites.register();
         HabitatFilter.register();
         TropicalTreeGround.register();
         Registry.register(BuiltInRegistries.FEATURE_TYPE, Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "abyssal_ecosystem"), AbyssalEcosystemFeature.CODEC);

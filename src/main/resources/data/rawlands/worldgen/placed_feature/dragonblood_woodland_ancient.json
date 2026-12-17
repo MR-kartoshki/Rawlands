@@ -2,11 +2,9 @@
   "feature": "rawlands:dragonblood_ancient",
   "placement": [
     {
-      "type": "minecraft:rarity_filter",
-      "chance": 44
-    },
-    {
-      "type": "minecraft:in_square"
+      "type": "rawlands:dragonblood_sites",
+      "start": 69,
+      "end": 70
     },
     {
       "type": "minecraft:heightmap",

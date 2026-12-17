@@ -2,11 +2,9 @@
   "feature": "rawlands:bottle_tree_grove",
   "placement": [
     {
-      "type": "minecraft:count",
-      "count": 3
-    },
-    {
-      "type": "minecraft:in_square"
+      "type": "rawlands:dragonblood_sites",
+      "start": 70,
+      "end": 93
     },
     {
       "type": "minecraft:heightmap",
