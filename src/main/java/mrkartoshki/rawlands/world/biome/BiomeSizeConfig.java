@@ -26,7 +26,7 @@ final class BiomeSizeConfig {
         Map.entry("fungi_forest", 0.92),
         Map.entry("glacial_flats", 1.18),
         Map.entry("gravel_flats", 0.88),
-        Map.entry("karst_highlands", 0.80),
+        Map.entry("karst_highlands", 0.55),
         Map.entry("mist_coast", 0.95),
         Map.entry("monsoon_forest", 1.18),
         Map.entry("prairie", 1.20),
