@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "rawlands:block/tall_dead_fern_bottom"
+  }
+}

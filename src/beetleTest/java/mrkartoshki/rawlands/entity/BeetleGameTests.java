@@ -12,6 +12,37 @@ import net.minecraft.world.phys.Vec3;
 
 public final class BeetleGameTests {
     @GameTest
+    public void deadForestPlants(GameTestHelper test) {
+        var world = test.getLevel();
+        var pos = test.absolutePos(new BlockPos(3, 2, 3));
+        var features = world.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.FEATURE);
+        for (String name : java.util.List.of("dead_fern", "dead_bramble", "withered_wildflowers", "tall_dead_fern")) {
+            var id = net.minecraft.resources.Identifier.parse("rawlands:" + name);
+            var feature = features.getValueOrThrow(net.minecraft.resources.ResourceKey.create(
+                net.minecraft.core.registries.Registries.FEATURE, id));
+            var block = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(id);
+            require(block.asItem() != net.minecraft.world.item.Items.AIR, "missing item for " + name);
+            world.setBlockAndUpdate(pos.below(), Blocks.PODZOL.defaultBlockState());
+            var generator = world.getChunkSource().getGenerator();
+            if (block instanceof net.minecraft.world.level.block.DoublePlantBlock) {
+                world.setBlockAndUpdate(pos.above(), Blocks.STONE.defaultBlockState());
+                require(!feature.place(world, generator, world.getRandom(), pos), "fern grew through stone");
+                world.removeBlock(pos.above(), false);
+            }
+            require(feature.place(world, generator, world.getRandom(), pos) && world.getBlockState(pos).is(block),
+                "failed to generate " + name);
+            if (block instanceof net.minecraft.world.level.block.DoublePlantBlock) {
+                require(world.getBlockState(pos.above()).is(block), "missing upper fern");
+                world.removeBlock(pos.above(), false);
+            } else {
+                world.removeBlock(pos.below(), false);
+            }
+            require(world.isEmptyBlock(pos), "orphaned " + name);
+        }
+        test.succeed();
+    }
+
+    @GameTest
     public void floorToWallToCeiling(GameTestHelper test) {
         for (int z = 2; z <= 5; z++) {
             test.setBlock(3, 1, z, Blocks.STONE);

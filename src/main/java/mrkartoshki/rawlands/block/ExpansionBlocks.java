@@ -14,6 +14,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PlaceOnFluidBlockItem;
@@ -30,6 +31,7 @@ import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.TallFlowerBlock;
 import net.minecraft.world.level.block.TintedParticleLeavesBlock;
 import net.minecraft.world.level.block.VegetationBlock;
@@ -162,9 +164,19 @@ public final class ExpansionBlocks {
     public static final Block PRAIRIE_CONEFLOWER = plant("prairie_coneflower");
     public static final Block TALL_BUNCHGRASS = tallPlant("tall_bunchgrass");
 
+    public static final Block DEAD_FERN = plant("dead_fern");
+    public static final Block TALL_DEAD_FERN = registerBlockOnly("tall_dead_fern",
+        new DoublePlantBlock(plantProperties("tall_dead_fern")));
+    public static final Block DEAD_BRAMBLE = plant("dead_bramble");
+    public static final Block WITHERED_WILDFLOWERS = plant("withered_wildflowers");
+
     private ExpansionBlocks() {}
 
     public static void registerAll() {
+        var fernId = id("tall_dead_fern");
+        Registry.register(BuiltInRegistries.ITEM, fernId, new DoubleHighBlockItem(TALL_DEAD_FERN,
+            new Item.Properties().setId(ResourceKey.create(Registries.ITEM, fernId)).useBlockDescriptionPrefix()
+                .compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
         Registry.register(BuiltInRegistries.ITEM, id("duckweed"), new PlaceOnFluidBlockItem(DUCKWEED,
             new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id("duckweed"))).useBlockDescriptionPrefix()));
         var limestone = masonry("limestone", LIMESTONE);
