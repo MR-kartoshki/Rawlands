@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HangingRootsBlock;
 import net.minecraft.world.level.block.MangroveRootsBlock;
 import net.minecraft.world.level.block.MultifaceBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.TallFlowerBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -102,7 +102,7 @@ public final class MonsoonBlocks {
 
     private static Block roots(String name, MapColor color) {
         return ModBlocks.register(name, new MangroveRootsBlock(ModBlocks.properties(name).mapColor(color)
-            .strength(0.7f).noOcclusion().sound(SoundType.WOOD)) {});
+            .strength(0.7f).noOcclusion().sound(BlockSoundSets.WOOD)) {});
     }
 
     private static MultifaceBlock epiphyte(String name) {

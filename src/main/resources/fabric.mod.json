@@ -40,11 +40,11 @@
 	},
 	"depends": {
 		"fabricloader": ">=0.20.1",
-		"minecraft": "~26.3",
+		"minecraft": "~26.4",
 		"java": ">=25",
 		"fabric-api": "*",
-		"terrablender": ">=26.3.0.0.9",
-		"geckolib": ">=5.5.7"
+		"terrablender": ">=26.3.0.0.10",
+		"geckolib": ">=5.6"
 	},
 	"custom": {
 		"modmenu": {

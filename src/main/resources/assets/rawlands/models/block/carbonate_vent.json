@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_top",
+  "parent": "minecraft:block/cube_bottom_top",
   "textures": {
+    "bottom": "#side",
     "side": "rawlands:block/carbonate_chimney",
     "top": "rawlands:block/carbonate_vent_top"
   }

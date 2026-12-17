@@ -33,7 +33,7 @@ public final class MotionController<T extends GeoEntity> extends AnimationContro
         // GeckoLib blends the poses while the entity supplies the animation clock.
         animationPoint = point.createNext(seconds, frame.easingOverride());
         return new ControllerState(animationPoint, frame.prevAnimationPoint(), frame.transitionTime(),
-            frame.transitionTicks(), frame.additive(), frame.easingOverride(), state, frame.queryValues());
+            frame.transitionTicks(), frame.stage(), frame.additive(), frame.easingOverride(), state, frame.queryValues());
     }
 
     public record Sample(RawAnimation animation, double seconds) {}

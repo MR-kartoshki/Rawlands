@@ -15,7 +15,6 @@ public class OliveSaplingBlock extends SaplingBlock {
         super(treeGrower, properties);
     }
     public static final TreeGrower OLIVE_TREE = new TreeGrower(
-            "olive",
             WeightedList.of(
                     new Weighted<>(ResourceKey.<Feature>create(Registries.FEATURE, Identifier.fromNamespaceAndPath("rawlands", "olive_tree")), 3),
                     new Weighted<>(ResourceKey.<Feature>create(Registries.FEATURE, Identifier.fromNamespaceAndPath("rawlands", "olive_tree_alt")), 2)),

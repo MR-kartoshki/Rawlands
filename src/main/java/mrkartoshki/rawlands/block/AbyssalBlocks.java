@@ -30,7 +30,7 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.MultifaceBlock;
 import net.minecraft.world.level.block.TallSeagrassBlock;
 import net.minecraft.world.level.block.VegetationBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
@@ -59,7 +59,7 @@ public final class AbyssalBlocks {
         Block.box(11, 0, 4, 16, 10, 7));
 
     public static final Block ABYSSAL_SEDIMENT = ModBlocks.register("abyssal_sediment",
-        new Block(properties("abyssal_sediment").mapColor(MapColor.COLOR_BLACK).strength(0.55f).sound(SoundType.GRAVEL)));
+        new Block(properties("abyssal_sediment").mapColor(MapColor.COLOR_BLACK).strength(0.55f).sound(BlockSoundSets.GRAVEL)));
     public static final Block WEATHERED_BASALT = stone("weathered_basalt", MapColor.COLOR_BLACK);
     public static final Block MANGANESE_NODULE_BED = stone("manganese_nodule_bed", MapColor.COLOR_BLACK);
     public static final Block PILLOW_BASALT = stone("pillow_basalt", MapColor.COLOR_BLACK);
@@ -107,7 +107,7 @@ public final class AbyssalBlocks {
     }
 
     private static MultifaceBlock sulfurCrust() {
-        var crust = new MultifaceBlock(organismProperties("sulfur_crust").sound(SoundType.CALCITE)) {
+        var crust = new MultifaceBlock(organismProperties("sulfur_crust").sound(BlockSoundSets.CALCITE)) {
             @Override
             protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos,
                                              Direction direction, BlockPos neighbor, BlockState adjacent, RandomSource random) {
@@ -168,7 +168,7 @@ public final class AbyssalBlocks {
 
         @Override
         protected FluidState getFluidState(BlockState state) {
-            return Fluids.WATER.getSource(false);
+            return Fluids.WATER.getSource();
         }
 
         @Override
@@ -247,7 +247,7 @@ public final class AbyssalBlocks {
     }
 
     private static BlockBehaviour.Properties organismProperties(String name) {
-        return properties(name).mapColor(MapColor.PLANT).noCollision().noOcclusion().instabreak().sound(SoundType.WET_GRASS);
+        return properties(name).mapColor(MapColor.PLANT).noCollision().noOcclusion().instabreak().sound(BlockSoundSets.WET_GRASS);
     }
 
     private static Identifier id(String path) {

@@ -184,7 +184,7 @@ public record RegionalFormationsFunction(DensityFunction base, DensityFunction c
             double cross = dz * ux - dx * uz;
             if (Math.abs(along) > half + 6.3 || Math.abs(cross) > 9) return null;
 
-            double t = Mth.clamp(along / half, -1.0, 1.0);
+            double t = Math.clamp(along / half, -1.0, 1.0);
             double curve = Math.sqrt(1 - t * t);
             double base = Mth.lerp((t + 1) * 0.5, left, right);
             double crown = base - 2.5 + rise * curve + 2.2 * t * curve;

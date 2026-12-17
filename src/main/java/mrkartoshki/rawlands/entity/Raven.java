@@ -188,7 +188,7 @@ public final class Raven extends PathfinderMob implements GeoEntity {
                 else steer(step);
             }
             case TURN_LEFT, TURN_RIGHT -> {
-                float progress = Mth.clamp((age / 15.6F - 0.12F) / 0.76F, 0, 1);
+                float progress = Math.clamp((age / 15.6F - 0.12F) / 0.76F, 0, 1);
                 face(turnStart + (clip == Clip.TURN_LEFT ? -30 : 30) * progress * progress * (3 - 2 * progress));
                 if (finished()) settle();
             }
@@ -307,7 +307,7 @@ public final class Raven extends PathfinderMob implements GeoEntity {
             if (finished()) play(Clip.FLIGHT);
             else turn = bankTurn;
         } else if (Math.abs(turn) > 38 && age > 12 && !horizontalCollision) {
-            bankTurn = Mth.clamp(turn / 12, -9, 9);
+            bankTurn = Math.clamp(turn / 12, -9, 9);
             play(turn < 0 ? Clip.BANK_LEFT : Clip.BANK_RIGHT);
         } else if (age >= 22) {
             Clip next = delta.y > 1.8 || alarm > 0 ? Clip.FLIGHT
@@ -318,9 +318,9 @@ public final class Raven extends PathfinderMob implements GeoEntity {
         if (clip == Clip.FLIGHT && Math.floorMod(age * 5 - 42, 64) < 5) {
             playSound(ModSounds.RAVEN_FLAP, 0.45F, 1);
         }
-        face(getYRot() + Mth.clamp(turn, -10, 10));
+        face(getYRot() + Math.clamp(turn, -10, 10));
         double speed = getAttributeValue(Attributes.FLYING_SPEED) * (alarm > 0 ? 1.35 : 1);
-        double rise = Mth.clamp(delta.y * 0.13, -0.14, 0.19);
+        double rise = Math.clamp(delta.y * 0.13, -0.14, 0.19);
         Vec3 step = forward(speed).add(0, rise, 0);
         if (!clearAt(position().add(step.scale(3)))) {
             flightTarget = null;

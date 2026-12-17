@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.InclusiveRange;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
@@ -25,11 +26,16 @@ public enum TropicalTreeGround implements PlacementModifier {
 
     @Override
     public void modify(PlacementContext context, RandomSource random, BlockPos pos, Consumer<BlockPos> output) {
-        var level = context.getLevel();
+        var level = context.level();
         var randomState = level.getLevel().getChunkSource().randomState();
         // The live heightmap can include canopy and roots from earlier tree placements.
-        int y = context.generator().getBaseHeight(pos.getX(), pos.getZ(), Heightmap.Types.OCEAN_FLOOR_WG, level, randomState);
+        int y = context.generator().getFirstFreeHeight(pos.getX(), pos.getZ(), Heightmap.Types.OCEAN_FLOOR_WG, level, randomState);
         if (y > context.getMinY() && y < level.getMaxY()) output.accept(pos.atY(y));
+    }
+
+    @Override
+    public InclusiveRange<Integer> modifyXzDomain(InclusiveRange<Integer> domain) {
+        return domain;
     }
 
     @Override

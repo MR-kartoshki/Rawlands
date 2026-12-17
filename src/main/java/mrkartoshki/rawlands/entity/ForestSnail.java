@@ -129,7 +129,7 @@ public final class ForestSnail extends PathfinderMob implements GeoEntity {
             if (alertTicks > 0) alertTicks--;
         }
         previousShellTicks = shellTicks;
-        shellTicks = Mth.clamp(shellTicks + (entityData.get(RETRACTING) ? 1 : -1), 0, RETRACT_TICKS);
+        shellTicks = Math.clamp(shellTicks + (entityData.get(RETRACTING) ? 1 : -1), 0, RETRACT_TICKS);
         super.tick();
     }
 

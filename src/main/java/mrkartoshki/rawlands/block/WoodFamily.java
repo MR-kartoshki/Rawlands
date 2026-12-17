@@ -63,8 +63,8 @@ public final class WoodFamily {
 
     private WoodFamily(String name, MapColor color) {
         Identifier id = Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, name);
-        var set = new BlockSetTypeBuilder().register(id);
-        var type = new WoodTypeBuilder().register(id, set);
+        var set = new BlockSetTypeBuilder().build();
+        var type = new WoodTypeBuilder().build(id, set);
         log = register(name + "_log", new RotatedPillarBlock(copy(name + "_log", Blocks.OAK_LOG, color)));
         Block wood = register(name + "_wood", new RotatedPillarBlock(copy(name + "_wood", Blocks.OAK_WOOD, color)));
         Block strippedLog = register("stripped_" + name + "_log",

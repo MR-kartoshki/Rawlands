@@ -4,7 +4,7 @@
 ---
 
 ## Features
-Rawlands adds overworld biomes shaped by distinctive terrain, geology, and vegetation. It uses TerraBlender to place its biomes alongside vanilla biomes.
+Rawlands adds 32 Overworld biomes to Minecraft Java Edition 26.4 on Fabric. It uses TerraBlender to place them alongside vanilla biomes.
 <details>
 <summary><b>Biomes</b></summary>
 
@@ -93,20 +93,22 @@ Please attach latest.log, a crash report and full mod list when reporting issues
 </details>
 
 <details>
-<summary><b>Requirements</b></summary>
+<summary><b>Installation and requirements</b></summary>
 
 | Dependency    | Tested version |
 |---------------|----------------|
-| Minecraft     | 26.3 |
+| Minecraft     | 26.4 |
 | Java          | 25 |
 | Fabric Loader | 0.20.1 |
-| Fabric API    | 0.169.0+26.3 |
-| TerraBlender  | 26.3-26.3.0.0.9 |
-| GeckoLib      | 5.5.7 |
+| Fabric API    | 0.169.4+26.4 |
+| TerraBlender  | 26.4-26.3.0.0.10 |
+| GeckoLib      | 5.6 |
+
 </details>
 
 <details>
 <summary><b>Building from Source</b></summary>
+
 
 ```bash
 ./gradlew build

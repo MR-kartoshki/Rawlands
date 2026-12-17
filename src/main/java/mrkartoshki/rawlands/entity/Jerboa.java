@@ -185,7 +185,7 @@ public final class Jerboa extends Animal implements GeoEntity {
         double z = getZ();
         super.tick();
         if (clip == Clip.TURN) {
-            float t = Mth.clamp(clipTicks / (float) Clip.TURN.ticks, 0, 1);
+            float t = Math.clamp(clipTicks / (float) Clip.TURN.ticks, 0, 1);
             float yaw = turnYaw + 30 * t * t * (3 - 2 * t);
             setYRot(yaw);
             setYBodyRot(yaw);

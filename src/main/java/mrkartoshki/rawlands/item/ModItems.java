@@ -65,22 +65,22 @@ public final class ModItems {
 	public static final Item FOREST_SNAIL_SPAWN_EGG = register("forest_snail_spawn_egg",
         new SpawnEggItem(new Item.Properties()
             .setId(ResourceKey.create(Registries.ITEM, id("forest_snail_spawn_egg")))
-            .spawnEgg(ModEntityTypes.FOREST_SNAIL)));
+            .spawns(ModEntityTypes.FOREST_SNAIL)));
 
     public static final Item JERBOA_SPAWN_EGG = register("jerboa_spawn_egg",
         new SpawnEggItem(new Item.Properties()
             .setId(ResourceKey.create(Registries.ITEM, id("jerboa_spawn_egg")))
-            .spawnEgg(ModEntityTypes.JERBOA)));
+            .spawns(ModEntityTypes.JERBOA)));
 
     public static final Item RAVEN_SPAWN_EGG = register("raven_spawn_egg",
         new SpawnEggItem(new Item.Properties()
             .setId(ResourceKey.create(Registries.ITEM, id("raven_spawn_egg")))
-            .spawnEgg(ModEntityTypes.RAVEN)));
+            .spawns(ModEntityTypes.RAVEN)));
 
     public static final Item STAG_BEETLE_SPAWN_EGG = register("stag_beetle_spawn_egg",
         new SpawnEggItem(new Item.Properties()
             .setId(ResourceKey.create(Registries.ITEM, id("stag_beetle_spawn_egg")))
-            .spawnEgg(ModEntityTypes.STAG_BEETLE)));
+            .spawns(ModEntityTypes.STAG_BEETLE)));
 
 	private ModItems() {
 	}
@@ -114,7 +114,7 @@ public final class ModItems {
 	}
 
 	private static Item boat(String name, EntityType<? extends AbstractBoat> type) {
-		return register(name, new BoatItem(type, new Item.Properties()
+		return register(name, new BoatItem(new Item.Properties().spawns(type)
 				.setId(ResourceKey.create(Registries.ITEM, id(name)))
 				.stacksTo(1).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS)));
 	}

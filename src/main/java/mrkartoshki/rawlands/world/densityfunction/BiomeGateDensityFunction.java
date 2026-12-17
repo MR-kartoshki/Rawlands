@@ -12,7 +12,7 @@ import net.minecraft.util.Interval;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
-import net.minecraft.world.level.biome.BiomeResolver;
+import net.minecraft.world.level.biome.NoiseBiomeResolver;
 import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.levelgen.densityfunction.DensityFunction;
 import net.minecraft.world.level.levelgen.densityfunction.DensitySampler;
@@ -35,7 +35,7 @@ public final class BiomeGateDensityFunction implements DensityFunction {
         ).apply(instance, BiomeGateDensityFunction::new)
     );
 
-    private record GateContext(BiomeResolver biomeResolver, Climate.@Nullable Sampler surfaceClimate, int generation) {}
+    private record GateContext(NoiseBiomeResolver biomeResolver, Climate.@Nullable Sampler surfaceClimate, int generation) {}
 
     private static final AtomicInteger GENERATION = new AtomicInteger();
 

@@ -97,7 +97,7 @@ public final class Geology {
     }
 
     public static double smooth(double value) {
-        double t = Mth.clamp(value, 0.0, 1.0);
+        double t = Math.clamp(value, 0.0, 1.0);
         return t * t * (3.0 - 2.0 * t);
     }
 

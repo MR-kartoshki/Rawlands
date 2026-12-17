@@ -16,7 +16,7 @@ import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.PlaceOnWaterBlockItem;
+import net.minecraft.world.item.PlaceOnFluidBlockItem;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Block;
@@ -28,7 +28,7 @@ import net.minecraft.world.level.block.PointedDripstoneBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TallFlowerBlock;
 import net.minecraft.world.level.block.TintedParticleLeavesBlock;
@@ -117,10 +117,10 @@ public final class ExpansionBlocks {
     public static final Block POLISHED_DRAGONBLOOD_RESIN = resin("polished_dragonblood_resin");
     public static final Block CHISELED_DRAGONBLOOD_RESIN = resin("chiseled_dragonblood_resin");
     public static final Block DRAGONBLOOD_RESIN_CLUMP = register("dragonblood_resin_clump",
-        new MultifaceBlock(plantProperties("dragonblood_resin_clump").sound(SoundType.RESIN)));
+        new MultifaceBlock(plantProperties("dragonblood_resin_clump").sound(BlockSoundSets.RESIN)));
     public static final Block RESIN_COATED_DRAGONBLOOD_LOG = register("resin_coated_dragonblood_log",
         new ResinLogBlock(properties("resin_coated_dragonblood_log").mapColor(MapColor.TERRACOTTA_RED)
-            .strength(2).sound(SoundType.WOOD).ignitedByLava().randomTicks()));
+            .strength(2).sound(BlockSoundSets.WOOD).ignitedByLava().randomTicks()));
 
     public static final Block LAYERED_SALT = salt("layered_salt");
     public static final Block PINK_SALT = salt("pink_salt");
@@ -165,7 +165,7 @@ public final class ExpansionBlocks {
     private ExpansionBlocks() {}
 
     public static void registerAll() {
-        Registry.register(BuiltInRegistries.ITEM, id("duckweed"), new PlaceOnWaterBlockItem(DUCKWEED,
+        Registry.register(BuiltInRegistries.ITEM, id("duckweed"), new PlaceOnFluidBlockItem(DUCKWEED,
             new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id("duckweed"))).useBlockDescriptionPrefix()));
         var limestone = masonry("limestone", LIMESTONE);
         var limestoneBricks = masonry("limestone_brick", LIMESTONE_BRICKS);
@@ -219,26 +219,26 @@ public final class ExpansionBlocks {
 
     private static BlockBehaviour.Properties stoneProperties(String name) {
         return properties(name).mapColor(MapColor.TERRACOTTA_WHITE).strength(1.5f, 4.5f)
-            .sound(SoundType.CALCITE).requiresCorrectToolForDrops();
+            .sound(BlockSoundSets.CALCITE).requiresCorrectToolForDrops();
     }
 
     private static Block salt(String name) {
         return register(name, new Block(properties(name).mapColor(MapColor.QUARTZ).strength(0.7f)
-            .sound(SoundType.CALCITE)));
+            .sound(BlockSoundSets.CALCITE)));
     }
 
     private static Block resin(String name) {
         return register(name, new Block(properties(name).mapColor(MapColor.TERRACOTTA_RED)
-            .strength(0.8f).sound(SoundType.RESIN)));
+            .strength(0.8f).sound(BlockSoundSets.RESIN)));
     }
 
     private static Block soil(String name, MapColor color) {
-        return register(name, new Block(properties(name).mapColor(color).strength(0.6f).sound(SoundType.GRAVEL)));
+        return register(name, new Block(properties(name).mapColor(color).strength(0.6f).sound(BlockSoundSets.GRAVEL)));
     }
 
     private static Block root(String name) {
         return register(name, new RotatedPillarBlock(properties(name).mapColor(MapColor.WOOD)
-            .strength(2).sound(SoundType.WOOD).ignitedByLava()));
+            .strength(2).sound(BlockSoundSets.WOOD).ignitedByLava()));
     }
 
     static Block litter(String name) {
@@ -247,7 +247,7 @@ public final class ExpansionBlocks {
 
     static Block leaves(String name) {
         return register(name, new TintedParticleLeavesBlock(0.0f, properties(name).mapColor(MapColor.PLANT)
-            .strength(0.2f).randomTicks().sound(SoundType.GRASS).noOcclusion().ignitedByLava()),
+            .strength(0.2f).randomTicks().sound(BlockSoundSets.GRASS).noOcclusion().ignitedByLava()),
             ContextIntProviders.COMPOSTABLE_LOW);
     }
 
@@ -259,7 +259,7 @@ public final class ExpansionBlocks {
         var trees = WeightedList.of(java.util.Arrays.stream(features)
             .map(feature -> ResourceKey.create(Registries.FEATURE, id(feature)))
             .map(key -> new net.minecraft.util.random.Weighted<>(key, 1)).toList());
-        var grow = new TreeGrower(name, trees, megaTrees, WeightedList.of(), null);
+        var grow = new TreeGrower(trees, megaTrees, WeightedList.of(), null);
         return register(name, new SaplingBlock(grow, plantProperties(name).randomTicks()) {
             @Override
             protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
@@ -287,18 +287,18 @@ public final class ExpansionBlocks {
     }
 
     static BlockBehaviour.Properties plantProperties(String name) {
-        return properties(name).mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.GRASS);
+        return properties(name).mapColor(MapColor.PLANT).noCollision().instabreak().sound(BlockSoundSets.GRASS);
     }
 
     private static Block dripstone(String name, Block base) {
         return register(name, new PointedDripstoneBlock(base.defaultBlockState(), properties(name)
             .mapColor(MapColor.TERRACOTTA_WHITE).strength(1.5f).noOcclusion()
-            .sound(SoundType.POINTED_DRIPSTONE).dynamicShape().offsetType(BlockBehaviour.OffsetType.XZ)));
+            .sound(BlockSoundSets.POINTED_DRIPSTONE).dynamicShape().offsetType(BlockBehaviour.OffsetType.XZ)));
     }
 
     private static Block cluster(String name, int height, int inset) {
         return register(name, new AmethystClusterBlock(height, inset, properties(name).noOcclusion()
-            .mapColor(MapColor.QUARTZ).strength(1.1f).sound(SoundType.AMETHYST_CLUSTER).requiresCorrectToolForDrops()));
+            .mapColor(MapColor.QUARTZ).strength(1.1f).sound(BlockSoundSets.AMETHYST_CLUSTER).requiresCorrectToolForDrops()));
     }
 
     private static Identifier id(String name) {

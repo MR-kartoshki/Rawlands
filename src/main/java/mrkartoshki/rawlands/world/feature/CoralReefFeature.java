@@ -72,9 +72,9 @@ public final class CoralReefFeature implements Feature {
                 if (!biomes.getNoiseBiome(x >> 2, (sea - 3) >> 2, z >> 2).is(ModBiomes.CORAL_FOREST)) continue;
                 double ridge = Geology.reef(seed, x, z);
                 double cover = Geology.noise(seed ^ 205, x / 43.0, z / 43.0) + ridge * 0.60;
-                if (ridge < -0.07 || Geology.unit(colonySeed, x, z) > Mth.clamp(0.49 + cover, 0.04, 0.91)) continue;
+                if (ridge < -0.07 || Geology.unit(colonySeed, x, z) > Math.clamp(0.49 + cover, 0.04, 0.91)) continue;
 
-                int y = generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, randomState);
+                int y = generator.getFirstFreeHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, randomState);
                 if (y < 18 || y > sea - 8) continue;
                 double stress = Geology.noise(seed ^ 819, x / 37.0, z / 37.0);
                 boolean recovering = stress >= -0.48 && stress < -0.28;
@@ -140,7 +140,7 @@ public final class CoralReefFeature implements Feature {
 
     private static Species speciesAt(long seed, int x, int z) {
         double field = Geology.noise(seed ^ 339, x / 50.0, z / 50.0);
-        return SPECIES[Mth.clamp(Mth.floor((field + 1) * 2.5), 0, SPECIES.length - 1)];
+        return SPECIES[Math.clamp(Mth.floor((field + 1) * 2.5), 0, SPECIES.length - 1)];
     }
 
     private static void scatterCoral(ReefChunk chunk, BlockPos.MutableBlockPos pos, long seed, int x, int z) {

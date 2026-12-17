@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_top",
+  "parent": "minecraft:block/cube_bottom_top",
   "textures": {
+    "bottom": "#side",
     "side": "rawlands:block/oxidized_sulfide_chimney",
     "top": "rawlands:block/inactive_sulfide_chimney_top"
   }

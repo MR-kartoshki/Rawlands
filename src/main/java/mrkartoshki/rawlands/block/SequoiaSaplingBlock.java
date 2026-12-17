@@ -35,7 +35,6 @@ public class SequoiaSaplingBlock extends SaplingBlock {
         ResourceKey.create(Registries.FEATURE, Identifier.fromNamespaceAndPath("rawlands", "sequoia_tree"));
 
     public static final TreeGrower SEQUOIA_TREE_GROWER = new TreeGrower(
-        "sequoia",
         WeightedList.of(), WeightedList.of(), WeightedList.of(), null
     );
 

@@ -10,10 +10,10 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 public final class ModWoodTypes {
 
     public static final BlockSetType SEQUOIA_SET_TYPE =
-        new BlockSetTypeBuilder().register(Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "sequoia"));
+        new BlockSetTypeBuilder().build();
 
     public static final WoodType SEQUOIA_WOOD_TYPE =
-        new WoodTypeBuilder().register(Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "sequoia"), SEQUOIA_SET_TYPE);
+        new WoodTypeBuilder().build(Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "sequoia"), SEQUOIA_SET_TYPE);
 
     private ModWoodTypes() {}
 

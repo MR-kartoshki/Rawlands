@@ -28,7 +28,7 @@ public record HabitatFilter(float min, float max, float edge, boolean bambooCorr
 
     @Override
     public boolean shouldPlace(PlacementContext context, RandomSource random, BlockPos pos) {
-        var randomState = context.getLevel().getLevel().getChunkSource().randomState();
+        var randomState = context.level().getLevel().getChunkSource().randomState();
         long seed = Geology.seed(randomState.getOrCreateRandomFactory(Geology.REGION));
         double value = Geology.habitat(seed, pos.getX(), pos.getZ());
         if (bambooCorridors) {

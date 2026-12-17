@@ -108,7 +108,7 @@ public record MineralFormationsFeature(boolean salt) implements Feature {
         int height = roof.getY() - floor.getY() - 1;
         if (height < 10 || height > 39 || !natural(level.getBlockState(floor)) || !natural(level.getBlockState(roof))) return false;
 
-        double radius = Mth.clamp(height / 6.0 + random.nextDouble(), 2.4, salt ? 6.5 : 4.7);
+        double radius = Math.clamp(height / 6.0 + random.nextDouble(), 2.4, salt ? 6.5 : 4.7);
         int bound = Mth.ceil(radius + 2.5);
         if (!FeatureBounds.canWrite(level, floor.offset(-bound, 0, -bound))
             || !FeatureBounds.canWrite(level, roof.offset(bound, 0, bound))) return false;

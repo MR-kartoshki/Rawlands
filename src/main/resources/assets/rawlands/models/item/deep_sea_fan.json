@@ -1,5 +1,6 @@
 {
   "textures": {
+    "particle": "#t0",
     "t0": "rawlands:block/deep_sea_fan"
   },
   "elements": [

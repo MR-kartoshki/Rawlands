@@ -18,7 +18,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -65,7 +65,7 @@ public final class VentFormations {
         }
         var id = Identifier.fromNamespaceAndPath("rawlands", name);
         var properties = BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, id))
-            .mapColor(carbonate ? MapColor.TERRACOTTA_WHITE : MapColor.COLOR_BLACK).sound(SoundType.STONE)
+            .mapColor(carbonate ? MapColor.TERRACOTTA_WHITE : MapColor.COLOR_BLACK).sound(BlockSoundSets.STONE)
             .strength(1.7F, 4.5F).requiresCorrectToolForDrops().noOcclusion();
         BLOCKS.add(ModBlocks.register(name, new Formation(properties, shape.optimize(), carbonate, vents)));
     }
@@ -111,7 +111,7 @@ public final class VentFormations {
 
         @Override
         protected FluidState getFluidState(BlockState state) {
-            return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+            return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
         }
 
         @Override

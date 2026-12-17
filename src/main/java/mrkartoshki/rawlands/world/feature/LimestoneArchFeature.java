@@ -93,7 +93,7 @@ public final class LimestoneArchFeature implements Feature {
                 double dx = x - origin.getX();
                 double dz = z - origin.getZ();
                 double along = dx * ux + dz * uz;
-                double u = Mth.clamp((along - start) / width, 0.0, 1.0);
+                double u = Math.clamp((along - start) / width, 0.0, 1.0);
                 double excess = along - Mth.lerp(u, start, end);
                 double t = 2 * u - 1;
                 double vault = Math.pow(Math.sin(Math.PI * u), 0.72);

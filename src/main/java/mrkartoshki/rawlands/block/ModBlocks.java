@@ -34,7 +34,7 @@ import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.ShelfBlock;
 import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.StandingSignBlock;
 import net.minecraft.world.level.block.TallFlowerBlock;
@@ -52,14 +52,14 @@ public final class ModBlocks {
 
 	public static final Block SALT_BLOCK = register(
 			"salt_block",
-			new RotatedPillarBlock(properties("salt_block").mapColor(MapColor.QUARTZ).strength(0.5F).sound(SoundType.CALCITE))
+			new RotatedPillarBlock(properties("salt_block").mapColor(MapColor.QUARTZ).strength(0.5F).sound(BlockSoundSets.CALCITE))
 	);
 
 	public static final Block COARSE_SALT = register(
 			"coarse_salt",
 			new FastColoredFallingBlock(
 					new ColorRGBA(0xFFF2F2EF),
-					properties("coarse_salt").mapColor(MapColor.QUARTZ).strength(0.5F).sound(SoundType.CALCITE)
+					properties("coarse_salt").mapColor(MapColor.QUARTZ).strength(0.5F).sound(BlockSoundSets.CALCITE)
 			)
 	);
 
@@ -67,7 +67,7 @@ public final class ModBlocks {
 			"fine_salt",
 			new ColoredFallingBlock(
 					new ColorRGBA(0xFFFFFFFF),
-					properties("fine_salt").mapColor(MapColor.SNOW).strength(0.5F).sound(SoundType.CALCITE)
+					properties("fine_salt").mapColor(MapColor.SNOW).strength(0.5F).sound(BlockSoundSets.CALCITE)
 			)
 	);
 
@@ -78,7 +78,7 @@ public final class ModBlocks {
 							.mapColor(MapColor.WOOD)
 							.noCollision()
 							.instabreak()
-							.sound(SoundType.GRASS)
+							.sound(BlockSoundSets.GRASS)
 							.offsetType(OffsetType.XYZ)
 			), ContextIntProviders.COMPOSTABLE_MEDIUM);
 
@@ -93,7 +93,7 @@ public final class ModBlocks {
 							.mapColor(MapColor.COLOR_PURPLE)
 							.noCollision()
 							.instabreak()
-							.sound(SoundType.GRASS)
+							.sound(BlockSoundSets.GRASS)
 							.offsetType(OffsetType.XZ)
 			), ContextIntProviders.COMPOSTABLE_MEDIUM);
 
@@ -104,7 +104,7 @@ public final class ModBlocks {
 							.mapColor(MapColor.PLANT)
 							.noCollision()
 							.instabreak()
-							.sound(SoundType.WET_GRASS)
+							.sound(BlockSoundSets.WET_GRASS)
 							.offsetType(OffsetType.XZ)
 			), ContextIntProviders.COMPOSTABLE_MEDIUM);
 
@@ -115,7 +115,7 @@ public final class ModBlocks {
 							.mapColor(MapColor.PLANT)
 							.noCollision()
 							.instabreak()
-							.sound(SoundType.WET_GRASS)
+							.sound(BlockSoundSets.WET_GRASS)
 							.offsetType(OffsetType.XZ)
 			), ContextIntProviders.COMPOSTABLE_MEDIUM);
 
@@ -126,7 +126,7 @@ public final class ModBlocks {
 							.mapColor(MapColor.COLOR_PURPLE)
 							.noCollision()
 							.instabreak()
-							.sound(SoundType.GRASS)
+							.sound(BlockSoundSets.GRASS)
 							.offsetType(OffsetType.XZ)
 			), ContextIntProviders.COMPOSTABLE_MEDIUM);
 
@@ -137,12 +137,12 @@ public final class ModBlocks {
 							.mapColor(MapColor.PLANT)
 							.noCollision()
 							.instabreak()
-							.sound(SoundType.WET_GRASS)
+							.sound(BlockSoundSets.WET_GRASS)
 			)
 	);
 
 	public static final Block OLIVE_SAPLING = register("olive_sapling",new OliveSaplingBlock(OliveSaplingBlock.OLIVE_TREE,
-			properties("olive_sapling").mapColor(MapColor.PLANT).randomTicks().instabreak().noCollision().sound(SoundType.GRASS)), ContextIntProviders.COMPOSTABLE_LOW);
+			properties("olive_sapling").mapColor(MapColor.PLANT).randomTicks().instabreak().noCollision().sound(BlockSoundSets.GRASS)), ContextIntProviders.COMPOSTABLE_LOW);
 
 
     public static final Block HOLLOW_OAK_LOG = hollowLog("hollow_oak_log", MapColor.WOOD);
@@ -150,14 +150,14 @@ public final class ModBlocks {
 
     private static Block hollowLog(String name, MapColor color) {
         return register(name, new HollowLogBlock(properties(name).mapColor(color).instrument(NoteBlockInstrument.BASS)
-            .strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()));
+            .strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).ignitedByLava()));
     }
 
 	public static final Block SEQUOIA_LOG = register(
 			"sequoia_log",
 			new RotatedPillarBlock(
 					properties("sequoia_log").mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS)
-							.strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()
+							.strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).ignitedByLava()
 			)
 	);
 
@@ -165,7 +165,7 @@ public final class ModBlocks {
 			"stripped_sequoia_log",
 			new RotatedPillarBlock(
 					properties("stripped_sequoia_log").mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS)
-							.strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()
+							.strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).ignitedByLava()
 			)
 	);
 
@@ -173,7 +173,7 @@ public final class ModBlocks {
 			"sequoia_wood",
 			new RotatedPillarBlock(
 					properties("sequoia_wood").mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS)
-							.strength(2.0F).sound(SoundType.WOOD).ignitedByLava()
+							.strength(2.0F).sound(BlockSoundSets.WOOD).ignitedByLava()
 			)
 	);
 
@@ -181,7 +181,7 @@ public final class ModBlocks {
 			"stripped_sequoia_wood",
 			new RotatedPillarBlock(
 					properties("stripped_sequoia_wood").mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS)
-							.strength(2.0F).sound(SoundType.WOOD).ignitedByLava()
+							.strength(2.0F).sound(BlockSoundSets.WOOD).ignitedByLava()
 			)
 	);
 
@@ -189,7 +189,7 @@ public final class ModBlocks {
 			"sequoia_planks",
 			new Block(
 					properties("sequoia_planks").mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS)
-							.strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()
+							.strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).ignitedByLava()
 			)
 	);
 
@@ -198,7 +198,7 @@ public final class ModBlocks {
 			new StairBlock(
 					SEQUOIA_PLANKS.defaultBlockState(),
 					properties("sequoia_stairs").mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS)
-							.strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()
+							.strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).ignitedByLava()
 			)
 	);
 
@@ -206,7 +206,7 @@ public final class ModBlocks {
 			"sequoia_slab",
 			new SlabBlock(
 					properties("sequoia_slab").mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS)
-							.strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()
+							.strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).ignitedByLava()
 			)
 	);
 
@@ -214,7 +214,7 @@ public final class ModBlocks {
 			"sequoia_fence",
 			new FenceBlock(
 					properties("sequoia_fence").mapColor(MapColor.WOOD).forceSolidOn().instrument(NoteBlockInstrument.BASS)
-							.strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()
+							.strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).ignitedByLava()
 			)
 	);
 
@@ -223,7 +223,7 @@ public final class ModBlocks {
 			new FenceGateBlock(
 					ModWoodTypes.SEQUOIA_WOOD_TYPE,
 					properties("sequoia_fence_gate").mapColor(MapColor.WOOD).forceSolidOn().instrument(NoteBlockInstrument.BASS)
-							.strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()
+							.strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).ignitedByLava()
 			)
 	);
 
@@ -232,7 +232,7 @@ public final class ModBlocks {
 			new TrapDoorBlock(
 					ModWoodTypes.SEQUOIA_SET_TYPE,
 					properties("sequoia_trapdoor").mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS)
-							.strength(3.0F).sound(SoundType.WOOD).noOcclusion().isValidSpawn(Blocks::never)
+							.strength(3.0F).sound(BlockSoundSets.WOOD).noOcclusion().isValidSpawn(Blocks::never)
 							.ignitedByLava()
 			)
 	);
@@ -242,7 +242,7 @@ public final class ModBlocks {
 			new PressurePlateBlock(
 					ModWoodTypes.SEQUOIA_SET_TYPE,
 					properties("sequoia_pressure_plate").mapColor(MapColor.WOOD).forceSolidOn().instrument(NoteBlockInstrument.BASS)
-							.noCollision().strength(0.5F).sound(SoundType.WOOD).ignitedByLava()
+							.noCollision().strength(0.5F).sound(BlockSoundSets.WOOD).ignitedByLava()
 			)
 	);
 
@@ -250,7 +250,7 @@ public final class ModBlocks {
 			"sequoia_button",
 			new ButtonBlock(
 					ModWoodTypes.SEQUOIA_SET_TYPE, 30,
-					properties("sequoia_button").noCollision().instabreak().sound(SoundType.WOOD)
+					properties("sequoia_button").noCollision().instabreak().sound(BlockSoundSets.WOOD)
 			)
 	);
 
@@ -259,13 +259,13 @@ public final class ModBlocks {
 			new TintedParticleLeavesBlock(
 					0.01F,
 					properties("sequoia_leaves").mapColor(MapColor.PLANT).strength(0.2F).randomTicks()
-							.sound(SoundType.GRASS).noOcclusion().ignitedByLava()
+							.sound(BlockSoundSets.GRASS).noOcclusion().ignitedByLava()
 			), ContextIntProviders.COMPOSTABLE_LOW);
 
 	public static final Block SEQUOIA_SAPLING = register(
 			"sequoia_sapling",
 			new SequoiaSaplingBlock(
-					properties("sequoia_sapling").mapColor(MapColor.PLANT).instabreak().noCollision().sound(SoundType.GRASS)
+					properties("sequoia_sapling").mapColor(MapColor.PLANT).instabreak().noCollision().sound(BlockSoundSets.GRASS)
 			), ContextIntProviders.COMPOSTABLE_LOW);
 
 	public static final Block SEQUOIA_DOOR = registerBlockOnly(
@@ -321,7 +321,7 @@ public final class ModBlocks {
 			"sequoia_shelf",
 			new ShelfBlock(
 					properties("sequoia_shelf").mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS)
-							.strength(2.0F, 3.0F).sound(SoundType.SHELF).ignitedByLava()
+							.strength(2.0F, 3.0F).sound(BlockSoundSets.SHELF).ignitedByLava()
 			)
 	);
 	private ModBlocks() {
@@ -404,7 +404,7 @@ public final class ModBlocks {
 
 	private static Block oliveLeaves(String name, OliveLeavesBlock.Stage stage) {
 		return register(name, new OliveLeavesBlock(stage, properties(name).mapColor(MapColor.PLANT)
-				.strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().ignitedByLava()),
+				.strength(0.2F).randomTicks().sound(BlockSoundSets.GRASS).noOcclusion().ignitedByLava()),
 				ContextIntProviders.COMPOSTABLE_LOW);
 	}
 

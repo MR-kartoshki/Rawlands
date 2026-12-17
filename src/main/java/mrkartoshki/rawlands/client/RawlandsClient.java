@@ -4,7 +4,11 @@ import mrkartoshki.rawlands.Rawlands;
 import mrkartoshki.rawlands.block.ModBlocks;
 import mrkartoshki.rawlands.block.TubeWormBlockEntity;
 import mrkartoshki.rawlands.block.DeepSeaFanBlockEntity;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import mrkartoshki.rawlands.block.MonsoonBlocks;
 import mrkartoshki.rawlands.client.entity.AnimalGeoRenderer;
 import mrkartoshki.rawlands.client.entity.JerboaRenderer;
@@ -16,7 +20,7 @@ import mrkartoshki.rawlands.particle.ModParticles;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -33,13 +37,17 @@ public class RawlandsClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		DragonbloodTrimModels.register();
-        BlockEntityRenderers.register(TubeWormBlockEntity.TYPE, TubeWormRenderer::new);
-        BlockEntityRenderers.register(DeepSeaFanBlockEntity.TYPE, DeepSeaFanRenderer::new);
-        EntityRendererRegistry.register(ModEntityTypes.FOREST_SNAIL, context ->
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+            BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(TubeWormBlockEntity.TYPE),
+            (BlockEntityRendererProvider<TubeWormBlockEntity, BlockEntityRenderState>) TubeWormRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+            BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(DeepSeaFanBlockEntity.TYPE),
+            (BlockEntityRendererProvider<DeepSeaFanBlockEntity, BlockEntityRenderState>) DeepSeaFanRenderer::new);
+        registerRenderer(ModEntityTypes.FOREST_SNAIL, context ->
             new AnimalGeoRenderer<>(context, ModEntityTypes.FOREST_SNAIL, 0.19F, 0.75F));
-        EntityRendererRegistry.register(ModEntityTypes.JERBOA, JerboaRenderer::new);
-        EntityRendererRegistry.register(ModEntityTypes.RAVEN, RavenRenderer::new);
-        EntityRendererRegistry.register(ModEntityTypes.STAG_BEETLE, StagBeetleRenderer::new);
+        registerRenderer(ModEntityTypes.JERBOA, JerboaRenderer::new);
+        registerRenderer(ModEntityTypes.RAVEN, RavenRenderer::new);
+        registerRenderer(ModEntityTypes.STAG_BEETLE, StagBeetleRenderer::new);
 		BlockColorRegistry.register(
 			List.of(BlockTintSources.constant(0xFFA8B49B)),
 			ModBlocks.OLIVE_LEAVES, ModBlocks.FLOWERING_OLIVE_LEAVES, ModBlocks.FRUITING_OLIVE_LEAVES
@@ -60,13 +68,18 @@ public class RawlandsClient implements ClientModInitializer {
 		registerBoat("banyan", ModEntityTypes.BANYAN_BOAT, ModEntityTypes.BANYAN_CHEST_BOAT);
 	}
 
+    private static <T extends net.minecraft.world.entity.Entity> void registerRenderer(
+            EntityType<? extends T> type, EntityRendererProvider<T> provider) {
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type), provider);
+    }
+
 	private static void registerBoat(String wood, EntityType<? extends AbstractBoat> boat,
 									 EntityType<? extends AbstractBoat> chestBoat) {
 		var boatLayer = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "boat/" + wood), "main");
 		var chestLayer = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Rawlands.MOD_ID, "chest_boat/" + wood), "main");
 		ModelLayerRegistry.registerModelLayer(boatLayer, BoatModel::createBoatModel);
 		ModelLayerRegistry.registerModelLayer(chestLayer, BoatModel::createChestBoatModel);
-		EntityRendererRegistry.register(boat, context -> new BoatRenderer(context, boatLayer));
-		EntityRendererRegistry.register(chestBoat, context -> new BoatRenderer(context, chestLayer));
+		registerRenderer(boat, context -> new BoatRenderer(context, boatLayer));
+		registerRenderer(chestBoat, context -> new BoatRenderer(context, chestLayer));
 	}
 }

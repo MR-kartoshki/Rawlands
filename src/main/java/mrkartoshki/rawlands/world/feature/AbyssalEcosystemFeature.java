@@ -112,7 +112,7 @@ public final class AbyssalEcosystemFeature implements Feature {
 
                 var biome = biomes.getNoiseBiome(x >> 2, (sea - 3) >> 2, z >> 2);
                 if (!biome.is(ModBiomes.ABYSSAL_TRENCHES)) continue;
-                int floor = generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, randomState);
+                int floor = generator.getFirstFreeHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, randomState);
                 if (floor > sea - 20 || floor < -51) continue;
 
                 double age = 0.55 * Geology.habitat(seed ^ 0xB34ACE, x, z) + 0.45 * (2 * plan.nextDouble() - 1);
@@ -132,7 +132,7 @@ public final class AbyssalEcosystemFeature implements Feature {
                     double distance = i < 3 ? 3 + plan.nextDouble() * 5 : 8 + plan.nextDouble() * (cathedral ? 20 : 16);
                     int tx = x + Mth.floor(Math.cos(angle) * distance);
                     int tz = z + Mth.floor(Math.sin(angle) * distance);
-                    int ty = generator.getBaseHeight(tx, tz, Heightmap.Types.OCEAN_FLOOR_WG, level, randomState);
+                    int ty = generator.getFirstFreeHeight(tx, tz, Heightmap.Types.OCEAN_FLOOR_WG, level, randomState);
                     if (ty > sea - 15 || Math.abs(ty - floor) > 18) continue;
                     int towerHeight = i < 3 ? height * 2 / 3 + plan.nextInt(5) : 2 + plan.nextInt(cathedral ? 14 : 9);
                     if (type == FieldType.EXTINCT) towerHeight = Math.max(2, towerHeight - 3);
@@ -157,7 +157,7 @@ public final class AbyssalEcosystemFeature implements Feature {
             if (dx * dx + dz * dz > reach * reach || floor < tower.y() - 6) continue;
             int top = Math.min(sea - 3, tower.y() + tower.height() + Mth.floor(mineral * 1.8));
             for (int y = floor; y <= top; y++) {
-                double h = Mth.clamp((double) (y - tower.y()) / tower.height(), 0, 1);
+                double h = Math.clamp((double) (y - tower.y()) / tower.height(), 0, 1);
                 double lobe = Math.sin(h * 9 + mineral * 2) * (field.type() == FieldType.CARBONATE ? 0.67 : 0.37);
                 double radius = tower.radius() * (1 - 0.65 * h)
                     + lobe + mineral * 0.64 + 0.4 * Geology.noise(field.seed() ^ 52, x / 3.0, y / 5.0, z / 3.0);
